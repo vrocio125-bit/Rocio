@@ -1166,3 +1166,17 @@ body.has-order .jesus .wa-flotante { transform: none; opacity: 1; }
 .prod-resumen { display: block; margin-top: 3px; font-size: .78rem; font-weight: 800; color: var(--verde); white-space: nowrap; }
 .prod-resumen:empty { display: none; }
 .prod.is-plegado .prod-of { display: none; }
+
+/* ---------- Cinta de envíos fija arriba, debajo de la barra ---------- */
+:root { --cinta-h: 42px; }
+.cinta {
+  position: fixed; z-index: 49; left: 0; right: 0; top: var(--topbar-h);
+  height: var(--cinta-h); margin: 0; padding: 0; display: flex; align-items: center;
+  box-shadow: 0 6px 14px -10px rgba(184, 38, 29, .7);
+}
+.cinta-tramo > span { font-size: 1.15rem; padding: 0 22px; }
+.hero { padding-top: calc(var(--topbar-h) + var(--cinta-h) + 16px); }
+html { scroll-padding-top: calc(var(--topbar-h) + var(--cinta-h) + 12px); }
+.cat-nav { top: calc(var(--topbar-h) + var(--cinta-h)); }
+.categoria { scroll-margin-top: calc(var(--topbar-h) + var(--cinta-h) + var(--catnav-h) + 8px); }
+@media (min-width: 900px) { :root { --cinta-h: 48px; } .cinta-tramo > span { font-size: 1.4rem; } }
