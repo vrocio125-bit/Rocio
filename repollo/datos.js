@@ -297,8 +297,8 @@ window.REPOLLO = {
 
   productos: [
     // 🥕 Verduras
-    { nombre: "papa", emoji: "🥔", categoria: "verduras", precio: 2500, por: "kg", pesoUnidad: 200, promos: { 2: 3900 }, oferta: true },
-    { nombre: "cebolla", emoji: "🧅", categoria: "verduras", precio: 2500, por: "kg", pesoUnidad: 150, promos: { 2: 3900 }, oferta: true },
+    { nombre: "papa", emoji: "🥔", categoria: "verduras", precio: 2000, por: "kg", pesoUnidad: 200, promos: { 2: 3000 }, oferta: true },
+    { nombre: "cebolla", emoji: "🧅", categoria: "verduras", precio: 2000, por: "kg", pesoUnidad: 150, promos: { 2: 3500 }, oferta: true },
     { nombre: "cebolla morada", emoji: "🧅", categoria: "verduras", precio: 4900, por: "kg", pesoUnidad: 150 },
     { nombre: "zanahoria", emoji: "🥕", categoria: "verduras", precio: 2900, por: "kg", pesoUnidad: 100 },
     { nombre: "tomate perita", emoji: "🍅", categoria: "verduras", precio: 4900, por: "kg", pesoUnidad: 100 },
@@ -309,7 +309,8 @@ window.REPOLLO = {
     { nombre: "boñato", emoji: "🍠", categoria: "verduras", precio: 4900, por: "kg", pesoUnidad: 300 },
     { nombre: "zapallo negro", emoji: "🎃", categoria: "verduras", precio: 4900, por: "kg", pesoUnidad: 1200 },
     { nombre: "zapallo criollo", emoji: "🎃", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 2000 },
-    { nombre: "calabacín", emoji: "🎃", categoria: "verduras", precio: 4900, por: "kg", pesoUnidad: 1000 },
+    { nombre: "calabacín", emoji: "🎃", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 1000 },
+    { nombre: "zapallo brasilero", emoji: "🎃", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 1500 },
     { nombre: "calabaza", emoji: "🎃", categoria: "verduras" },
     { nombre: "ajo", emoji: "🧄", categoria: "verduras", precio: 2000, por: "unidad" },
     { nombre: "chaucha rolliza", emoji: "🫛", categoria: "verduras", precio: 10000, por: "kg" },
