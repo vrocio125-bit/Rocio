@@ -92,7 +92,7 @@ window.REPOLLO = {
       descuento: 10,       // % de descuento que se muestra (precio anterior tachado)
       color: "negro",          // color de la cinta: negro, rojo, verde, naranja o amarillo
       nombre: "Bolsón Completo",
-      precio: 34900,
+      precio: 40000,
       etiqueta: "Más pedido",
       destacado: true,
       fondo: "#FFF3C4",
@@ -100,18 +100,18 @@ window.REPOLLO = {
         { emoji: "🥔", texto: "2 kg papas" },
         { emoji: "🧅", texto: "1 kg cebollas" },
         { emoji: "🥕", texto: "1 kg zanahorias" },
-        { emoji: "🍋", texto: "1 kg limones" },
         { emoji: "🍅", texto: "1 kg tomates" },
-        { emoji: "🥬", texto: "1 lechuga" },
+        { emoji: "🍋", texto: "1 kg limones" },
+        { emoji: "🟣", texto: "1 kg remolacha" },
+        { emoji: "🥒", texto: "1 kg zapallitos" },
         { emoji: "🧄", texto: "1 ajo" },
-        { emoji: "🌿", texto: "Perejil" },
-        { emoji: "🥚", texto: "6 huevos" },
         { emoji: "🥬", texto: "2 acelgas" },
-        { emoji: "🍎", texto: "1 kg manzanas" },
+        { emoji: "🌿", texto: "Perejil" },
+        { emoji: "🫑", texto: "2 pimientos" },
         { emoji: "🍊", texto: "1 kg naranjas" },
+        { emoji: "🍎", texto: "1 kg manzanas" },
         { emoji: "🍌", texto: "1 kg bananas" },
-        { emoji: "🍐", texto: "1 kg peras" },
-        { emoji: "🍊", texto: "1 kg mandarinas" }
+        { emoji: "🍐", texto: "1 kg peras" }
       ]
     },
     {
@@ -165,33 +165,28 @@ window.REPOLLO = {
       etiqueta: "Rico y sano",
       fondo: "#FDE4DF",
       contenido: [
-        { emoji: "🍎", texto: "1 kg manzanas" },
-        { emoji: "🍌", texto: "1 kg bananas" },
         { emoji: "🍊", texto: "1 kg naranjas" },
+        { emoji: "🍌", texto: "1 kg bananas" },
         { emoji: "🍐", texto: "1 kg peras" },
-        { emoji: "🍊", texto: "1 kg mandarinas" }
+        { emoji: "🍎", texto: "1 kg manzanas" }
       ]
     },
     {
       id: "completo-frutas",
       descuento: 10,       // % de descuento que se muestra (precio anterior tachado)
       color: "amarillo",          // color de la cinta: negro, rojo, verde, naranja o amarillo
-      nombre: "Completo de Frutas",
-      precio: 38900,
-      etiqueta: "Tropical",
+      nombre: "Mix de Frutas",
+      precio: 21999,
+      etiqueta: "Con frutillas y cerezas",
       fondo: "#FFE9B8",
       contenido: [
-        { emoji: "🍍", texto: "1 ananá" },
-        { emoji: "🍎", texto: "1 kg manzanas" },
-        { emoji: "🍇", texto: "1/2 kg uvas" },
         { emoji: "🍊", texto: "1 kg naranjas" },
-        { emoji: "🥝", texto: "1/4 kg kiwis" },
         { emoji: "🍌", texto: "1 kg bananas" },
-        { emoji: "🥭", texto: "1 mango" },
+        { emoji: "🍎", texto: "1 kg manzanas" },
         { emoji: "🍐", texto: "1 kg peras" },
-        { emoji: "🫐", texto: "1 bandeja de arándanos" },
-        { emoji: "🍊", texto: "1 kg mandarinas" },
-        { emoji: "🥑", texto: "2 paltas" }
+        { emoji: "🍓", texto: "250 g frutillas" },
+        { emoji: "🍒", texto: "250 g cerezas" },
+        { emoji: "🥝", texto: "2 kiwis" }
       ]
     }
   ],
@@ -304,13 +299,14 @@ window.REPOLLO = {
     { nombre: "tomate perita", emoji: "🍅", categoria: "verduras", precio: 4900, por: "kg", pesoUnidad: 100 },
     { nombre: "tomate redondo", emoji: "🍅", categoria: "verduras", precio: 4900, por: "kg", pesoUnidad: 180 },
     { nombre: "tomate cherry", emoji: "🍅", categoria: "verduras", precio: 12000, por: "kg" },
-    { nombre: "limón", emoji: "🍋", categoria: "verduras", precio: 2900, por: "kg", pesoUnidad: 120 },
+    { nombre: "limón", emoji: "🍋", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 120 },
     { nombre: "batata", emoji: "🍠", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 300 },
     { nombre: "boñato", emoji: "🍠", categoria: "verduras", precio: 4900, por: "kg", pesoUnidad: 300 },
     { nombre: "zapallo negro", emoji: "🎃", categoria: "verduras", precio: 4900, por: "kg", pesoUnidad: 1200 },
     { nombre: "zapallo criollo", emoji: "🎃", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 2000 },
     { nombre: "calabacín", emoji: "🎃", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 1000 },
     { nombre: "zapallo brasilero", emoji: "🎃", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 1500 },
+    { nombre: "zapallo anquito", emoji: "🎃", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 1200 },
     { nombre: "calabaza", emoji: "🎃", categoria: "verduras" },
     { nombre: "ajo", emoji: "🧄", categoria: "verduras", precio: 2000, por: "unidad" },
     { nombre: "chaucha rolliza", emoji: "🫛", categoria: "verduras", precio: 10000, por: "kg" },
@@ -341,7 +337,7 @@ window.REPOLLO = {
     { nombre: "menta", emoji: "🌿", categoria: "hojas", precio: 3900, por: "unidad" },
     { nombre: "cilantro", emoji: "🌿", categoria: "hojas", precio: 6000, por: "kg", pesoUnidad: 100 },
     { nombre: "ciboulette", emoji: "🌿", categoria: "hojas", precio: 2000, por: "unidad" },
-    { nombre: "brócoli", emoji: "🥦", categoria: "hojas", precio: 3500, por: "unidad", promos: { 2: 5500 }, oferta: true },
+    { nombre: "brócoli", emoji: "🥦", categoria: "hojas", precio: 3000, por: "unidad", promos: { 2: 5500 }, oferta: true },
     { nombre: "coliflor", emoji: "🥦", categoria: "hojas", precio: 3900, por: "unidad" },
     { nombre: "remolacha", emoji: "🟣", categoria: "hojas", precio: 2900, por: "kg", pesoUnidad: 200 },
     { nombre: "repollo blanco", emoji: "🥬", categoria: "hojas", precio: 3500, por: "kg", pesoUnidad: 1200 },
@@ -352,14 +348,14 @@ window.REPOLLO = {
     { nombre: "naranja de jugo", emoji: "🍊", categoria: "frutas", precio: 1900, por: "kg", pesoUnidad: 200, promos: { 3: 3000 }, oferta: true },
     { nombre: "naranja de ombligo", emoji: "🍊", categoria: "frutas", precio: 2900, por: "kg", pesoUnidad: 220 },
     { nombre: "pomelo", emoji: "🍊", categoria: "frutas", precio: 3900, por: "kg", pesoUnidad: 350 },
-    { nombre: "pera", emoji: "🍐", categoria: "frutas", precio: 3500, por: "kg", pesoUnidad: 180 },
+    { nombre: "pera", emoji: "🍐", categoria: "frutas", precio: 3900, por: "kg", pesoUnidad: 180 },
     { nombre: "banana ecuador", emoji: "🍌", categoria: "frutas", precio: 4500, por: "kg", pesoUnidad: 160 },
     { nombre: "banana boliviana", emoji: "🍌", categoria: "frutas", precio: 3500, por: "kg", pesoUnidad: 150 },
     { nombre: "manzana verde", emoji: "🍏", categoria: "frutas", precio: 5900, por: "kg", pesoUnidad: 180 },
     { nombre: "manzana roja moño azul", emoji: "🍎", categoria: "frutas", precio: 6900, por: "kg", pesoUnidad: 180 },
     { nombre: "manzana roja", emoji: "🍎", categoria: "frutas", precio: 3500, por: "kg", pesoUnidad: 180 },
-    { nombre: "uva blanca", emoji: "🍇", categoria: "frutas", precio: 14000, por: "kg" },
-    { nombre: "uva red globe", emoji: "🍇", categoria: "frutas", precio: 14000, por: "kg" },
+    { nombre: "uva blanca", emoji: "🍇", categoria: "frutas", precio: 12000, por: "kg" },
+    { nombre: "uva red globe", emoji: "🍇", categoria: "frutas", precio: 12000, por: "kg" },
     { nombre: "uva negra", emoji: "🍇", categoria: "frutas", precio: 14000, por: "kg" },
     { nombre: "kiwi", emoji: "🥝", categoria: "frutas", precio: 12000, por: "kg", pesoUnidad: 80 },
     { nombre: "mandarina criolla", emoji: "🍊", categoria: "frutas", precio: 2900, por: "kg", pesoUnidad: 120 },
@@ -370,7 +366,8 @@ window.REPOLLO = {
     { nombre: "frutilla", emoji: "🍓", categoria: "frutas", precio: 14000, por: "kg" },
     { nombre: "mango", emoji: "🥭", categoria: "frutas", precio: 2500, por: "unidad", promos: { 2: 4000 }, oferta: true },
     { nombre: "palta", emoji: "🥑", categoria: "frutas", precio: 1500, por: "unidad", promos: { 2: 2800 }, oferta: true },
-    { nombre: "ciruela", emoji: "🟣", categoria: "frutas", precio: 14000, por: "kg", pesoUnidad: 70 },
+    { nombre: "ciruela", emoji: "🟣", categoria: "frutas", precio: 12000, por: "kg", pesoUnidad: 70 },
+    { nombre: "damasco", emoji: "🍑", categoria: "frutas", precio: 9000, por: "kg", pesoUnidad: 50 },
     { nombre: "quinotos", emoji: "🍊", categoria: "frutas", precio: 6000, por: "kg" },
     { nombre: "sandía", emoji: "🍉", categoria: "frutas", precio: 1500, por: "kg" },
     { nombre: "melón", emoji: "🍈", categoria: "frutas", precio: 4900, por: "unidad" },
@@ -415,7 +412,7 @@ window.REPOLLO = {
     { nombre: "sorrentinos",        emoji: "🥟", categoria: "pastas" },
 
     // 🥚 Huevos
-    { nombre: "maple de 30",  emoji: "🥚", categoria: "huevos", precio: 5500, por: "x", promos: { 2: 9000 }, oferta: true },
+    { nombre: "maple de 30",  emoji: "🥚", categoria: "huevos", precio: 5500, por: "x", promos: { 2: 10000 }, oferta: true },
     { nombre: "docena",       emoji: "🥚", categoria: "huevos", precio: 3500, por: "x" },
     { nombre: "media docena", emoji: "🥚", categoria: "huevos", precio: 1800, por: "x" },
     { nombre: "huevo suelto", emoji: "🥚", categoria: "huevos", precio: 300, por: "unidad" },
