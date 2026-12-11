@@ -207,6 +207,10 @@ textarea{resize:vertical;min-height:150px;line-height:1.45}
       var a=document.createElement("a");a.href=x.url+"&prev=1";a.target="_blank";a.rel="noopener";a.textContent="Ver";
       li.append(s,a);ul.appendChild(li);});}
 
+  // Datos que llegan desde el Panel KAMA (botón "Crear demo")
+  var qs=new URLSearchParams(location.search);
+  [["n","n"],["z","z"],["tel","tel"],["who","who"]].forEach(function(k){var v=qs.get(k[0]);if(v)$(k[1]).value=v.slice(0,60);});
+  if(qs.get("v")==="vos"||qs.get("v")==="tu"){vTouched=true;state.v=qs.get("v");$("v").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===state.v));});}
   loadDefaults();drawH();refresh();
 })();
 </script>

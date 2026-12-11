@@ -1,11 +1,11 @@
 <title>Panel KAMA</title>
-<meta name="claude:search" content="Panel de trabajo para organizar clientes, tareas, propuestas y cobros de un estudio de diseño web y marketing. Se cargan clientes y tareas con responsable, fecha y estado, se sigue cada propuesta por etapas con aviso cuando hace días que no se le escribe, se registran los pagos de los abonos con aviso de atrasos y ajustes, y el checklist mensual de cada cliente con abono se carga solo. Parecido a un tablero tipo Trello con un CRM simple.">
+<meta name="claude:search" content="Panel de trabajo para organizar clientes, tareas, propuestas y cobros de un estudio de diseño web y marketing. Se cargan clientes y tareas con responsable, fecha y estado, se sigue cada propuesta por etapas con aviso cuando hace días que no se le escribe, se registran los pagos de los abonos con aviso de atrasos y ajustes, y el checklist mensual de cada cliente con abono se carga solo. También tiene una pestaña de prospección para cargar negocios a contactar, con meta diaria de envíos, seguimientos automáticos a los 3 y 7 días con el mensaje listo para copiar o mandar por WhatsApp, y paso directo a propuestas. Parecido a un tablero tipo Trello con un CRM simple.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@400;500;600&display=swap">
 <style>
 /* VOICE work, de todos los días
-   IDEA la libreta de trabajo de KAMA: lo urgente arriba, en rojo, y el resto ordenado
+   IDEA la libreta de trabajo de KAMA: lo urgente arriba (prospección incluida), en rojo, y el resto ordenado
    PICTURE las listas mismas (pendientes, embudo de propuestas, cobros), con las cifras arriba
    COLOUR crema #FAF5EE, tinta negra, dorado KAMA, rojo para vencido o atrasado, verde para hecho o pagado
    TYPE Instrument Serif para títulos + Jost para todo lo demás
@@ -22,8 +22,8 @@ button{cursor:pointer}
 header{padding-block:28px 10px}
 h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.2rem,6vw,3.2rem);line-height:1.05;letter-spacing:-.01em;margin:0}
 .sub{color:var(--mut);margin:4px 0 0}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
-@media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .stat:first-child{grid-column:1/-1}}
 .stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer}
 .stat b{display:block;font-size:1.7rem;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
 .stat span{font-size:.85rem;color:var(--mut)}
@@ -112,6 +112,28 @@ h2.late{color:var(--red)}
 .empty b{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:4px}
 .note{font-size:.88rem;color:var(--mut);min-height:1.3em;margin-top:8px}
 .note.err{color:var(--red)}
+.goal{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.goal .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}
+.goal .top b{font-size:1.1rem}
+.fun{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+@media(max-width:600px){.fun{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fun div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.fun b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.fun span{font-size:.8rem;color:var(--mut)}
+.pform{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto auto;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}
+@media(max-width:760px){.pform{grid-template-columns:1fr 1fr}.pform .t,.pform .btn{grid-column:1/-1}}
+.pform select{width:auto}
+.bulk{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0 6px}
+.bulk summary{cursor:pointer;font-weight:500}
+.bulk textarea{width:100%;min-height:150px;margin:8px 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px}
+.bulk .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pros{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.deal.due{border-color:color-mix(in srgb,var(--gold) 60%,var(--line));background:var(--goldbg)}
+.deal a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.deal .msg{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:8px 10px;font-size:.86rem;color:var(--ink);margin:0}
+.deal details summary{cursor:pointer;font-size:.86rem;color:var(--mut)}
+.arch{margin-top:18px}
+.arch summary{cursor:pointer;font-weight:500}
 .cform{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:18px}
 @media(max-width:760px){.cform{grid-template-columns:1fr 1fr}.cform .t,.cform .btn{grid-column:1/-1}}
 </style>
@@ -119,6 +141,7 @@ h2.late{color:var(--red)}
 <header class="w">
  <h1>Panel KAMA</h1><p class="sub" id="today"></p>
  <div class="stats">
+  <button class="stat" data-go="pros" id="s-seg"><b id="n-seg">–</b><span>Seguimientos para hoy</span></button>
   <button class="stat hot" data-go="pend"><b id="n-late">–</b><span>Tareas vencidas</span></button>
   <button class="stat" data-go="pend"><b id="n-week">–</b><span>Tareas esta semana</span></button>
   <button class="stat" data-go="prop" id="s-prop"><b id="n-prop">–</b><span>Propuestas para seguir</span></button>
@@ -127,7 +150,7 @@ h2.late{color:var(--red)}
 </header>
 <div class="bar"><div class="w">
  <div class="tabs" role="group" aria-label="Vista">
-  <button data-v="pend" aria-pressed="true">Pendientes</button><button data-v="prop" aria-pressed="false">Propuestas</button><button data-v="pagos" aria-pressed="false">Cobros</button><button data-v="cli" aria-pressed="false">Clientes</button><button data-v="board" aria-pressed="false">Tablero</button>
+  <button data-v="pend" aria-pressed="true">Pendientes</button><button data-v="pros" aria-pressed="false">Prospección</button><button data-v="prop" aria-pressed="false">Propuestas</button><button data-v="pagos" aria-pressed="false">Cobros</button><button data-v="cli" aria-pressed="false">Clientes</button><button data-v="board" aria-pressed="false">Tablero</button>
  </div>
  <div class="filters" id="filters">
   <select id="f-resp" aria-label="Responsable"><option value="">Todos</option><option>Rocío</option><option>Equipo</option></select>
@@ -151,6 +174,23 @@ h2.late{color:var(--red)}
  </form>
  <div id="note" class="note" role="status"></div>
  <section id="v-pend"></section>
+ <div id="pros-tools" hidden>
+  <div class="goal" id="goal"></div>
+  <form class="pform" id="add-pros" autocomplete="off">
+   <input class="t" type="text" id="p-name" placeholder="Negocio a contactar" aria-label="Negocio" required>
+   <input type="text" id="p-city" placeholder="Ciudad" aria-label="Ciudad">
+   <input type="text" id="p-ig" placeholder="@instagram" aria-label="Instagram">
+   <input type="text" id="p-tel" placeholder="WhatsApp con código de país" aria-label="WhatsApp" inputmode="tel">
+   <select id="p-trato" aria-label="Trato"><option value="tu">Tú</option><option value="vos">Vos</option></select>
+   <button class="btn" type="submit">Agregar</button>
+  </form>
+  <details class="bulk"><summary>Cargar muchos de una vez</summary>
+   <p class="intro" style="margin:8px 0 0">Uno por línea: <b>Negocio, Ciudad, @instagram o WhatsApp</b>. Ej: <i>Panadería Lola, Madrid, @panaderialola</i></p>
+   <textarea id="bulk-txt" aria-label="Lista de negocios"></textarea>
+   <div class="row"><select id="bulk-trato" aria-label="Trato"><option value="tu">Tú (España, México, EE. UU.)</option><option value="vos">Vos (Argentina, Uruguay)</option></select><button class="btn" type="button" id="bulk-go">Cargar lista</button></div>
+  </details>
+ </div>
+ <section id="v-pros" hidden></section>
  <section id="v-prop" hidden></section>
  <section id="v-pagos" hidden></section>
  <section id="v-cli" hidden></section>
@@ -160,7 +200,7 @@ h2.late{color:var(--red)}
 {
 const ESTADOS=["Por hacer","En curso","En revisión","Hecho"];
 const ETAPAS=["Contacto","Ficha enviada","Presupuesto enviado","Seguimiento","Cerró","No cerró"];
-const DIAS_FRIO=5,AVISO_AJUSTE=7;
+const DIAS_FRIO=5,AVISO_AJUSTE=7,META_DIA=20,GEN="https://kama-web.netlify.app/demo-crear";
 const PLANTILLA=[
  ["Pedir fotos, videos, promos y fechas del mes",3,"Equipo"],
  ["Armar calendario de contenido del mes",5,"Equipo"],
@@ -186,12 +226,12 @@ const MES=MESES[M]+" "+Y;
 const fdate=s=>{if(!s)return"";const[y,m,d]=s.split("-").map(Number);return d+" "+MESES[m-1].slice(0,3)+(y!==Y?" "+y:"")};
 const money=n=>"$"+Math.round(+n||0).toLocaleString("es-AR");
 $("#today").textContent="Hoy es "+now.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"});
-let db=null,T=[],C=[],P=[],A=[],view="pend",sure=null,autoDone=false;
-const fresh={t:false,c:false,p:false,a:false},loaded={t:false,c:false,p:false,a:false};
+let db=null,T=[],C=[],P=[],A=[],X=[],view="pend",sure=null,autoDone=false;
+const fresh={t:false,c:false,p:false,a:false,x:false},loaded={t:false,c:false,p:false,a:false,x:false};
 try{view=localStorage.getItem("kama-panel-view")||"pend"}catch(e){}
 const note=(m,err)=>{const n=$("#note");n.textContent=m;n.className="note"+(err?" err":"");if(!err)setTimeout(()=>{if(n.textContent===m)n.textContent=""},2500)};
 const cname=id=>(C.find(c=>c.id===id)||{}).nombre||"";
-const ready=()=>loaded.t&&loaded.c&&loaded.p&&loaded.a;
+const ready=()=>loaded.t&&loaded.c&&loaded.p&&loaded.a&&loaded.x;
 const isLate=t=>t.estado!=="Hecho"&&t.due&&t.due<TODAY;
 /* Propuestas */
 const enEmbudo=c=>!!c.etapa;
@@ -239,6 +279,57 @@ function card(c){
   <label>Próximo ajuste<input type="date" name="proximoAjuste" value="${esc(c.proximoAjuste||"")}"></label>
   <label style="grid-column:1/-1">Qué se le propuso<input type="text" name="propuesta" value="${esc(c.propuesta||"")}" placeholder="Ej: web + redes Crecimiento"></label>
   <button class="btn sm" type="submit">Guardar</button></form></details></div>`}
+/* Prospección */
+const PEST=["Por contactar","Demo enviada","Respondió","En propuesta","No"];
+function segDue(x){if(x.estado!=="Demo enviada"||!x.enviado)return 0;
+ if(!x.seg1)return addDays(x.enviado,3)<=TODAY?1:0;
+ if(!x.seg2)return addDays(x.enviado,7)<=TODAY?2:0;return 0}
+const sinResp=x=>x.estado==="Demo enviada"&&x.seg2&&addDays(x.seg2,7)<=TODAY;
+const nextSeg=x=>!x.seg1?addDays(x.enviado,3):!x.seg2?addDays(x.enviado,7):"";
+function segMsg(x,n){const v=x.trato==="vos",hi="Hola"+(x.contacto?" "+x.contacto:"")+"!";
+ if(n===1)return hi+" ¿Pudiste ver la demo de "+x.negocio+"? Si "+(v?"querés":"quieres")+", la ajusto con tus productos reales y tus precios para que "+(v?"veas":"veas")+" cómo quedaría de verdad. Sin compromiso.";
+ return hi+" Último mensaje, para no molestarte 🙂 Trabajo con pocos negocios por mes, a propósito. Si te interesa que "+x.negocio+" reciba pedidos por WhatsApp sin pagar comisiones, "+(v?"decime":"dime")+" y te cuento cómo sigue. Si no es el momento, no hay problema."}
+const telOf=x=>String(x.tel||"").replace(/\D/g,"");
+function genLink(x){const q=new URLSearchParams({n:x.negocio});if(x.ciudad)q.set("z",x.ciudad);if(telOf(x))q.set("tel","+"+telOf(x));if(x.contacto)q.set("who",x.contacto);q.set("v",x.trato||"tu");return GEN+"?"+q}
+function pros(x){const due=segDue(x),sr=sinResp(x),cl=x.cliente&&C.find(c=>c.id===x.cliente);
+ const meta=[x.ciudad,x.ig,x.tel].filter(Boolean).map(esc).join(" · ");
+ let body="",btns="";
+ if(x.estado==="Por contactar"){body=`<p>Cargado el ${fdate(x.alta||TODAY)}</p>`;
+  btns=`<a class="btn sm" href="${esc(genLink(x))}" target="_blank" rel="noopener">Crear demo</a><button class="btn sm o" data-a="p-env">Ya le mandé la demo</button>`}
+ else if(x.estado==="Demo enviada"){
+  if(due){const m=segMsg(x,due);body=`<p class="warn" style="color:var(--gold)">Toca el seguimiento del día ${due===1?3:7}</p><p class="msg">${esc(m)}</p>`;
+   btns=`<button class="btn sm" data-a="p-copy" data-n="${due}">Copiar mensaje</button>${telOf(x)?`<a class="btn sm g" href="https://wa.me/${telOf(x)}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">Abrir WhatsApp</a>`:""}<button class="btn sm o" data-a="p-seg" data-n="${due}">Ya lo mandé</button>`}
+  else if(sr){body=`<p class="warn">Sin respuesta después de 2 seguimientos</p>`;btns=`<button class="btn sm o" data-a="p-no">Archivar</button>`}
+  else{const d=daysSince(x.enviado);body=`<p>Le mandaste la demo ${d===0?"hoy":`hace ${d} día${d===1?"":"s"}`}${nextSeg(x)?` · seguimiento el ${fdate(nextSeg(x))}`:""}</p>`}
+  btns+=`${x.abrio?"":`<button class="btn sm o" data-a="p-abrio">Abrió la demo</button>`}<button class="btn sm o" data-a="p-resp">Respondió</button>`}
+ else if(x.estado==="Respondió"){body=`<p>Respondió el ${fdate(x.respondio)}. Coordiná una charla y pasalo a Propuestas.</p>`;btns=`<button class="btn sm" data-a="p-prop">Pasar a Propuestas</button><button class="btn sm o" data-a="p-no">No le interesa</button>`}
+ else if(x.estado==="En propuesta"){body=`<p>${cl?(cl.estado==="Activo"?"¡Ya es cliente!":"En Propuestas · "+esc(cl.etapa||"")):"En Propuestas"}</p>`}
+ else{body=`<p>Archivado</p>`;btns=`<button class="btn sm o" data-a="p-react">Reactivar</button>`}
+ return `<div class="deal${due?" due":""}" data-x="${esc(x.id)}"><b>${esc(x.negocio)}${x.abrio?` <span class="pill ok">Abrió la demo</span>`:""}</b>${meta?`<p>${meta}</p>`:""}${body}
+ <div class="row">${btns}<button class="x${sure===x.id?" sure":""}" data-a="p-del" aria-label="Borrar">${sure===x.id?"¿Borrar?":"×"}</button></div>
+ <details><summary>Editar datos</summary><form class="edit" data-a="p-edit">
+  <label>Ciudad<input type="text" name="ciudad" value="${esc(x.ciudad||"")}"></label>
+  <label>Nombre de la persona<input type="text" name="contacto" value="${esc(x.contacto||"")}"></label>
+  <label>Instagram<input type="text" name="ig" value="${esc(x.ig||"")}"></label>
+  <label>WhatsApp<input type="text" name="tel" inputmode="tel" value="${esc(x.tel||"")}"></label>
+  <label>Trato<select name="trato"><option value="tu"${x.trato!=="vos"?" selected":""}>Tú</option><option value="vos"${x.trato==="vos"?" selected":""}>Vos</option></select></label>
+  <label>Notas<input type="text" name="notas" value="${esc(x.notas||"")}"></label>
+  <button class="btn sm" type="submit">Guardar</button></form></details></div>`}
+function renderPros(){
+ const hoy=X.filter(x=>x.enviado===TODAY).length,pct=Math.min(100,Math.round(hoy/META_DIA*100));
+ const env=X.filter(x=>x.enviado).length,resp=X.filter(x=>x.respondio).length,prop=X.filter(x=>x.estado==="En propuesta").length;
+ const cerr=X.filter(x=>x.cliente&&(C.find(c=>c.id===x.cliente)||{}).estado==="Activo").length;
+ const rate=(a,b)=>b?Math.round(a/b*100)+"%":"–";
+ $("#goal").innerHTML=`<div class="top"><b>Hoy: ${hoy} de ${META_DIA} demos enviadas</b><span class="note" style="margin:0">${hoy>=META_DIA?"¡Meta del día cumplida!":"Te faltan "+(META_DIA-hoy)}</span></div><div class="prog"><i style="width:${pct}%"></i></div>
+ <div class="fun"><div><b>${X.length}</b><span>Cargados</span></div><div><b>${env}</b><span>Demos enviadas</span></div><div><b>${resp}</b><span>Respondieron · ${rate(resp,env)}</span></div><div><b>${prop}</b><span>En propuesta</span></div><div><b>${cerr}</b><span>Clientes · ${rate(cerr,env)}</span></div></div>`;
+ if(!X.length){$("#v-pros").innerHTML=`<div class="empty"><b>Todavía no cargaste negocios</b>Agregalos de a uno arriba, o pegá la lista entera en "Cargar muchos de una vez".</div>`;return}
+ const ord=(a,b)=>(a.alta||"").localeCompare(b.alta||"")||(a.creado||0)-(b.creado||0);
+ const sec=(t,l,cls)=>l.length?`<h2${cls?` class="${cls}"`:""}>${t}<small>${l.length}</small></h2><div class="pros">${l.map(pros).join("")}</div>`:"";
+ const dues=X.filter(x=>segDue(x)||sinResp(x)).sort(ord),por=X.filter(x=>x.estado==="Por contactar").sort(ord);
+ const esp=X.filter(x=>x.estado==="Demo enviada"&&!segDue(x)&&!sinResp(x)).sort((a,b)=>(nextSeg(a)||"9").localeCompare(nextSeg(b)||"9"));
+ const arch=X.filter(x=>x.estado==="No"||x.estado==="En propuesta");
+ $("#v-pros").innerHTML=sec("Seguimientos para hoy",dues)+sec("Respondieron",X.filter(x=>x.estado==="Respondió"))+sec("Por contactar",por)+sec("Esperando respuesta",esp)
+  +(arch.length?`<details class="arch"><summary>Pasados a Propuestas y archivados (${arch.length})</summary><div class="pros" style="margin-top:10px">${arch.map(pros).join("")}</div></details>`:"")}
 function render(){
  const open=T.filter(t=>t.estado!=="Hecho");
  $("#n-late").textContent=open.filter(isLate).length;
@@ -246,9 +337,11 @@ function render(){
  const np=C.filter(fria).length,nc=C.filter(atrasado).length;
  $("#n-prop").textContent=np;$("#s-prop").classList.toggle("hot",np>0);
  $("#n-pay").textContent=nc;$("#s-pay").classList.toggle("hot",nc>0);
+ const ns=X.filter(x=>segDue(x)).length;$("#n-seg").textContent=loaded.x?ns:"–";$("#s-seg").classList.toggle("hot",ns>0);
  const opts=C.slice().sort((a,b)=>a.nombre.localeCompare(b.nombre)).map(c=>`<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join("");
  for(const [sel,first] of [["#f-cli","Todos los clientes"],["#t-cli","Sin cliente"]]){const s=$(sel),v=s.value;s.innerHTML=`<option value="">${first}</option>`+opts;s.value=C.some(c=>c.id===v)?v:""}
- if(!ready()){for(const k of ["pend","prop","pagos","cli","board"])$("#v-"+k).innerHTML=loading;return}
+ if(!ready()){for(const k of ["pend","pros","prop","pagos","cli","board"])$("#v-"+k).innerHTML=loading;return}
+ renderPros();
  const r=$("#f-resp").value,fc=$("#f-cli").value,F=T.filter(t=>(!r||t.resp===r)&&(!fc||t.cliente===fc)).sort(byDue),FO=F.filter(t=>t.estado!=="Hecho");
  if(!T.length)$("#v-pend").innerHTML=`<div class="empty"><b>Todavía no hay tareas</b>Cargá la primera arriba, o andá a Clientes y generá el checklist del mes de un cliente.</div>`;
  else{const done=F.filter(t=>t.estado==="Hecho").sort((a,b)=>(b.hecho||0)-(a.hecho||0)).slice(0,10);
@@ -264,7 +357,7 @@ function render(){
 }
 function setView(v){view=v;try{localStorage.setItem("kama-panel-view",v)}catch(e){}
  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
- for(const k of ["pend","prop","pagos","cli","board"])$("#v-"+k).hidden=k!==v;
+ for(const k of ["pend","pros","prop","pagos","cli","board"])$("#v-"+k).hidden=k!==v;$("#pros-tools").hidden=v!=="pros";
  $("#add-task").hidden=!(v==="pend"||v==="board");$("#filters").hidden=!(v==="pend"||v==="board");$("#add-cli").hidden=v!=="cli"}
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v)});
 document.querySelector(".stats").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){setView(b.dataset.go);scrollTo(0,0)}});
@@ -287,14 +380,42 @@ $("#add-task").addEventListener("submit",async e=>{e.preventDefault();if(!need()
 $("#add-cli").addEventListener("submit",async e=>{e.preventDefault();if(!need())return;const n=$("#c-name").value.trim();if(!n)return;const st=$("#c-st").value;
  const d={nombre:n,estado:st,plan:$("#c-plan").value,rubro:$("#c-rubro").value.trim(),creado:Date.now()};if(st==="Propuesta"){d.etapa="Contacto";d.ultimoContacto=TODAY}
  try{await db.collection("clientes").add(d);$("#c-name").value="";$("#c-rubro").value="";note("Cliente agregado")}catch(err){fail(err)}});
+function newPros(n,city,ct,trato){const d={negocio:n.slice(0,60),ciudad:(city||"").slice(0,40),ig:"",tel:"",trato,estado:"Por contactar",alta:TODAY,creado:Date.now()};
+ for(const c of ct){const t=c.trim();if(!t)continue;if(/^\+?[\d\s()-]{8,}$/.test(t))d.tel=t;else d.ig=t.startsWith("@")||/instagram\.com/.test(t)?t.replace(/^https?:\/\/(www\.)?instagram\.com\//,"@").replace(/\/$/,""):"@"+t}
+ return d}
+$("#add-pros").addEventListener("submit",async e=>{e.preventDefault();if(!need())return;const n=$("#p-name").value.trim();if(!n)return;
+ try{await db.collection("prospectos").add(newPros(n,$("#p-city").value.trim(),[$("#p-ig").value,$("#p-tel").value],$("#p-trato").value));for(const k of ["#p-name","#p-city","#p-ig","#p-tel"])$(k).value="";$("#p-name").focus();note("Negocio agregado")}catch(err){fail(err)}});
+$("#bulk-go").addEventListener("click",async()=>{if(!need())return;const lines=$("#bulk-txt").value.split(/\n/).map(l=>l.trim()).filter(Boolean);if(!lines.length)return;
+ const have=new Set(X.map(x=>x.negocio.toLowerCase()));let n=0,dup=0;const b=$("#bulk-go");b.disabled=true;
+ try{for(const l of lines.slice(0,100)){const f=l.split(/[,;\t]/);const name=f[0].trim();if(!name)continue;if(have.has(name.toLowerCase())){dup++;continue}
+   await db.collection("prospectos").add({...newPros(name,(f[1]||"").trim(),f.slice(2),$("#bulk-trato").value),creado:Date.now()+n});have.add(name.toLowerCase());n++}
+  $("#bulk-txt").value="";note(`Se cargaron ${n} negocio${n===1?"":"s"}${dup?` (${dup} ya estaba${dup===1?"":"n"})`:""}`)}catch(err){fail(err)}b.disabled=false});
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}}
 const M_=document.querySelector("main");
-M_.addEventListener("submit",async e=>{const f=e.target;if(f.dataset.a!=="edit")return;e.preventDefault();if(!need())return;
+M_.addEventListener("submit",async e=>{const f=e.target;if(f.dataset.a==="p-edit"){e.preventDefault();if(!need())return;
+ const id=f.closest("[data-x]").dataset.x,fd=new FormData(f),upd={};for(const k of ["ciudad","contacto","ig","tel","trato","notas"])upd[k]=String(fd.get(k)||"").trim().slice(0,120);
+ try{await db.doc("prospectos/"+id).update(upd);note("Datos guardados")}catch(err){fail(err)}return}
+ if(f.dataset.a!=="edit")return;e.preventDefault();if(!need())return;
  const id=f.closest(".card").dataset.c,fd=new FormData(f),upd={};for(const k of ["plan","abono","diaPago","proximoAjuste","propuesta"])upd[k]=String(fd.get(k)||"").trim();
  upd.abono=upd.abono?Math.max(0,+upd.abono):0;upd.diaPago=upd.diaPago?Math.min(31,Math.max(1,+upd.diaPago)):"";
  if(upd.abono&&!upd.proximoAjuste){const d=parse(TODAY);d.setMonth(d.getMonth()+3);upd.proximoAjuste=ymd(d)}
  try{await db.doc("clientes/"+id).update(upd);note("Datos guardados")}catch(err){fail(err)}});
 M_.addEventListener("click",async e=>{const b=e.target.closest("button[data-a]");if(!b)return;
  const a=b.dataset.a,cid=b.closest("[data-c]")?.dataset.c,c=C.find(x=>x.id===cid);
+ const xid=b.closest("[data-x]")?.dataset.x,px=X.find(x=>x.id===xid);
+ if(px){const up=async(o,m)=>{try{await db.doc("prospectos/"+xid).update(o);if(m)note(m)}catch(err){fail(err)}};
+  if(a==="p-copy"){note(await copyTxt(segMsg(px,+b.dataset.n))?"Mensaje copiado":"No se pudo copiar: seleccionalo a mano",false);return}
+  if(!need())return;
+  if(a==="p-env")return up({estado:"Demo enviada",enviado:TODAY},"Anotado: demo enviada hoy");
+  if(a==="p-seg")return up(b.dataset.n==="1"?{seg1:TODAY}:{seg2:TODAY},"Seguimiento anotado");
+  if(a==="p-abrio")return up({abrio:TODAY},"Anotado: abrió la demo");
+  if(a==="p-resp")return up({estado:"Respondió",respondio:TODAY},"¡Bien! Respondió");
+  if(a==="p-no")return up({estado:"No",archivado:TODAY},"Archivado");
+  if(a==="p-react")return up({estado:px.enviado?"Demo enviada":"Por contactar"},"Reactivado");
+  if(a==="p-prop"){try{const r=await db.collection("clientes").add({nombre:px.negocio,estado:"Propuesta",etapa:"Contacto",ultimoContacto:TODAY,plan:"",rubro:"Comida",propuesta:"Web de pedidos USD 1.200 + mantenimiento USD 149/mes",creado:Date.now()});
+    await db.doc("prospectos/"+xid).update({estado:"En propuesta",cliente:(r&&r.id)||""});note("Pasó a Propuestas")}catch(err){fail(err)}return}
+  if(a==="p-del"){if(sure!==xid){sure=xid;render();setTimeout(()=>{if(sure===xid){sure=null;render()}},3000);return}sure=null;try{await db.doc("prospectos/"+xid).delete();note("Borrado")}catch(err){fail(err)}return}
+  return}
  if(a==="ver"){$("#f-cli").value=cid;setView("pend");render();scrollTo(0,0);return}
  if(!need())return;
  if(a==="check"){b.disabled=true;try{await checklist(cid,false);note("Checklist de "+MESES[M]+" cargado")}catch(err){fail(err);b.disabled=false}return}
@@ -317,7 +438,7 @@ const timer=setTimeout(()=>{if(!ready())note("El panel tarda en conectarse. Revi
  if(!d){clearTimeout(timer);note("Para usar el panel tenés que abrirlo con tu sesión de Claude iniciada.",true);return}
  db=d;
  const sub=(col,key,set)=>db.collection(col).onSnapshot(s=>{set(s.docs.map(x=>({id:x.id,...x.data()})));loaded[key]=true;if(!s.metadata?.fromCache)fresh[key]=true;if(ready())clearTimeout(timer);render();autoChecklists()},()=>{clearTimeout(timer);note("No se pudieron leer los datos del panel.",true)});
- sub("tareas","t",v=>T=v);sub("clientes","c",v=>C=v);sub("pagos","p",v=>P=v);sub("auto","a",v=>A=v);
+ sub("tareas","t",v=>T=v);sub("clientes","c",v=>C=v);sub("pagos","p",v=>P=v);sub("auto","a",v=>A=v);sub("prospectos","x",v=>X=v);
 });
 }
 </script>
