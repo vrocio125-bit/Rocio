@@ -310,7 +310,7 @@ section{padding-block:clamp(72px,10vw,120px)}
 .skills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .skills li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.88rem}
 .sign{font-family:var(--f-script);font-style:italic;font-size:1.8rem;color:var(--red-ink);line-height:1}
-@media (max-width:780px){.about{grid-template-columns:1fr}.about-copy{text-align:center;justify-items:center}.skills{justify-content:center}.portrait-wrap{max-width:280px}}
+@media (max-width:780px){.about{grid-template-columns:1fr}.about-copy{text-align:center;justify-items:center}.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px;margin-left:auto;margin-right:auto}.skills li{text-align:center;padding:9px 4px;line-height:1.25;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:clamp(.66rem,3.2vw,.88rem)}@media(max-width:340px){.skills li{white-space:normal}}.portrait-wrap{max-width:280px}}
 
 /* Cupos */
 .cupos{background:var(--dark);color:var(--on-dark)}
@@ -1562,7 +1562,7 @@ h1 em,h2 em,h3 em,.hero h1 em,.dark-band h2 em,.cupos h2 em,.foot-big em,.about 
         <span class="label">Sobre mí</span>
         <blockquote>“Soy Rocío, creadora de KAMA. Como el camaleón, <em>me adapto a cada negocio</em>: escucho cómo vendés y armo una página que se vea tan bien online como en persona.”</blockquote>
         <div class="firma"><span class="rkm" aria-hidden="true"></span><span>Rocío Karen Vera<br><small>Fundadora de KAMA</small></span></div>
-        <ul class="skills" aria-label="Lo que combino en cada proyecto"><li>Estrategia digital</li><li>Diseño web a medida</li><li>Tiendas online</li><li>Campañas publicitarias</li><li>Posicionamiento de marca</li><li>Crecimiento en ventas</li></ul>
+        <ul class="skills" aria-label="Lo que combino en cada proyecto"><li>Estrategia digital</li><li>Posicionamiento de marca</li><li>Diseño web a medida</li><li>Tiendas online</li><li>Campañas publicitarias</li><li>Crecimiento en ventas</li></ul>
       </div>
     </div>
   </section>
