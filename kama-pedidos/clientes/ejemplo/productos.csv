@@ -1,0 +1,15 @@
+categoria,nombre,descripcion,precio,foto,opciones,etiqueta,destacado,disponible
+Panes,Baguette tradicional,"Corteza crujiente, miga alveolada. 250 g.",1.8,baguette.jpg,,,,
+Panes,Hogaza de masa madre,"Fermentación de 24 h, harina de espelta. 800 g.",5.5,masa-madre.jpg,"Corte: Entera, En rebanadas",,si,
+Bollería,Croissant de mantequilla,Hojaldrado durante tres días con mantequilla francesa.,2.2,croissant.jpg,"Relleno: Solo, Chocolate (+0.5), Crema (+0.5)",,si,
+Bollería,Cookies con chocolate,Caja de 4. Crujientes por fuera y tiernas por dentro.,6,cookies.jpg,,,,
+Bollería,Donuts glaseados,Caja de 4 con glaseados de colores.,7.5,donuts.jpg,,Nuevo,,
+Tartas,Tarta de chocolate,"Bizcocho de cacao, ganache y crema de chocolate.",28,tarta-chocolate.jpg,"Tamaño: 6 raciones, 10 raciones (+12); Extras (varios): Frutos rojos (+3), Vela y cartel (+2)",Por encargo 48 h,si,
+Tartas,Cheesecake de frutos rojos,Cremosa y horneada a baja temperatura.,26,cheesecake.jpg,"Tamaño: 6 raciones, 10 raciones (+10)",Por encargo 48 h,,
+Tartas,Tarta de trufa,Tres chocolates con trufas artesanas.,30,tarta-trufas.jpg,"Tamaño: 6 raciones, 10 raciones (+12)",Por encargo 48 h,,
+Tartas,Tarta de celebración,"Bizcocho de vainilla, flores naturales y mensaje a elección.",45,tarta-celebracion.jpg,"Tamaño: 10 raciones, 20 raciones (+30)",Por encargo 72 h,,no
+Dulces,Macarons,"Caja de 6, sabores variados.",9,macarons.jpg,"Caja: 6 unidades, 12 unidades (+8)",,,
+Dulces,Brownie,Con nueces y chocolate negro.,3.5,brownie.jpg,,Sin gluten,,
+Dulces,Cupcakes,"Caja de 4, crema de chocolate.",11,cupcakes.jpg,,,,
+Desayunos,Tortitas con frutos rojos,"Tres tortitas, sirope de arce y frutos rojos.",7.9,tortitas.jpg,"Extras (varios): Nata (+1), Plátano (+1)",,,
+Desayunos,Batido de chocolate,"Con galleta y fresa. 400 ml.",4.5,batido.jpg,"Leche: Entera, Sin lactosa, Avena (+0.5)",,,

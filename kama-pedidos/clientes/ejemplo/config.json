@@ -1,0 +1,52 @@
+{
+  "slug": "obrador-lola",
+  "ejemplo": true,
+  "negocio": {
+    "nombre": "Obrador Lola",
+    "tipo": "panaderia",
+    "eslogan": "Pan, tartas y bollería hechos a mano cada mañana.",
+    "descripcion": "Somos un obrador de barrio. Horneamos todo en el día con masa madre, mantequilla de verdad y fruta de temporada. Pide por aquí, te confirmamos por WhatsApp y lo tienes listo para recoger o en tu casa.",
+    "ciudad": "Madrid",
+    "pais": "ES",
+    "direccion": "Calle de Ejemplo 12, Madrid",
+    "mapa": "https://maps.google.com/?q=Madrid",
+    "instagram": "",
+    "whatsapp": "34600000000",
+    "moneda": "EUR",
+    "idioma": "es-ES",
+    "trato": "tu",
+    "color": "#7A3E2B",
+    "logo": "",
+    "portada": "fotos/portada.jpg",
+    "url": "https://kama-web.netlify.app/ejemplo/"
+  },
+  "horarios": {
+    "zona": "Europe/Madrid",
+    "lun": "8:00-14:00, 17:00-20:30",
+    "mar": "8:00-14:00, 17:00-20:30",
+    "mie": "8:00-14:00, 17:00-20:30",
+    "jue": "8:00-14:00, 17:00-20:30",
+    "vie": "8:00-20:30",
+    "sab": "9:00-15:00",
+    "dom": "cerrado",
+    "pedidosFueraDeHorario": true
+  },
+  "entrega": {
+    "retiro": true,
+    "envio": true,
+    "zonas": [
+      { "nombre": "Chamberí y Centro", "costo": 3 },
+      { "nombre": "Salamanca y Retiro", "costo": 4 },
+      { "nombre": "Resto de Madrid", "costo": 6 }
+    ],
+    "gratisDesde": 40,
+    "minimoEnvio": 15,
+    "programar": true
+  },
+  "pagos": ["Efectivo", "Bizum", "Tarjeta al recoger o al recibir"],
+  "aviso": "Encargos de tartas con 48 h de antelación.",
+  "textos": {
+    "retiro": "Recoger en el obrador",
+    "agregar": "Añadir"
+  }
+}
