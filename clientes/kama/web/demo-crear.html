@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Generador de demos · KAMA</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FAF5EE">
+<link rel="icon" href="/trab/kama-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#FAF5EE;--paper:#fff;--ink:#000;--mut:#3d332d;--line:#E2D4C0;--gold-t:#8A6428;--dark:#17110D;--wa:#1F9D5A;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold-t);outline-offset:2px}
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+header .w{display:flex;align-items:center;gap:14px;padding-block:12px}
+header img{height:30px;width:auto}
+header h1{margin:0;font-family:"Instrument Serif",serif;font-weight:400;font-size:1.5rem;line-height:1.1}
+.w{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:28px;align-items:start;padding-block:24px 60px}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px}
+.card+.card{margin-top:16px}
+.card h2{margin:0 0 4px;font-family:"Instrument Serif",serif;font-weight:400;font-size:1.45rem}
+.card .hint{margin:0 0 14px;font-size:.9rem;color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+label{display:block;font-size:.88rem;font-weight:600;margin:0 0 12px}
+label span{font-weight:400;color:var(--mut)}
+input,select,textarea{display:block;width:100%;margin-top:5px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--bg);font-size:1rem}
+textarea{resize:vertical;min-height:150px;line-height:1.45}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center}
+.sw button{width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--dark)}
+.sw input[type=color]{width:44px;height:38px;padding:2px;margin:0;border-radius:10px}
+.seg{display:inline-grid;grid-auto-flow:column;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;margin-top:5px}
+.seg button{border:0;background:none;border-radius:9px;padding:7px 14px;cursor:pointer;font-size:.9rem}
+.seg button[aria-pressed=true]{background:var(--dark);color:#fff}
+.prods{display:grid;gap:8px}
+.pr{display:grid;grid-template-columns:minmax(0,1.6fr) 96px minmax(0,1.3fr) 36px;gap:6px;align-items:center}
+.pr input{margin:0;padding:9px 10px;font-size:.93rem}
+.pr button{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:1.1rem}
+@media(max-width:560px){.pr{grid-template-columns:minmax(0,1fr) 84px 36px}.pr .d{grid-column:1/3}}
+.small{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lnk{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:7px 14px;font-size:.88rem;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:600;text-decoration:none;background:var(--dark);color:#fff;min-height:46px;cursor:pointer;font-size:.95rem}
+.btn.wa{background:var(--wa)}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.url{font-size:.85rem;word-break:break-all;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0}
+.side{position:sticky;top:16px}
+@media(max-width:960px){.side{position:static}}
+.frame{background:var(--dark);border-radius:40px;padding:10px;width:min(100%,370px);margin:0 auto}
+.frame iframe{display:block;width:100%;height:640px;border:0;border-radius:31px;background:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 18px;border-radius:99px;font-size:.92rem;z-index:9}
+.hist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hist li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:.92rem}
+.hist small{color:var(--mut)}
+.err{color:#A3261B;font-size:.88rem;margin:6px 0 0}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="/trab/kama-logo.png" alt="KAMA" width="90" height="30"><h1>Generador de demos</h1></div></header>
+<main class="w grid">
+  <div>
+    <section class="card">
+      <h2>1 · El negocio</h2>
+      <p class="hint">Con el nombre y el rubro ya alcanza. Lo demás suma para que se sienta hecha a medida.</p>
+      <div class="row">
+        <label>Nombre del negocio<input id="n" maxlength="48" placeholder="Ej: Panadería Lola" autocomplete="off"></label>
+        <label>Rubro<select id="t"></select></label>
+      </div>
+      <div class="row">
+        <label>Ciudad <span>(opcional)</span><input id="z" maxlength="40" placeholder="Ej: Madrid" autocomplete="off"></label>
+        <label>Moneda<select id="m"></select></label>
+      </div>
+      <div class="row">
+        <div><label style="margin-bottom:4px">Trato</label><div class="seg" id="v"><button type="button" data-v="tu" aria-pressed="true">Tú</button><button type="button" data-v="vos" aria-pressed="false">Vos</button></div></div>
+        <div><label style="margin-bottom:4px">Color de su marca</label><div class="sw" id="sw"></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2 · Productos</h2>
+      <p class="hint">Vienen de ejemplo según el rubro. Si copiás 3 o 4 productos reales de su Instagram o carta, impacta mucho más.</p>
+      <div class="prods" id="prods"></div>
+      <div class="small"><button type="button" class="lnk" id="addP">+ Agregar producto</button><button type="button" class="lnk" id="resetP">Volver a los de ejemplo</button></div>
+    </section>
+
+    <section class="card">
+      <h2>3 · Enviar</h2>
+      <p class="hint">Si ponés su WhatsApp, el botón verde te abre el chat con el mensaje listo. Si es por Instagram, copiá el mensaje.</p>
+      <div class="row">
+        <label>Nombre de la persona <span>(opcional)</span><input id="who" maxlength="30" placeholder="Ej: Laura" autocomplete="off"></label>
+        <label>WhatsApp del negocio <span>(opcional, con código de país)</span><input id="tel" inputmode="tel" placeholder="Ej: +34 612 345 678" autocomplete="off"></label>
+      </div>
+      <label>Link de la demo<p class="url" id="url"></p></label>
+      <label>Mensaje<textarea id="msg"></textarea></label>
+      <p class="err" id="err" hidden>Poné el nombre del negocio para generar la demo.</p>
+      <div class="acts">
+        <a class="btn wa" id="send" target="_blank" rel="noopener" aria-disabled="true">Enviar por WhatsApp</a>
+        <button type="button" class="btn" id="cpMsg">Copiar mensaje</button>
+        <button type="button" class="btn o" id="cpUrl">Copiar link</button>
+        <a class="btn o" id="open" target="_blank" rel="noopener">Abrir demo</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Demos enviadas</h2>
+      <p class="hint">Se guardan solo en este dispositivo. Cuando un negocio abre su demo, te llega un mail con el asunto "👀 … abrió la demo".</p>
+      <ul class="hist" id="hist"></ul>
+    </section>
+  </div>
+
+  <aside class="side">
+    <div class="frame"><iframe id="pv" title="Vista previa de la demo"></iframe></div>
+  </aside>
+</main>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="/demo-data.js"></script>
+<script>
+(function(){
+  var D=window.KAMA_DEMO,$=function(id){return document.getElementById(id);};
+  var COLORS=["8A4B2A","B23A48","D9822B","2E6B4F","1F4E79","6B3FA0","17110D","C9A227"];
+  var state={v:"tu",c:COLORS[0],prods:[],edited:false};
+  var vTouched=false;
+
+  Object.keys(D.TIPOS).forEach(function(k){var o=new Option(D.TIPOS[k].label,k);$("t").add(o);});
+  Object.keys(D.MONEDAS).forEach(function(k){$("m").add(new Option(D.MONEDAS[k].label,k));});
+
+  COLORS.forEach(function(c){var b=document.createElement("button");b.type="button";b.style.background="#"+c;b.dataset.c=c;
+    b.setAttribute("aria-label","Color #"+c);b.setAttribute("aria-pressed",String(c===state.c));
+    b.onclick=function(){setColor(c);};$("sw").appendChild(b);});
+  var pick=document.createElement("input");pick.type="color";pick.value="#"+state.c;pick.setAttribute("aria-label","Otro color");
+  pick.oninput=function(){setColor(pick.value.slice(1));};$("sw").appendChild(pick);
+  function setColor(c){state.c=c.toUpperCase();pick.value="#"+c;
+    $("sw").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.c===state.c));});refresh();}
+
+  $("v").querySelectorAll("button").forEach(function(b){b.onclick=function(){vTouched=true;setV(b.dataset.v);};});
+  function setV(v){state.v=v;$("v").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===v));});refresh();}
+
+  function loadDefaults(){state.prods=D.defaults($("t").value,$("m").value);state.edited=false;drawProds();}
+  function drawProds(){var box=$("prods");box.textContent="";
+    state.prods.forEach(function(p,i){var r=document.createElement("div");r.className="pr";
+      var a=inp(p.n,"Producto",function(v){p.n=v;}),b=inp(p.pr,"Precio",function(v){p.pr=parseFloat(String(v).replace(",","."))||0;}),
+          c=inp(p.d,"Detalle (opcional)",function(v){p.d=v;});
+      b.inputMode="decimal";c.className="d";
+      var x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Quitar producto");
+      x.onclick=function(){state.prods.splice(i,1);state.edited=true;drawProds();refresh();};
+      r.append(a,b,c,x);box.appendChild(r);});
+    $("addP").disabled=state.prods.length>=8;}
+  function inp(val,ph,set){var e=document.createElement("input");e.value=val==null?"":val;e.placeholder=ph;e.setAttribute("aria-label",ph);
+    e.oninput=function(){set(e.value);state.edited=true;refresh();};return e;}
+  $("addP").onclick=function(){if(state.prods.length<8){state.prods.push({n:"",pr:0,d:""});state.edited=true;drawProds();$("prods").lastChild.firstChild.focus();}};
+  $("resetP").onclick=function(){loadDefaults();refresh();};
+  $("t").onchange=function(){if(!state.edited||confirm("¿Cambiar los productos por los de ejemplo de este rubro?"))loadDefaults();refresh();};
+  $("m").onchange=function(){if(!vTouched)setV(D.MONEDAS[$("m").value].vos?"vos":"tu");
+    if(!state.edited)loadDefaults();refresh();};
+
+  function link(prev){var n=$("n").value.trim(),p=[];
+    function add(k,v){p.push(k+"="+encodeURIComponent(v));}
+    add("n",n||"Tu negocio");add("t",$("t").value);if($("z").value.trim())add("z",$("z").value.trim());
+    add("m",$("m").value);add("v",state.v);add("c",state.c);
+    var def=D.encode(D.defaults($("t").value,$("m").value)),cur=D.encode(state.prods);
+    if(cur&&cur!==def)add("p",cur);
+    if(prev)add("prev","1");
+    return location.origin+"/demo?"+p.join("&");}
+  function message(url){var n=$("n").value.trim(),who=$("who").value.trim(),vos=state.v==="vos";
+    return "Hola"+(who?" "+who:"")+"! Soy Rocío, de KAMA. Vi "+n+" y "+(vos?"te armé":"te preparé")+" una muestra de cómo podrían recibir pedidos por WhatsApp desde su propia web, sin comisiones por pedido:\n\n"+url+"\n\n"
+      +(vos?"Probala, lleva 1 minuto. Si te gusta, te cuento cómo la dejamos lista en 7 días.":"Pruébala, toma 1 minuto. Si te gusta, te cuento cómo la dejamos lista en 7 días.");}
+
+  var msgTouched=false,lastAuto="",timer;
+  $("msg").oninput=function(){msgTouched=$("msg").value!==lastAuto;};
+  ["n","z","who","tel"].forEach(function(id){$(id).oninput=refresh;});
+  function refresh(){var n=$("n").value.trim(),url=link(false);
+    $("url").textContent=n?url:"Escribí el nombre del negocio";
+    var auto=n?message(url):"";if(!msgTouched){$("msg").value=auto;}lastAuto=auto;
+    $("open").href=link(true);$("err").hidden=true;
+    var tel=$("tel").value.replace(/\D/g,"");
+    $("send").setAttribute("aria-disabled",String(!(n&&tel.length>=8)));
+    $("send").href=tel.length>=8?"https://wa.me/"+tel+"?text="+encodeURIComponent($("msg").value):"#";
+    clearTimeout(timer);timer=setTimeout(function(){var src=link(true);if($("pv").src!==src)$("pv").src=src;},350);}
+  $("msg").addEventListener("input",function(){var tel=$("tel").value.replace(/\D/g,"");if(tel.length>=8)$("send").href="https://wa.me/"+tel+"?text="+encodeURIComponent($("msg").value);});
+
+  function need(){if(!$("n").value.trim()){$("err").hidden=false;$("n").focus();return false;}return true;}
+  function copy(txt,ok){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast(ok);},function(){
+    var t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy");toast(ok);}catch(e){toast("No se pudo copiar");}t.remove();});}
+  function toast(t){var e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(function(){e.hidden=true;},1800);}
+  $("cpMsg").onclick=function(){if(need()){copy($("msg").value,"Mensaje copiado");save();}};
+  $("cpUrl").onclick=function(){if(need()){copy(link(false),"Link copiado");save();}};
+  $("send").onclick=function(){if(need())save();};
+  $("open").onclick=function(e){if(!need())e.preventDefault();};
+
+  // Historial en este dispositivo
+  function getH(){try{return JSON.parse(localStorage.getItem("kama-demos")||"[]");}catch(e){return [];}}
+  function save(){var h=getH(),n=$("n").value.trim(),url=link(false);
+    h=h.filter(function(x){return x.url!==url;});h.unshift({n:n,url:url,f:new Date().toISOString().slice(0,10)});
+    try{localStorage.setItem("kama-demos",JSON.stringify(h.slice(0,40)));}catch(e){}drawH();}
+  function drawH(){var ul=$("hist"),h=getH();ul.textContent="";
+    if(!h.length){var li=document.createElement("li");li.textContent="Todavía no enviaste ninguna.";ul.appendChild(li);return;}
+    h.forEach(function(x){var li=document.createElement("li");var s=document.createElement("span");s.textContent=x.n+" ";
+      var sm=document.createElement("small");sm.textContent=x.f.split("-").reverse().join("/");s.appendChild(sm);
+      var a=document.createElement("a");a.href=x.url+"&prev=1";a.target="_blank";a.rel="noopener";a.textContent="Ver";
+      li.append(s,a);ul.appendChild(li);});}
+
+  loadDefaults();drawH();refresh();
+})();
+</script>
+</body></html>
