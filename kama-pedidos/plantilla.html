@@ -7,8 +7,8 @@
 <meta property="og:type" content="website"><meta property="og:title" content="{{TITLE}}"><meta property="og:description" content="{{DESC}}">
 <meta property="og:image" content="{{OGIMG}}"><meta property="og:url" content="{{URL}}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{{COLOR}}">{{ROBOTS}}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&display=swap">
+<link rel="preload" href="fuentes/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<style>{{FONTS}}</style>
 <script type="application/ld+json">{{LD}}</script>
 <style>
 :root{--brand:{{COLOR}};--on:{{ONCOLOR}};--bg:#FBF8F4;--paper:#fff;--ink:#14100D;--mut:#5A4E45;--line:#E9E0D5;--soft:color-mix(in srgb,var(--brand) 9%,#fff);--ok:#1F8A4C;--wa:#1FA855;--err:#B3261E;--r:18px;color-scheme:light}
@@ -168,6 +168,8 @@ textarea.in{min-height:70px;resize:vertical}
 .sum div{display:flex;justify-content:space-between}
 .sum .tot{font-weight:700;font-size:1.15rem;margin-top:4px}
 .warn{background:#FFF4E5;border-radius:12px;padding:10px 12px;font-size:.9rem;margin-top:12px}
+.priv{font-size:.78rem;color:var(--mut);margin:0 0 8px;line-height:1.35}.priv a{color:inherit}
+footer .legal{display:inline-flex;gap:12px;margin-left:14px;flex-wrap:wrap}
 .errs{color:var(--err);font-size:.9rem;margin:0 0 8px;font-weight:500}
 .done{background:#E8F6EE;border-radius:12px;padding:12px;font-weight:500;margin-bottom:10px}
 .empty{color:var(--mut);text-align:center;padding:30px 0}
@@ -205,7 +207,7 @@ textarea.in{min-height:70px;resize:vertical}
   {{INFO}}
  </section>
 </main>
-<footer><div class="w"><span>© {{YEAR}} {{NAME}}</span><span>{{IG}} <a href="https://kama-web.netlify.app/comida" target="_blank" rel="noopener">{{T_HECHO}}</a></span></div></footer>
+<footer><div class="w"><span>© {{YEAR}} {{NAME}}{{LEGALLINKS}}</span><span>{{IG}} <a href="https://kama-web.netlify.app/comida" target="_blank" rel="noopener">{{T_HECHO}}</a></span></div></footer>
 <div class="float" id="float" hidden><button type="button" id="floatbtn"><span id="floatn"></span><span>{{T_VERPEDIDO}} →</span></button></div>
 
 <dialog id="pd" aria-labelledby="pd-t"><div class="db" id="pd-b"></div><div class="df"><button type="button" class="btn" id="pd-add"></button></div></dialog>
@@ -306,7 +308,7 @@ function renderCart(){const b=$("#cart-b"),f=$("#cart-f");
  <label class="lbl" for="u-notas">${esc(T.notas)}</label><textarea class="in" id="u-notas" placeholder="${esc(T.notasPh)}">${esc(user.notas||"")}</textarea>
  <div class="sum"><div><span>${esc(T.subtotal)}</span><span>${money(s)}</span></div>${ent==="envio"?`<div><span>${esc(T.costoEnvio)}</span><span>${user.zona!==""&&user.zona!=null&&D.E.zonas[user.zona]?(ev?money(ev):esc(T.gratis)):"—"}</span></div>`:""}<div class="tot"><span>${esc(T.total)}</span><span>${money(tot)}</span></div></div>
  ${warns.map(w=>`<p class="warn">${esc(w)}</p>`).join("")}`;
- f.innerHTML=`${err?`<p class="errs" role="alert">${esc(err)}</p>`:""}<button type="button" class="btn wa" id="send"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>${esc(T.enviar)}</button>`}
+ f.innerHTML=`${err?`<p class="errs" role="alert">${esc(err)}</p>`:""}${D.legal?`<p class="priv">${esc(fill(T.privNota,{n:D.n}))} <a href="legal.html#privacidad" target="_blank" rel="noopener">${esc(T.privacidad)}</a></p>`:""}<button type="button" class="btn wa" id="send"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>${esc(T.enviar)}</button>`}
 function readUser(){const v=id=>{const x=document.getElementById(id);return x?x.value:undefined};
  const r=$("#cart-b input[name=ent]:checked");if(r)user.ent=r.value;const c=$("#cart-b input[name=cuando]:checked");if(c)user.cuando=c.value;
  for(const[k,id]of[["zona","u-zona"],["dir","u-dir"],["nom","u-nom"],["fecha","u-fecha"],["pago","u-pago"],["notas","u-notas"]]){const x=v(id);if(x!==undefined)user[k]=x}

@@ -412,7 +412,7 @@ M_.addEventListener("click",async e=>{const b=e.target.closest("button[data-a]")
   if(a==="p-resp")return up({estado:"Respondió",respondio:TODAY},"¡Bien! Respondió");
   if(a==="p-no")return up({estado:"No",archivado:TODAY},"Archivado");
   if(a==="p-react")return up({estado:px.enviado?"Demo enviada":"Por contactar"},"Reactivado");
-  if(a==="p-prop"){try{const r=await db.collection("clientes").add({nombre:px.negocio,estado:"Propuesta",etapa:"Contacto",ultimoContacto:TODAY,plan:"",rubro:"Comida",propuesta:"Web de pedidos USD 1.200 + mantenimiento USD 149/mes",creado:Date.now()});
+  if(a==="p-prop"){try{const r=await db.collection("clientes").add({nombre:px.negocio,estado:"Propuesta",etapa:"Contacto",ultimoContacto:TODAY,plan:"",rubro:"Comida",propuesta:"Web de pedidos USD 1.200 + mantenimiento USD o € 199/mes",creado:Date.now()});
     await db.doc("prospectos/"+xid).update({estado:"En propuesta",cliente:(r&&r.id)||""});note("Pasó a Propuestas")}catch(err){fail(err)}return}
   if(a==="p-del"){if(sure!==xid){sure=xid;render();setTimeout(()=>{if(sure===xid){sure=null;render()}},3000);return}sure=null;try{await db.doc("prospectos/"+xid).delete();note("Borrado")}catch(err){fail(err)}return}
   return}

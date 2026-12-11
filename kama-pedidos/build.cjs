@@ -25,7 +25,9 @@ const BASE = {
   comoPedir: "Cómo pedir", paso1: "Elige tus productos", paso2: "Indica cómo lo quieres recibir", paso3: "Envía el pedido por WhatsApp y te lo confirmamos",
   verMapa: "Ver en el mapa", hechoPor: "Web hecha por KAMA", quitar: "Quitar", hoy: "hoy", manana: "mañana",
   envioDesde: "Envío desde {x}", gratisDesde: "Envío gratis desde {x}", minimoEnvio: "Pedido mínimo para envío: {x}", cerradoDia: "Cerrado",
-  ejemplo: "Ejemplo de web de pedidos hecha por KAMA · Los datos son ficticios", ejemploCta: "Quiero una así"
+  ejemplo: "Ejemplo de web de pedidos hecha por KAMA · Los datos son ficticios", ejemploCta: "Quiero una así",
+  privNota: "Al enviar, tus datos van al WhatsApp de {n} solo para gestionar tu pedido.", privacidad: "Privacidad",
+  avisoLegal: "Aviso legal", cookies: "Cookies"
 };
 const VOS = {
   vacio: "Tu pedido está vacío. Agregá productos de la carta.", entrega: "¿Cómo lo querés recibir?", escribenos: "Escribinos",
@@ -130,7 +132,7 @@ const desc = (N.descripcion || N.eslogan || "").slice(0, 160);
 const DATA = { n: N.nombre, wa: String(N.whatsapp).replace(/\D/g, ""), cur: N.moneda, loc: N.idioma || "es", dec: DEC[N.moneda] ?? 2, slug,
   P: P.map(({ id, n, p, op, off, f, d }) => ({ id, n, p, op, off, f, d })), T, HOR, tz: H.zona || "", fuera: H.pedidosFueraDeHorario !== false,
   E: { retiro: !!E.retiro, envio: !!(E.envio && zonas.length), zonas, gratis: E.gratisDesde || 0, minimo: E.minimoEnvio || 0, programar: E.programar !== false },
-  pagos: cfg.pagos || [] };
+  pagos: cfg.pagos || [], legal: !!cfg.legal };
 
 /* ---------- Armar ---------- */
 const V = {
@@ -141,6 +143,8 @@ const V = {
   FACTS: facts.map(f => `<span>${e(f)}</span>`).join(""), AVISO: cfg.aviso ? `<p class="aviso">${e(cfg.aviso)}</p>` : "",
   EJEMPLO: cfg.ejemplo ? `<div class="kama-rib"><span>${e(T.ejemplo)}</span><a href="https://kama-web.netlify.app/comida">${e(T.ejemploCta)} →</a></div>` : "",
   ROBOTS: cfg.ejemplo ? '\n<meta name="robots" content="noindex">' : "",
+  FONTS: fs.readFileSync(path.join(__dirname, "fuentes", "fuentes.css"), "utf8").replace(/\s+/g, " "),
+  LEGALLINKS: cfg.legal ? `<span class="legal"><a href="legal.html#aviso">${e(T.avisoLegal)}</a><a href="legal.html#privacidad">${e(T.privacidad)}</a><a href="legal.html#cookies">${e(T.cookies)}</a></span>` : "",
   NAV: navHTML, CATALOG: catalogHTML, INFO: infoHTML, IG: N.instagram ? `<a href="https://instagram.com/${e(N.instagram.replace(/^@/, ""))}" target="_blank" rel="noopener">Instagram</a>` : "",
   WA: e(DATA.wa), T_VERCARTA: e(T.verCarta), T_ESCRIBENOS: e(T.escribenos), T_BUSCAR: e(T.buscar), T_SINRES: e(T.sinResultados),
   T_COMO: e(T.comoPedir), T_P1: e(T.paso1), T_P2: e(T.paso2), T_P3: e(T.paso3), T_HECHO: e(T.hechoPor), T_TUPEDIDO: e(T.tuPedido), T_VERPEDIDO: e(T.verPedido),
@@ -153,6 +157,9 @@ fs.writeFileSync(path.join(out, "index.html"), html);
 const fdir = path.join(dir, "fotos");
 if (fs.existsSync(fdir)) for (const f of fs.readdirSync(fdir)) fs.copyFileSync(path.join(fdir, f), path.join(out, "fotos", f));
 if (N.logo && fs.existsSync(path.join(dir, N.logo))) fs.copyFileSync(path.join(dir, N.logo), path.join(out, N.logo));
+for (const f of fs.readdirSync(path.join(__dirname, "fuentes"))) if (f.endsWith(".woff2")) { fs.mkdirSync(path.join(out, "fuentes"), { recursive: true }); fs.copyFileSync(path.join(__dirname, "fuentes", f), path.join(out, "fuentes", f)); }
+if (cfg.legal) fs.writeFileSync(path.join(out, "legal.html"), require("./legal.cjs")({ cfg, N, e, wa: DATA.wa, color, on: V.ONCOLOR, fonts: V.FONTS }));
+else if (N.pais === "ES") console.warn("Ojo: negocio en España sin datos legales (cfg.legal). La web necesita aviso legal y privacidad.");
 const faltan = P.filter(p => p.f && !fs.existsSync(path.join(fdir, p.f))).map(p => p.f);
 console.log(`ok · ${N.nombre} · ${P.length} productos en ${CATS.length} categorías → dist/${slug}/`);
 if (faltan.length) console.warn("Ojo, faltan fotos:", faltan.join(", "));

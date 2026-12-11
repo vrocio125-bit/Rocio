@@ -28,6 +28,7 @@ Ejemplo publicado: https://kama-web.netlify.app/ejemplo/
 | `entrega` | `retiro`, `envio`, `zonas` (nombre y costo), `gratisDesde`, `minimoEnvio`, `programar` (dejar elegir día y hora) |
 | `pagos` | Lista de formas de pago |
 | `aviso` | Franja arriba de la carta (promos, feriados). Vacío = no se muestra |
+| `legal` | **Obligatorio en España.** `titular`, `nif`, `domicilio`, `email`, `registro` (si es sociedad) y `preciosConIVA`. Genera `legal.html` con aviso legal, privacidad y cookies, links en el pie y una nota de privacidad en el carrito |
 | `textos` | Para cambiar cualquier texto. Ej: `"retiro": "Recoger en tienda"`, `"agregar": "Añadir"` |
 
 ## productos.csv
@@ -57,6 +58,10 @@ Columnas: `categoria, nombre, descripcion, precio, foto, opciones, etiqueta, des
 - **Mensaje de WhatsApp ordenado:** productos, opciones, total, entrega, pago y número de pedido.
 - **Google y vista previa:** la carta va escrita en la página, con datos estructurados del negocio (horarios, dirección) y vista previa al compartir.
 - **Pie de página:** "Web hecha por KAMA", con link a la landing.
+
+## Legal (España)
+- El texto legal es un **modelo de base** pensado para estas webs: no guardan datos en servidores, no usan cookies de seguimiento y las fuentes van dentro de la web. Pedile al cliente que lo revise con su gestoría.
+- Si el cliente agrega Google Analytics, píxel de Meta u otro servicio externo, hay que sumar un banner de consentimiento y actualizar la política de cookies.
 
 ## Fotos del ejemplo
 Las fotos de `clientes/ejemplo` son de Pexels (licencia libre, uso comercial permitido). En clientes reales van sus propias fotos.

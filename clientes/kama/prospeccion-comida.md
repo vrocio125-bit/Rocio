@@ -53,7 +53,7 @@ Después del día 7, si no responde, el Panel te propone archivarlo a la semana.
 ## Cuando responde
 1. "Respondió" en el Panel.
 2. Proponé una llamada corta de 15 minutos para ver su caso.
-3. "Pasar a Propuestas": queda en el embudo de Propuestas con "Web de pedidos USD 1.200 + mantenimiento USD 149/mes".
+3. "Pasar a Propuestas": queda en el embudo de Propuestas con "Web de pedidos USD 1.200 + mantenimiento 199 USD o € por mes".
 
 ## Números a mirar cada semana
 - **Respondieron / demos enviadas:** si está por debajo del 10%, cambiar el primer mensaje o el tipo de negocio.

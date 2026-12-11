@@ -35,18 +35,39 @@
     "retiro": true,
     "envio": true,
     "zonas": [
-      { "nombre": "Chamberí y Centro", "costo": 3 },
-      { "nombre": "Salamanca y Retiro", "costo": 4 },
-      { "nombre": "Resto de Madrid", "costo": 6 }
+      {
+        "nombre": "Chamberí y Centro",
+        "costo": 3
+      },
+      {
+        "nombre": "Salamanca y Retiro",
+        "costo": 4
+      },
+      {
+        "nombre": "Resto de Madrid",
+        "costo": 6
+      }
     ],
     "gratisDesde": 40,
     "minimoEnvio": 15,
     "programar": true
   },
-  "pagos": ["Efectivo", "Bizum", "Tarjeta al recoger o al recibir"],
+  "pagos": [
+    "Efectivo",
+    "Bizum",
+    "Tarjeta al recoger o al recibir"
+  ],
   "aviso": "Encargos de tartas con 48 h de antelación.",
   "textos": {
     "retiro": "Recoger en el obrador",
     "agregar": "Añadir"
+  },
+  "legal": {
+    "titular": "Obrador Lola S.L. (empresa ficticia de ejemplo)",
+    "nif": "B00000000",
+    "domicilio": "Calle de Ejemplo 12, 28010 Madrid",
+    "email": "hola@ejemplo.com",
+    "registro": "",
+    "preciosConIVA": true
   }
 }

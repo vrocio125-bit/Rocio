@@ -184,6 +184,7 @@ button,input{font:inherit;color:inherit}
       note:"Los productos y precios son de ejemplo. En tu web van los tuyos, con tus fotos.",ask:"¿Me cuentas cómo sigue?",
       sys:"Así le llega el pedido al WhatsApp de ",sys2:": con productos, total y entrega, listo para confirmar. Pruébalo de nuevo cuando quieras."};
 
+  if(mon==="EUR"){$("more").href="/es";var sb=document.querySelectorAll("#seg button");sb[0].textContent="Recoger en tienda";}
   document.title=(hasName?n+" · ":"")+"Vista previa de tu web de pedidos · KAMA";
   $("nm").textContent=n; $("waName").textContent=n; $("mono").textContent=ini; $("mono2").textContent=ini;
   $("sub").textContent=D.TIPOS[tipo].label.split(" /")[0]+(ciudad?" · "+ciudad:"");
@@ -228,7 +229,7 @@ button,input{font:inherit;color:inherit}
   $("pedir").onclick=function(){
     var lines=["Hola "+n+"! Quiero hacer este pedido:",""];
     prods.forEach(function(p,i){if(qty[i]) lines.push(qty[i]+" × "+p.n+" · "+D.fmt(p.pr*qty[i],mon));});
-    lines.push("","Total: "+D.fmt(total(),mon),"Entrega: "+(envio?"Envío a domicilio":"Retiro en el local"));
+    lines.push("","Total: "+D.fmt(total(),mon),"Entrega: "+(envio?"Envío a domicilio":(mon==="EUR"?"Recoger en tienda":"Retiro en el local")));
     var chat=$("chat");chat.textContent="";
     var m=document.createElement("div");m.className="msg";m.textContent=lines.join("\n");
     var t=document.createElement("time");t.textContent=now()+" ✓✓";m.appendChild(t);
