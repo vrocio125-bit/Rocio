@@ -120,9 +120,20 @@ h2.late{color:var(--red)}
 .fun div{background:var(--bg);border-radius:10px;padding:8px 10px}
 .fun b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums;line-height:1.1}
 .fun span{font-size:.8rem;color:var(--mut)}
-.pform{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto auto;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}
-@media(max-width:760px){.pform{grid-template-columns:1fr 1fr}.pform .t,.pform .btn{grid-column:1/-1}}
-.pform select{width:auto}
+.pform{display:grid;grid-template-columns:2fr 1fr 1.4fr 1.4fr;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}
+.pform .r2{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.pform .r2 select{width:auto;flex:1}
+@media(max-width:760px){.pform{grid-template-columns:1fr 1fr}.pform .t{grid-column:1/-1}.pform .r2 .btn{flex-basis:100%}}
+.trial{background:var(--paper);border:1.5px solid var(--gold);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.trial h3{margin:0 0 6px;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.45rem}
+.trial p{margin:6px 0 0}
+.trial table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.trial th,.trial td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line)}
+.trial th{font-weight:500;color:var(--mut)}
+.verdict{margin-top:10px;border-radius:10px;padding:10px 12px;font-weight:500}
+.verdict.ok{background:var(--okbg);color:var(--ok)}.verdict.mid{background:var(--goldbg)}.verdict.bad{background:var(--redbg);color:var(--red)}.verdict.wait{background:var(--bg)}
+.deal .cn{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.86rem}
+.deal .cn select{min-height:32px;padding:2px 8px;font-size:.86rem;width:auto}
+.deal .lim{color:var(--red);font-size:.84rem;font-weight:500;margin:0}
 .bulk{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0 6px}
 .bulk summary{cursor:pointer;font-weight:500}
 .bulk textarea{width:100%;min-height:150px;margin:8px 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px}
@@ -175,19 +186,19 @@ h2.late{color:var(--red)}
  <div id="note" class="note" role="status"></div>
  <section id="v-pend"></section>
  <div id="pros-tools" hidden>
+  <div id="trial"></div>
   <div class="goal" id="goal"></div>
   <form class="pform" id="add-pros" autocomplete="off">
    <input class="t" type="text" id="p-name" placeholder="Negocio a contactar" aria-label="Negocio" required>
    <input type="text" id="p-city" placeholder="Ciudad" aria-label="Ciudad">
-   <input type="text" id="p-ig" placeholder="@instagram" aria-label="Instagram">
+   <input type="text" id="p-ig" placeholder="@instagram o email" aria-label="Instagram o email">
    <input type="text" id="p-tel" placeholder="WhatsApp con código de país" aria-label="WhatsApp" inputmode="tel">
-   <select id="p-trato" aria-label="Trato"><option value="tu">Tú</option><option value="vos">Vos</option></select>
-   <button class="btn" type="submit">Agregar</button>
+   <div class="r2"><select id="p-pais" aria-label="País"></select><select id="p-tipo" aria-label="Rubro"></select><button class="btn" type="submit">Agregar</button></div>
   </form>
   <details class="bulk"><summary>Cargar muchos de una vez</summary>
-   <p class="intro" style="margin:8px 0 0">Uno por línea: <b>Negocio, Ciudad, @instagram o WhatsApp</b>. Ej: <i>Panadería Lola, Madrid, @panaderialola</i></p>
+   <p class="intro" style="margin:8px 0 0">Uno por línea: <b>Negocio, Ciudad, @instagram, email o WhatsApp</b>. Ej: <i>Obrador Lola, Madrid, @obradorlola, hola@obradorlola.es</i></p>
    <textarea id="bulk-txt" aria-label="Lista de negocios"></textarea>
-   <div class="row"><select id="bulk-trato" aria-label="Trato"><option value="tu">Tú (España, México, EE. UU.)</option><option value="vos">Vos (Argentina, Uruguay)</option></select><button class="btn" type="button" id="bulk-go">Cargar lista</button></div>
+   <div class="row"><select id="bulk-pais" aria-label="País"></select><select id="bulk-tipo" aria-label="Rubro"></select><button class="btn" type="button" id="bulk-go">Cargar lista</button></div>
   </details>
  </div>
  <section id="v-pros" hidden></section>
@@ -200,7 +211,7 @@ h2.late{color:var(--red)}
 {
 const ESTADOS=["Por hacer","En curso","En revisión","Hecho"];
 const ETAPAS=["Contacto","Ficha enviada","Presupuesto enviado","Seguimiento","Cerró","No cerró"];
-const DIAS_FRIO=5,AVISO_AJUSTE=7,META_DIA=20,GEN="https://kama-web.netlify.app/demo-crear";
+const DIAS_FRIO=5,AVISO_AJUSTE=7,META_DIA=10,WA_MAX=5,PRUEBA_META=100,PRUEBA_DIAS=14,DEMO="https://kama-web.netlify.app/demo",GEN="https://kama-web.netlify.app/demo-crear";
 const PLANTILLA=[
  ["Pedir fotos, videos, promos y fechas del mes",3,"Equipo"],
  ["Armar calendario de contenido del mes",5,"Equipo"],
@@ -226,12 +237,12 @@ const MES=MESES[M]+" "+Y;
 const fdate=s=>{if(!s)return"";const[y,m,d]=s.split("-").map(Number);return d+" "+MESES[m-1].slice(0,3)+(y!==Y?" "+y:"")};
 const money=n=>"$"+Math.round(+n||0).toLocaleString("es-AR");
 $("#today").textContent="Hoy es "+now.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"});
-let db=null,T=[],C=[],P=[],A=[],X=[],view="pend",sure=null,autoDone=false;
-const fresh={t:false,c:false,p:false,a:false,x:false},loaded={t:false,c:false,p:false,a:false,x:false};
+let db=null,T=[],C=[],P=[],A=[],X=[],J={},view="pend",sure=null,autoDone=false;
+const fresh={t:false,c:false,p:false,a:false,x:false,j:false},loaded={t:false,c:false,p:false,a:false,x:false,j:false};
 try{view=localStorage.getItem("kama-panel-view")||"pend"}catch(e){}
 const note=(m,err)=>{const n=$("#note");n.textContent=m;n.className="note"+(err?" err":"");if(!err)setTimeout(()=>{if(n.textContent===m)n.textContent=""},2500)};
 const cname=id=>(C.find(c=>c.id===id)||{}).nombre||"";
-const ready=()=>loaded.t&&loaded.c&&loaded.p&&loaded.a&&loaded.x;
+const ready=()=>loaded.t&&loaded.c&&loaded.p&&loaded.a&&loaded.x&&loaded.j;
 const isLate=t=>t.estado!=="Hecho"&&t.due&&t.due<TODAY;
 /* Propuestas */
 const enEmbudo=c=>!!c.etapa;
@@ -280,47 +291,92 @@ function card(c){
   <label style="grid-column:1/-1">Qué se le propuso<input type="text" name="propuesta" value="${esc(c.propuesta||"")}" placeholder="Ej: web + redes Crecimiento"></label>
   <button class="btn sm" type="submit">Guardar</button></form></details></div>`}
 /* Prospección */
-const PEST=["Por contactar","Demo enviada","Respondió","En propuesta","No"];
+const PAISES={ES:{l:"España",m:"EUR",v:"tu",web:"kama-web.netlify.app/es"},UY:{l:"Uruguay",m:"UYU",v:"vos",web:"kama-web.netlify.app/comida"},MX:{l:"México",m:"MXN",v:"tu",web:"kama-web.netlify.app/comida"},AR:{l:"Argentina",m:"ARS",v:"vos",web:"kama-web.netlify.app/comida"},US:{l:"EE. UU.",m:"USD",v:"tu",web:"kama-web.netlify.app/comida"},OT:{l:"Otro país",m:"USD",v:"tu",web:"kama-web.netlify.app/comida"}};
+const RUBROS={panaderia:"Panadería / obrador",pasteleria:"Pastelería",cafeteria:"Cafetería",pizzeria:"Pizzería",hamburgueseria:"Hamburguesería",viandas:"Comida casera",heladeria:"Heladería",restaurante:"Restaurante"};
+const CANALES={ig:"Instagram",email:"Email",wa:"WhatsApp"},COLS=["8A4B2A","B23A48","D9822B","2E6B4F","1F4E79","6B3FA0"];
+const paisOf=x=>PAISES[x.pais]?x.pais:(x.trato==="vos"?"UY":"ES");
+const vosOf=x=>(x.trato||PAISES[paisOf(x)].v)==="vos";
 function segDue(x){if(x.estado!=="Demo enviada"||!x.enviado)return 0;
  if(!x.seg1)return addDays(x.enviado,3)<=TODAY?1:0;
  if(!x.seg2)return addDays(x.enviado,7)<=TODAY?2:0;return 0}
 const sinResp=x=>x.estado==="Demo enviada"&&x.seg2&&addDays(x.seg2,7)<=TODAY;
 const nextSeg=x=>!x.seg1?addDays(x.enviado,3):!x.seg2?addDays(x.enviado,7):"";
-function segMsg(x,n){const v=x.trato==="vos",hi="Hola"+(x.contacto?" "+x.contacto:"")+"!";
- if(n===1)return hi+" ¿Pudiste ver la demo de "+x.negocio+"? Si "+(v?"querés":"quieres")+", la ajusto con tus productos reales y tus precios para que "+(v?"veas":"veas")+" cómo quedaría de verdad. Sin compromiso.";
- return hi+" Último mensaje, para no molestarte 🙂 Trabajo con pocos negocios por mes, a propósito. Si te interesa que "+x.negocio+" reciba pedidos por WhatsApp sin pagar comisiones, "+(v?"decime":"dime")+" y te cuento cómo sigue. Si no es el momento, no hay problema."}
 const telOf=x=>String(x.tel||"").replace(/\D/g,"");
-function genLink(x){const q=new URLSearchParams({n:x.negocio});if(x.ciudad)q.set("z",x.ciudad);if(telOf(x))q.set("tel","+"+telOf(x));if(x.contacto)q.set("who",x.contacto);q.set("v",x.trato||"tu");return GEN+"?"+q}
-function pros(x){const due=segDue(x),sr=sinResp(x),cl=x.cliente&&C.find(c=>c.id===x.cliente);
- const meta=[x.ciudad,x.ig,x.tel].filter(Boolean).map(esc).join(" · ");
+const igOf=x=>String(x.ig||"").replace(/^@/,"").trim();
+const canalesOf=x=>Object.keys(CANALES).filter(k=>k==="ig"?igOf(x):k==="email"?x.email:telOf(x));
+const canalOf=x=>{const l=canalesOf(x);return l.includes(x.canal)?x.canal:(l[0]||"")};
+function demoLink(x){if(x.demo)return x.demo;const P=PAISES[paisOf(x)],h=[...x.negocio].reduce((a,c)=>a+c.charCodeAt(0),0);
+ const q=[["n",x.negocio],["t",x.tipo||"panaderia"],["m",P.m],["v",vosOf(x)?"vos":"tu"],["c",COLS[h%COLS.length]]];if(x.ciudad)q.splice(2,0,["z",x.ciudad]);
+ return DEMO+"?"+q.map(([k,v])=>k+"="+encodeURIComponent(v)).join("&")}
+function genLink(x){const q=new URLSearchParams({n:x.negocio,t:x.tipo||"panaderia",m:PAISES[paisOf(x)].m,v:vosOf(x)?"vos":"tu"});if(x.ciudad)q.set("z",x.ciudad);if(telOf(x))q.set("tel","+"+telOf(x));if(x.contacto)q.set("who",x.contacto);return GEN+"?"+q}
+function firstMsg(x,canal){const v=vosOf(x),who=x.contacto?" "+x.contacto:"",L=demoLink(x);
+ if(canal==="email")return{s:"Una muestra de web de pedidos para "+x.negocio,b:"Hola"+who+",\n\nSoy Rocío, de KAMA. Diseño webs de pedidos para negocios de comida.\n\nVi "+x.negocio+" y preparé una muestra de cómo tus clientes podrían hacerte pedidos desde tu propia web y que te lleguen ordenados por WhatsApp, sin comisiones por pedido:\n\n"+L+"\n\n"+(v?"Se prueba en un minuto. Si te interesa, te cuento cómo la dejamos lista en 7 días. Y si no es el momento, no hay problema.\n\nSaludos,":"Se prueba en un minuto. Si te interesa, te cuento cómo la dejamos lista en 7 días. Y si no es el momento, no hay problema.\n\nUn saludo,")+"\nRocío\nKAMA · "+PAISES[paisOf(x)].web};
+ return{b:"Hola"+who+"! Soy Rocío, de KAMA. Vi "+x.negocio+" y te preparé una muestra de cómo podrían recibir pedidos por WhatsApp desde su propia web, sin comisiones por pedido:\n\n"+L+"\n\n"+(v?"Probala, lleva 1 minuto. Si te gusta, te cuento cómo la dejamos lista en 7 días.":"Pruébala, toma 1 minuto. Si te gusta, te cuento cómo la dejamos lista en 7 días.")}}
+function segMsg(x,n){const v=vosOf(x),em=canalOf(x)==="email",hi="Hola"+(x.contacto?" "+x.contacto:"")+(em?",\n\n":"! ");
+ const b=n===1?hi+"¿Pudiste ver la demo de "+x.negocio+"? Si "+(v?"querés":"quieres")+", la ajusto con tus productos reales y tus precios para que veas cómo quedaría de verdad. Sin compromiso."
+  :hi+"Último mensaje, para no molestarte"+(em?".":" 🙂")+" Trabajo con pocos negocios por mes, a propósito. Si te interesa que "+x.negocio+" reciba pedidos por WhatsApp sin pagar comisiones, "+(v?"decime":"dime")+" y te cuento cómo sigue. Si no es el momento, no hay problema.";
+ return{s:"Re: Una muestra de web de pedidos para "+x.negocio,b:b+(em?"\n\n"+(v?"Saludos,":"Un saludo,")+"\nRocío · KAMA":"")}}
+function openLink(x,canal,m){if(canal==="ig")return"https://instagram.com/"+encodeURIComponent(igOf(x));
+ if(canal==="email")return"mailto:"+encodeURIComponent(x.email).replace(/%40/,"@")+"?subject="+encodeURIComponent(m.s||"")+"&body="+encodeURIComponent(m.b);
+ return"https://wa.me/"+telOf(x)+"?text="+encodeURIComponent(m.b)}
+const waHoy=()=>X.filter(x=>x.enviado===TODAY&&x.canal==="wa").length;
+function canalSel(x,cur){const l=canalesOf(x);return l.length>1?`<select data-a="p-canal" aria-label="Canal">${l.map(k=>`<option value="${k}"${k===cur?" selected":""}>${CANALES[k]}</option>`).join("")}</select>`:`<b>${CANALES[cur]}</b>`}
+function pros(x){const due=segDue(x),sr=sinResp(x),cl=x.cliente&&C.find(c=>c.id===x.cliente),cn=canalOf(x);
+ const meta=[x.ciudad,PAISES[x.pais]?PAISES[x.pais].l:"",RUBROS[x.tipo]||"",x.ig,x.email,x.tel].filter(Boolean).map(esc).join(" · ");
  let body="",btns="";
- if(x.estado==="Por contactar"){body=`<p>Cargado el ${fdate(x.alta||TODAY)}</p>`;
-  btns=`<a class="btn sm" href="${esc(genLink(x))}" target="_blank" rel="noopener">Crear demo</a><button class="btn sm o" data-a="p-env">Ya le mandé la demo</button>`}
+ if(x.estado==="Por contactar"){
+  if(!cn){body=`<p class="warn">Falta un contacto: cargá Instagram, email o WhatsApp en "Editar datos".</p>`;btns=`<a class="btn sm o" href="${esc(genLink(x))}" target="_blank" rel="noopener">Personalizar demo</a>`}
+  else{const m=firstMsg(x,cn),lim=cn==="wa"&&waHoy()>=WA_MAX;
+   body=`<div class="cn">Primer contacto por ${canalSel(x,cn)}${x.demo?` <span class="pill ok">Demo personalizada</span>`:""}</div>
+   ${lim?`<p class="lim">Hoy ya mandaste ${WA_MAX} primeros mensajes por WhatsApp. Para cuidar tu número, usá Instagram o email, o dejalo para mañana.</p>`:""}
+   <details><summary>Ver el mensaje</summary><p class="msg">${m.s?`<b>Asunto:</b> ${esc(m.s)}\n\n`:""}${esc(m.b)}</p></details>`;
+   btns=lim?"":`<button class="btn sm" data-a="p-copy" data-n="0">Copiar mensaje</button><a class="btn sm${cn==="wa"?" g":" o"}" href="${esc(openLink(x,cn,m))}" target="_blank" rel="noopener">Abrir ${CANALES[cn]}</a><button class="btn sm o" data-a="p-env">Ya se lo mandé</button>`;
+   btns+=`<a class="btn sm o" href="${esc(genLink(x))}" target="_blank" rel="noopener">Personalizar demo</a>`}}
  else if(x.estado==="Demo enviada"){
-  if(due){const m=segMsg(x,due);body=`<p class="warn" style="color:var(--gold)">Toca el seguimiento del día ${due===1?3:7}</p><p class="msg">${esc(m)}</p>`;
-   btns=`<button class="btn sm" data-a="p-copy" data-n="${due}">Copiar mensaje</button>${telOf(x)?`<a class="btn sm g" href="https://wa.me/${telOf(x)}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">Abrir WhatsApp</a>`:""}<button class="btn sm o" data-a="p-seg" data-n="${due}">Ya lo mandé</button>`}
+  if(due){const m=segMsg(x,due);body=`<p class="warn" style="color:var(--gold)">Toca el seguimiento del día ${due===1?3:7} · por ${CANALES[cn]||"el mismo canal"}</p><p class="msg">${esc(m.b)}</p>`;
+   btns=`<button class="btn sm" data-a="p-copy" data-n="${due}">Copiar mensaje</button>${cn?`<a class="btn sm${cn==="wa"?" g":" o"}" href="${esc(openLink(x,cn,m))}" target="_blank" rel="noopener">Abrir ${CANALES[cn]}</a>`:""}<button class="btn sm o" data-a="p-seg" data-n="${due}">Ya lo mandé</button>`}
   else if(sr){body=`<p class="warn">Sin respuesta después de 2 seguimientos</p>`;btns=`<button class="btn sm o" data-a="p-no">Archivar</button>`}
-  else{const d=daysSince(x.enviado);body=`<p>Le mandaste la demo ${d===0?"hoy":`hace ${d} día${d===1?"":"s"}`}${nextSeg(x)?` · seguimiento el ${fdate(nextSeg(x))}`:""}</p>`}
+  else{const d=daysSince(x.enviado);body=`<p>Le mandaste la demo ${d===0?"hoy":`hace ${d} día${d===1?"":"s"}`}${x.canal?" por "+CANALES[x.canal]:""}${nextSeg(x)?` · seguimiento el ${fdate(nextSeg(x))}`:""}</p>`}
   btns+=`${x.abrio?"":`<button class="btn sm o" data-a="p-abrio">Abrió la demo</button>`}<button class="btn sm o" data-a="p-resp">Respondió</button>`}
  else if(x.estado==="Respondió"){body=`<p>Respondió el ${fdate(x.respondio)}. Coordiná una charla y pasalo a Propuestas.</p>`;btns=`<button class="btn sm" data-a="p-prop">Pasar a Propuestas</button><button class="btn sm o" data-a="p-no">No le interesa</button>`}
  else if(x.estado==="En propuesta"){body=`<p>${cl?(cl.estado==="Activo"?"¡Ya es cliente!":"En Propuestas · "+esc(cl.etapa||"")):"En Propuestas"}</p>`}
  else{body=`<p>Archivado</p>`;btns=`<button class="btn sm o" data-a="p-react">Reactivar</button>`}
+ const opt=(o,v)=>Object.entries(o).map(([k,l])=>`<option value="${k}"${k===v?" selected":""}>${esc(typeof l==="string"?l:l.l)}</option>`).join("");
  return `<div class="deal${due?" due":""}" data-x="${esc(x.id)}"><b>${esc(x.negocio)}${x.abrio?` <span class="pill ok">Abrió la demo</span>`:""}</b>${meta?`<p>${meta}</p>`:""}${body}
  <div class="row">${btns}<button class="x${sure===x.id?" sure":""}" data-a="p-del" aria-label="Borrar">${sure===x.id?"¿Borrar?":"×"}</button></div>
  <details><summary>Editar datos</summary><form class="edit" data-a="p-edit">
   <label>Ciudad<input type="text" name="ciudad" value="${esc(x.ciudad||"")}"></label>
   <label>Nombre de la persona<input type="text" name="contacto" value="${esc(x.contacto||"")}"></label>
   <label>Instagram<input type="text" name="ig" value="${esc(x.ig||"")}"></label>
+  <label>Email<input type="text" name="email" inputmode="email" value="${esc(x.email||"")}"></label>
   <label>WhatsApp<input type="text" name="tel" inputmode="tel" value="${esc(x.tel||"")}"></label>
-  <label>Trato<select name="trato"><option value="tu"${x.trato!=="vos"?" selected":""}>Tú</option><option value="vos"${x.trato==="vos"?" selected":""}>Vos</option></select></label>
-  <label>Notas<input type="text" name="notas" value="${esc(x.notas||"")}"></label>
+  <label>País<select name="pais">${opt(PAISES,paisOf(x))}</select></label>
+  <label>Rubro<select name="tipo">${opt(RUBROS,x.tipo||"panaderia")}</select></label>
+  <label>Trato<select name="trato"><option value="tu"${!vosOf(x)?" selected":""}>Tú</option><option value="vos"${vosOf(x)?" selected":""}>Vos</option></select></label>
+  <label style="grid-column:1/-1">Link de demo personalizada (opcional)<input type="text" name="demo" value="${esc(x.demo||"")}" placeholder="Pegá el link del generador si la personalizaste"></label>
+  <label style="grid-column:1/-1">Notas<input type="text" name="notas" value="${esc(x.notas||"")}"></label>
   <button class="btn sm" type="submit">Guardar</button></form></details></div>`}
-function renderPros(){
- const hoy=X.filter(x=>x.enviado===TODAY).length,pct=Math.min(100,Math.round(hoy/META_DIA*100));
+function renderTrial(){const pr=J.prueba,box=$("#trial");
+ if(!pr||!pr.inicio){box.innerHTML=`<div class="trial"><h3>Prueba de 2 semanas</h3><p>${PRUEBA_META} demos en ${PRUEBA_DIAS} días para saber, con tus propios números, si hay interés. El Panel mide respuestas por canal y te dice cómo seguir.</p><div class="row" style="margin-top:10px"><button class="btn sm" data-a="prueba-start">Empezar la prueba hoy</button></div></div>`;return}
+ const dia=Math.min(PRUEBA_DIAS,daysSince(pr.inicio)+1),fin=addDays(pr.inicio,PRUEBA_DIAS-1),E=X.filter(x=>x.enviado&&x.enviado>=pr.inicio);
+ const R=E.filter(x=>x.respondio),O=E.filter(x=>x.abrio),Pp=E.filter(x=>x.estado==="En propuesta"),pc=(a,b)=>b?Math.round(a/b*100)+"%":"–";
+ const rows=Object.entries(CANALES).map(([k,l])=>{const e=E.filter(x=>x.canal===k),r=e.filter(x=>x.respondio);return e.length?`<tr><td>${l}</td><td>${e.length}</td><td>${e.filter(x=>x.abrio).length}</td><td>${r.length} · ${pc(r.length,e.length)}</td></tr>`:""}).join("");
+ const done=E.length>=PRUEBA_META||TODAY>fin,rate=E.length?R.length/E.length:0;
+ const v=!done?["wait",`Faltan datos: llevás ${E.length} de ${PRUEBA_META}. No cambies el mensaje hasta terminar, así los números sirven.`]
+  :rate>=.05?["ok",`Hay interés: respondió el ${pc(R.length,E.length)}. Seguí con este mensaje y enfocate en convertir respuestas en charlas.`]
+  :rate>=.02?["mid",`Interés tibio (${pc(R.length,E.length)}). Probá otro primer mensaje, el canal que mejor respondió o el precio fundador, y medí 2 semanas más.`]
+  :["bad",`Casi nadie responde (${pc(R.length,E.length)}). Cambiemos el mensaje, el rubro o el país antes de seguir.`];
+ box.innerHTML=`<div class="trial"><h3>Prueba de 2 semanas · día ${dia} de ${PRUEBA_DIAS}</h3>
+ <div class="prog"><i style="width:${Math.min(100,Math.round(E.length/PRUEBA_META*100))}%"></i></div>
+ <div class="fun"><div><b>${E.length}</b><span>de ${PRUEBA_META} demos</span></div><div><b>${O.length}</b><span>Abrieron · ${pc(O.length,E.length)}</span></div><div><b>${R.length}</b><span>Respondieron · ${pc(R.length,E.length)}</span></div><div><b>${Pp.length}</b><span>En propuesta</span></div><div><b>${fdate(fin)}</b><span>Termina</span></div></div>
+ ${rows?`<table><tr><th>Canal</th><th>Enviadas</th><th>Abrieron</th><th>Respondieron</th></tr>${rows}</table>`:""}
+ <p class="verdict ${v[0]}">${v[1]}</p>${done?`<div class="row" style="margin-top:10px"><button class="btn sm o" data-a="prueba-start">Empezar otra prueba hoy</button></div>`:""}</div>`}
+function renderPros(){renderTrial();
+ const hoy=X.filter(x=>x.enviado===TODAY).length,pct=Math.min(100,Math.round(hoy/META_DIA*100)),wh=waHoy();
  const env=X.filter(x=>x.enviado).length,resp=X.filter(x=>x.respondio).length,prop=X.filter(x=>x.estado==="En propuesta").length;
  const cerr=X.filter(x=>x.cliente&&(C.find(c=>c.id===x.cliente)||{}).estado==="Activo").length;
  const rate=(a,b)=>b?Math.round(a/b*100)+"%":"–";
- $("#goal").innerHTML=`<div class="top"><b>Hoy: ${hoy} de ${META_DIA} demos enviadas</b><span class="note" style="margin:0">${hoy>=META_DIA?"¡Meta del día cumplida!":"Te faltan "+(META_DIA-hoy)}</span></div><div class="prog"><i style="width:${pct}%"></i></div>
+ $("#goal").innerHTML=`<div class="top"><b>Hoy: ${hoy} de ${META_DIA} demos enviadas</b><span class="note" style="margin:0">${hoy>=META_DIA?"¡Meta del día cumplida!":"Te faltan "+(META_DIA-hoy)} · WhatsApp: ${wh} de ${WA_MAX}</span></div><div class="prog"><i style="width:${pct}%"></i></div>
  <div class="fun"><div><b>${X.length}</b><span>Cargados</span></div><div><b>${env}</b><span>Demos enviadas</span></div><div><b>${resp}</b><span>Respondieron · ${rate(resp,env)}</span></div><div><b>${prop}</b><span>En propuesta</span></div><div><b>${cerr}</b><span>Clientes · ${rate(cerr,env)}</span></div></div>`;
  if(!X.length){$("#v-pros").innerHTML=`<div class="empty"><b>Todavía no cargaste negocios</b>Agregalos de a uno arriba, o pegá la lista entera en "Cargar muchos de una vez".</div>`;return}
  const ord=(a,b)=>(a.alta||"").localeCompare(b.alta||"")||(a.creado||0)-(b.creado||0);
@@ -380,20 +436,27 @@ $("#add-task").addEventListener("submit",async e=>{e.preventDefault();if(!need()
 $("#add-cli").addEventListener("submit",async e=>{e.preventDefault();if(!need())return;const n=$("#c-name").value.trim();if(!n)return;const st=$("#c-st").value;
  const d={nombre:n,estado:st,plan:$("#c-plan").value,rubro:$("#c-rubro").value.trim(),creado:Date.now()};if(st==="Propuesta"){d.etapa="Contacto";d.ultimoContacto=TODAY}
  try{await db.collection("clientes").add(d);$("#c-name").value="";$("#c-rubro").value="";note("Cliente agregado")}catch(err){fail(err)}});
-function newPros(n,city,ct,trato){const d={negocio:n.slice(0,60),ciudad:(city||"").slice(0,40),ig:"",tel:"",trato,estado:"Por contactar",alta:TODAY,creado:Date.now()};
- for(const c of ct){const t=c.trim();if(!t)continue;if(/^\+?[\d\s()-]{8,}$/.test(t))d.tel=t;else d.ig=t.startsWith("@")||/instagram\.com/.test(t)?t.replace(/^https?:\/\/(www\.)?instagram\.com\//,"@").replace(/\/$/,""):"@"+t}
+function newPros(n,city,ct,pais,tipo){const P=PAISES[pais]||PAISES.ES;const d={negocio:n.slice(0,60),ciudad:(city||"").slice(0,40),ig:"",email:"",tel:"",pais,tipo,trato:P.v,estado:"Por contactar",alta:TODAY,creado:Date.now()};
+ for(const c of ct){const t=c.trim();if(!t)continue;
+  if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(t))d.email=t.toLowerCase();
+  else if(/^\+?[\d\s()-]{8,}$/.test(t))d.tel=t;
+  else d.ig=t.startsWith("@")||/instagram\.com/.test(t)?t.replace(/^https?:\/\/(www\.)?instagram\.com\//,"@").replace(/[/?].*$/,""):"@"+t}
  return d}
+for(const id of ["#p-pais","#bulk-pais"])$(id).innerHTML=Object.entries(PAISES).map(([k,p])=>`<option value="${k}">${p.l}</option>`).join("");
+for(const id of ["#p-tipo","#bulk-tipo"])$(id).innerHTML=Object.entries(RUBROS).map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
 $("#add-pros").addEventListener("submit",async e=>{e.preventDefault();if(!need())return;const n=$("#p-name").value.trim();if(!n)return;
- try{await db.collection("prospectos").add(newPros(n,$("#p-city").value.trim(),[$("#p-ig").value,$("#p-tel").value],$("#p-trato").value));for(const k of ["#p-name","#p-city","#p-ig","#p-tel"])$(k).value="";$("#p-name").focus();note("Negocio agregado")}catch(err){fail(err)}});
+ try{await db.collection("prospectos").add(newPros(n,$("#p-city").value.trim(),[$("#p-ig").value,$("#p-tel").value],$("#p-pais").value,$("#p-tipo").value));for(const k of ["#p-name","#p-city","#p-ig","#p-tel"])$(k).value="";$("#p-name").focus();note("Negocio agregado")}catch(err){fail(err)}});
 $("#bulk-go").addEventListener("click",async()=>{if(!need())return;const lines=$("#bulk-txt").value.split(/\n/).map(l=>l.trim()).filter(Boolean);if(!lines.length)return;
  const have=new Set(X.map(x=>x.negocio.toLowerCase()));let n=0,dup=0;const b=$("#bulk-go");b.disabled=true;
  try{for(const l of lines.slice(0,100)){const f=l.split(/[,;\t]/);const name=f[0].trim();if(!name)continue;if(have.has(name.toLowerCase())){dup++;continue}
-   await db.collection("prospectos").add({...newPros(name,(f[1]||"").trim(),f.slice(2),$("#bulk-trato").value),creado:Date.now()+n});have.add(name.toLowerCase());n++}
+   await db.collection("prospectos").add({...newPros(name,(f[1]||"").trim(),f.slice(2),$("#bulk-pais").value,$("#bulk-tipo").value),creado:Date.now()+n});have.add(name.toLowerCase());n++}
   $("#bulk-txt").value="";note(`Se cargaron ${n} negocio${n===1?"":"s"}${dup?` (${dup} ya estaba${dup===1?"":"n"})`:""}`)}catch(err){fail(err)}b.disabled=false});
 async function copyTxt(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}}
 const M_=document.querySelector("main");
 M_.addEventListener("submit",async e=>{const f=e.target;if(f.dataset.a==="p-edit"){e.preventDefault();if(!need())return;
- const id=f.closest("[data-x]").dataset.x,fd=new FormData(f),upd={};for(const k of ["ciudad","contacto","ig","tel","trato","notas"])upd[k]=String(fd.get(k)||"").trim().slice(0,120);
+ const id=f.closest("[data-x]").dataset.x,fd=new FormData(f),upd={};for(const k of ["ciudad","contacto","ig","email","tel","pais","tipo","trato","demo","notas"])upd[k]=String(fd.get(k)||"").trim().slice(0,k==="demo"?2000:120);
+ if(upd.demo&&!/^https:\/\/kama-web\.netlify\.app\/demo\?/.test(upd.demo)){note("El link de demo tiene que empezar con https://kama-web.netlify.app/demo?",true);return}
+ if(upd.ig&&!upd.ig.startsWith("@"))upd.ig="@"+upd.ig;
  try{await db.doc("prospectos/"+id).update(upd);note("Datos guardados")}catch(err){fail(err)}return}
  if(f.dataset.a!=="edit")return;e.preventDefault();if(!need())return;
  const id=f.closest(".card").dataset.c,fd=new FormData(f),upd={};for(const k of ["plan","abono","diaPago","proximoAjuste","propuesta"])upd[k]=String(fd.get(k)||"").trim();
@@ -404,9 +467,9 @@ M_.addEventListener("click",async e=>{const b=e.target.closest("button[data-a]")
  const a=b.dataset.a,cid=b.closest("[data-c]")?.dataset.c,c=C.find(x=>x.id===cid);
  const xid=b.closest("[data-x]")?.dataset.x,px=X.find(x=>x.id===xid);
  if(px){const up=async(o,m)=>{try{await db.doc("prospectos/"+xid).update(o);if(m)note(m)}catch(err){fail(err)}};
-  if(a==="p-copy"){note(await copyTxt(segMsg(px,+b.dataset.n))?"Mensaje copiado":"No se pudo copiar: seleccionalo a mano",false);return}
+  if(a==="p-copy"){const n=+b.dataset.n,m=n?segMsg(px,n):firstMsg(px,canalOf(px));note(await copyTxt(m.b)?"Mensaje copiado":"No se pudo copiar: seleccionalo a mano",false);return}
   if(!need())return;
-  if(a==="p-env")return up({estado:"Demo enviada",enviado:TODAY},"Anotado: demo enviada hoy");
+  if(a==="p-env"){const cn=canalOf(px);if(cn==="wa"&&waHoy()>=WA_MAX){note("Ya llegaste a "+WA_MAX+" WhatsApp hoy. Usá otro canal.",true);return}return up({estado:"Demo enviada",enviado:TODAY,canal:cn},"Anotado: demo enviada por "+CANALES[cn])}
   if(a==="p-seg")return up(b.dataset.n==="1"?{seg1:TODAY}:{seg2:TODAY},"Seguimiento anotado");
   if(a==="p-abrio")return up({abrio:TODAY},"Anotado: abrió la demo");
   if(a==="p-resp")return up({estado:"Respondió",respondio:TODAY},"¡Bien! Respondió");
@@ -416,6 +479,8 @@ M_.addEventListener("click",async e=>{const b=e.target.closest("button[data-a]")
     await db.doc("prospectos/"+xid).update({estado:"En propuesta",cliente:(r&&r.id)||""});note("Pasó a Propuestas")}catch(err){fail(err)}return}
   if(a==="p-del"){if(sure!==xid){sure=xid;render();setTimeout(()=>{if(sure===xid){sure=null;render()}},3000);return}sure=null;try{await db.doc("prospectos/"+xid).delete();note("Borrado")}catch(err){fail(err)}return}
   return}
+ if(a==="prueba-start"){if(!need())return;if(J.prueba&&J.prueba.inicio&&!confirm("¿Empezar una prueba nueva desde hoy? Los números de la anterior dejan de mostrarse."))return;
+  try{await db.doc("ajustes/prueba").set({inicio:TODAY,meta:PRUEBA_META,dias:PRUEBA_DIAS});note("¡Prueba en marcha! Meta: "+PRUEBA_META+" demos en "+PRUEBA_DIAS+" días")}catch(err){fail(err)}return}
  if(a==="ver"){$("#f-cli").value=cid;setView("pend");render();scrollTo(0,0);return}
  if(!need())return;
  if(a==="check"){b.disabled=true;try{await checklist(cid,false);note("Checklist de "+MESES[M]+" cargado")}catch(err){fail(err);b.disabled=false}return}
@@ -427,6 +492,7 @@ M_.addEventListener("click",async e=>{const b=e.target.closest("button[data-a]")
  if(a==="toggle"){const done=t.estado!=="Hecho";try{await db.doc("tareas/"+id).update({estado:done?"Hecho":"Por hacer",hecho:done?Date.now():0})}catch(err){fail(err)}}
  if(a==="del"){if(sure!==id){sure=id;render();setTimeout(()=>{if(sure===id){sure=null;render()}},3000);return}sure=null;try{await db.doc("tareas/"+id).delete();note("Tarea borrada")}catch(err){fail(err)}}});
 M_.addEventListener("change",async e=>{const s=e.target;if(!s.dataset||!s.dataset.a||!need())return;
+ if(s.dataset.a==="p-canal"){const id=s.closest("[data-x]").dataset.x;try{await db.doc("prospectos/"+id).update({canal:s.value})}catch(err){fail(err)}return}
  if(s.dataset.a==="estado"){const id=s.closest(".task").dataset.id;try{await db.doc("tareas/"+id).update({estado:s.value,hecho:s.value==="Hecho"?Date.now():0})}catch(err){fail(err)}}
  if(s.dataset.a==="cest"){const id=s.closest(".card").dataset.c,c=C.find(x=>x.id===id),upd={estado:s.value};if(s.value==="Propuesta"&&!c.etapa){upd.etapa="Contacto";upd.ultimoContacto=TODAY}
   try{await db.doc("clientes/"+id).update(upd)}catch(err){fail(err)}}
@@ -438,7 +504,7 @@ const timer=setTimeout(()=>{if(!ready())note("El panel tarda en conectarse. Revi
  if(!d){clearTimeout(timer);note("Para usar el panel tenés que abrirlo con tu sesión de Claude iniciada.",true);return}
  db=d;
  const sub=(col,key,set)=>db.collection(col).onSnapshot(s=>{set(s.docs.map(x=>({id:x.id,...x.data()})));loaded[key]=true;if(!s.metadata?.fromCache)fresh[key]=true;if(ready())clearTimeout(timer);render();autoChecklists()},()=>{clearTimeout(timer);note("No se pudieron leer los datos del panel.",true)});
- sub("tareas","t",v=>T=v);sub("clientes","c",v=>C=v);sub("pagos","p",v=>P=v);sub("auto","a",v=>A=v);sub("prospectos","x",v=>X=v);
+ sub("tareas","t",v=>T=v);sub("clientes","c",v=>C=v);sub("pagos","p",v=>P=v);sub("auto","a",v=>A=v);sub("prospectos","x",v=>X=v);sub("ajustes","j",v=>J=Object.fromEntries(v.map(d=>[d.id,d])));
 });
 }
 </script>

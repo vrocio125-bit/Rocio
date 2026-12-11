@@ -210,6 +210,8 @@ textarea{resize:vertical;min-height:150px;line-height:1.45}
   // Datos que llegan desde el Panel KAMA (botón "Crear demo")
   var qs=new URLSearchParams(location.search);
   [["n","n"],["z","z"],["tel","tel"],["who","who"]].forEach(function(k){var v=qs.get(k[0]);if(v)$(k[1]).value=v.slice(0,60);});
+  if(D.TIPOS[qs.get("t")])$("t").value=qs.get("t");
+  if(D.MONEDAS[qs.get("m")])$("m").value=qs.get("m");
   if(qs.get("v")==="vos"||qs.get("v")==="tu"){vTouched=true;state.v=qs.get("v");$("v").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===state.v));});}
   loadDefaults();drawH();refresh();
 })();

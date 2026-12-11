@@ -32,14 +32,25 @@ Dulce Oficio, Montevideo, +598 99 123 456
 
 Elegí "Tú" para España/México/EE. UU. y "Vos" para Uruguay/Argentina.
 
-## Rutina diaria (unos 60 minutos)
-1. **Seguimientos para hoy** primero: copiar mensaje → mandar → "Ya lo mandé".
-2. **Por contactar:** "Crear demo" → cambiar 3 o 4 productos por los reales de su Instagram → enviar → "Ya le mandé la demo".
-3. Meta: **20 demos por día**.
-4. Si te llega el mail "👀 … abrió la demo", tocá "Abrió la demo" en ese negocio. Esos son los que más chances tienen: priorizá su seguimiento.
+## Prueba de 2 semanas (empezar por acá)
+- En el Panel tocá **"Empezar la prueba hoy"**: la meta es **100 demos en 14 días** (unas 10 por día hábil).
+- **Primer contacto por Instagram o email.** WhatsApp, como máximo **5 por día** y solo a negocios que lo publican para pedidos: si te reportan por mensajes no pedidos, WhatsApp puede restringir tu número. El Panel te frena al llegar a 5.
+- **No cambies el mensaje durante la prueba**, así los números sirven.
+- El Panel mide por canal cuántas demos se enviaron, cuántos la abrieron y cuántos respondieron, y al final te dice cómo seguir:
+  - **5% o más responde:** hay interés. Seguí y enfocate en convertir respuestas en charlas.
+  - **Entre 2% y 5%:** interés tibio. Cambiá el primer mensaje, el canal o el precio (fundador) y medí 2 semanas más.
+  - **Menos de 2%:** cambiá el mensaje, el rubro o el país antes de seguir.
+
+## Rutina diaria (unos 60 a 90 minutos)
+1. **Seguimientos para hoy** primero: copiar mensaje → abrir el canal → mandar → "Ya lo mandé".
+2. **Por contactar:** elegí el canal, "Copiar mensaje" → "Abrir Instagram / Email / WhatsApp" → pegar y mandar → "Ya se lo mandé".
+   - La demo se arma sola con el nombre, la ciudad, el rubro y la moneda del país.
+   - Si querés personalizarla con productos reales: "Personalizar demo", copiá el link del generador y pegalo en "Editar datos › Link de demo personalizada".
+3. Meta: **10 demos por día**.
+4. Si te llega el mail "👀 … abrió la demo", tocá "Abrió la demo" en ese negocio.
 
 ## Mensajes
-**Primer contacto** (lo arma el generador):
+**Primer contacto** (lo arma el Panel; por email va con asunto "Una muestra de web de pedidos para [negocio]"):
 > Hola Laura! Soy Rocío, de KAMA. Vi Panadería Lola y te preparé una muestra de cómo podrían recibir pedidos por WhatsApp desde su propia web, sin comisiones por pedido: [link]. Pruébala, toma 1 minuto. Si te gusta, te cuento cómo la dejamos lista en 7 días.
 
 **Día 3** (lo arma el Panel):
