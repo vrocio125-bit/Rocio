@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ficha de inicio · Panaderías · KAMA</title>
-<meta name="description" content="Contanos sobre tu panadería para armar tu página web con KAMA.">
-<meta property="og:title" content="Ficha de inicio · Panaderías · KAMA">
-<meta property="og:description" content="Unos 10 minutos para conocer su panadería y armar su página.">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{OGD}}">
 <meta property="og:image" content="/logo.png">
 <link rel="icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,25 +80,24 @@ footer{padding:20px 0 50px;color:var(--mut);font-size:.85rem;text-align:center}
 </head>
 <body>
 <div class="w intro-wrap"><header><img src="/logo.png" alt="KAMA" width="125" height="44"></header>
-<h1>Ficha de inicio<br><em>para su panadería</em></h1>
-<p class="intro">Con estas preguntas conozco su panadería para armarles una página a medida y recomendarles lo mejor para sus redes. Si alguna no la saben, la dejan en blanco y la vemos juntos. Lo que escriban se guarda en este celular, así que pueden seguir después.</p>
-<div class="facts"><span>11 secciones</span><span>Unos 15 minutos</span><span>Solo el nombre es obligatorio</span></div></div>
+<h1>{{H1}}</h1>
+<p class="intro">{{INTRO}}</p>
+<div class="facts">{{FACTS}}</div></div>
 <div class="bar"><div class="w"><div class="track"><b id="prog"></b></div><span id="pct">0%</span></div></div>
-<form class="w" name="ficha-panaderias" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="f">
-<input type="hidden" name="subject" value="Nueva ficha de panadería · KAMA">
+<form class="w" name="{{FORM}}" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="f">
+<input type="hidden" name="subject" value="{{SUBJ}}">
 <p class="hp"><label>No completar: <input name="bot-field"></label></p>
 {{SECCIONES}}
-<div class="send"><h2>¡Listo!</h2><p>Revisen que esté todo y toquen enviar. Me llegan las respuestas al instante.</p>
+<div class="send"><h2>¡Listo!</h2><p>{{SENDP}}</p>
 <button class="btn" type="submit" id="send">Enviar ficha</button>
 <div class="msg" id="msg" role="status"></div></div>
 </form>
 <div class="w" id="ok"><img src="/logo.png" alt="KAMA" width="125" height="44" style="height:44px;width:auto;margin:0 auto 22px"><h2>¡Gracias!</h2>
-<p>Ya recibí sus respuestas. En breve les escribo con la propuesta para su página.</p>
-<p>Si quieren, también me pueden mandar el resumen por WhatsApp:</p>
+{{OKP}}
 <a class="btn wa" id="wa" href="https://wa.me/5493543589401" target="_blank" rel="noopener">Mandar resumen por WhatsApp</a></div>
-<footer>KAMA · Nos adaptamos a tu negocio · WhatsApp 3543 58-9401</footer>
+<footer>{{FOOTER}}</footer>
 <script>
-const LABELS={{LABELS}},SEC={{SEC}},KEY="kama-ficha-pan-v2",f=document.getElementById("f");
+const LABELS={{LABELS}},SEC={{SEC}},KEY="{{KEY}}",f=document.getElementById("f");
 const $$=s=>[...f.querySelectorAll(s)];
 function syncHidden(){const g={};$$("input[data-k]").forEach(c=>{(g[c.dataset.k]=g[c.dataset.k]||[]);if(c.checked)g[c.dataset.k].push(c.value)});
  for(const k in g)f.querySelector("[name=\""+k+"\"]").value=g[k].join(", ")}
@@ -112,19 +111,19 @@ function load(){try{const st=JSON.parse(localStorage.getItem(KEY)||"null");if(!s
  $$("input[type=text],textarea").forEach(x=>{if(st[x.name])x.value=st[x.name]});
  $$("input[type=radio]").forEach(x=>x.checked=st._r&&st._r[x.name]===x.value);
  $$("input[data-k]").forEach(x=>x.checked=(st._c||[]).includes(x.dataset.k+"|"+x.value))}catch(e){}}
-function summary(){const v=values(),d=new Date(),ln=["FICHA DE INICIO · PANADERÍA · KAMA",d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear(),""];
+function summary(){const v=values(),d=new Date(),ln=["{{SUMT}}",d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear(),""];
  SEC.forEach(s=>{const r=s.k.filter(k=>v[k]).map(k=>"• "+LABELS[k]+": "+v[k]);if(r.length)ln.push("— "+s.t.toUpperCase()+" —",...r,"")});return ln.join("\n").trim()}
 load();progress();
 f.addEventListener("input",()=>{progress();save()});f.addEventListener("change",()=>{progress();save()});
 f.addEventListener("submit",async ev=>{ev.preventDefault();syncHidden();const msg=document.getElementById("msg"),b=document.getElementById("send");
- if(!f.elements.nombre.value.trim()){msg.className="msg err";msg.textContent="Falta el nombre de la panadería (está al principio).";f.elements.nombre.focus();return}
+ if(!f.elements.nombre.value.trim()){msg.className="msg err";msg.textContent="{{NAMEERR}}";f.elements.nombre.focus();return}
  b.disabled=true;b.textContent="Enviando…";msg.className="msg";msg.textContent="";
- const fd=new FormData(f);fd.set("subject","Ficha de panadería: "+f.elements.nombre.value.trim()+" · KAMA");
+ const fd=new FormData(f);fd.set("subject","{{SUBJP}}"+f.elements.nombre.value.trim()+" · KAMA");
  try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()});
   if(!r.ok)throw new Error(r.status);
   document.getElementById("wa").href="https://wa.me/5493543589401?text="+encodeURIComponent(summary());
   try{localStorage.removeItem(KEY)}catch(e){}
   document.body.classList.add("sent");scrollTo(0,0)}
- catch(e){b.disabled=false;b.textContent="Enviar ficha";msg.className="msg err";msg.textContent="No se pudo enviar. Revisen la conexión y prueben de nuevo, o escríbanme al 3543 58-9401."}});
+ catch(e){b.disabled=false;b.textContent="Enviar ficha";msg.className="msg err";msg.textContent="{{NETERR}}"}});
 </script>
 </body></html>

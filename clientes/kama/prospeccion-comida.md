@@ -58,3 +58,7 @@ Después del día 7, si no responde, el Panel te propone archivarlo a la semana.
 ## Números a mirar cada semana
 - **Respondieron / demos enviadas:** si está por debajo del 10%, cambiar el primer mensaje o el tipo de negocio.
 - **Clientes / demos enviadas:** con 1 a 3 de cada 100 ya se llega a la meta de 3 webs por mes con 20 envíos diarios.
+
+## Cuando cierra
+Mandale la ficha de inicio: https://kama-fichas.netlify.app/comida
+Las respuestas te llegan al mail con el asunto "Ficha web de pedidos: [negocio] · KAMA".

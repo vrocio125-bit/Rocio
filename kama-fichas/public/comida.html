@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ficha de inicio · Web de pedidos · KAMA</title>
+<meta name="description" content="Los datos para armar tu web de pedidos por WhatsApp con KAMA.">
+<meta property="og:title" content="Ficha de inicio · Web de pedidos · KAMA">
+<meta property="og:description" content="Unos 15 minutos para dejar lista tu web de pedidos.">
+<meta property="og:image" content="/logo.png">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#FAF5EE;--paper:#fff;--ink:#000;--mut:#3d332d;--line:#E2D4C0;--gold:#B88C4A;--gold-t:#8A6428;--sel:#2E211C;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+input,textarea,button{font:inherit;color:inherit}
+.w{max-width:720px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 20px}
+header img{height:44px;width:auto;display:block}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.4rem,8vw,3.5rem);line-height:1.02;margin:26px 0 0}
+h1 em{color:var(--gold-t)}
+.intro{margin:14px 0 0;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.facts span{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--paper)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(250,245,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;align-items:center;gap:12px;padding:10px 16px}
+.track{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.track b{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+#pct{font-size:.85rem;font-weight:600;min-width:3ch;text-align:right}
+fieldset{border:0;margin:0;padding:38px 0 14px;border-bottom:1px solid var(--line);min-width:0}
+.sh{display:flex;align-items:baseline;gap:12px;padding:0;float:left;width:100%}
+.sd{clear:both}
+.sh i{font-style:normal;font-family:"Instrument Serif",serif;font-size:1.4rem;color:var(--gold-t)}
+.sh h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:2rem;line-height:1.1;margin:0}
+.sd{margin:6px 0 0;color:var(--mut)}
+.q{margin-top:24px}
+.q>label,.ql{display:block;font-weight:500;margin-bottom:8px}
+.ql em{font-style:normal;font-weight:400;color:var(--mut);font-size:.88rem}
+.req{color:#B3261E}
+.q small{display:block;color:var(--mut);font-size:.88rem;margin:-4px 0 10px}
+input[type=text],textarea{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:1rem}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,140,74,.18)}
+textarea{min-height:96px;resize:vertical}
+::placeholder{color:#8a7d72}
+.opts,.feats{display:grid;gap:8px}
+.feats{grid-template-columns:1fr 1fr}
+@media(max-width:560px){.feats{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.opts label,.chips label,.feats label{position:relative;cursor:pointer}
+.opts input,.chips input,.feats input{position:absolute;opacity:0;width:1px;height:1px}
+.opts span{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:12px 14px}
+.opts span::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #6d6058}
+.opts input:checked+span{border-color:var(--gold);background:#FFF8EC}
+.opts input:checked+span::before{border-color:var(--gold);background:radial-gradient(circle,var(--gold) 0 45%,transparent 50%)}
+.chips span{display:block;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 15px;font-size:.95rem}
+.chips input:checked+span{background:var(--sel);border-color:var(--sel);color:#fff}
+.chips input:checked+span::before{content:"✓ ";font-weight:600}
+.feats span{display:grid;grid-template-columns:22px 1fr;gap:2px 12px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:13px 14px;height:100%}
+.feats span::before{content:"";grid-row:span 2;width:20px;height:20px;border-radius:5px;border:1.5px solid #6d6058;margin-top:2px}
+.feats b{font-weight:500}.feats i{font-style:normal;font-size:.86rem;color:var(--mut)}
+.feats input:checked+span{border-color:var(--gold);background:#FFF8EC}
+.feats input:checked+span::before{background:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 3px #fff}
+input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.send{padding:40px 0 30px}
+.send h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:2.1rem;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:16px 26px;font-weight:600;font-size:1rem;cursor:pointer;text-decoration:none;margin-top:18px;background:#2E211C;color:#fff}
+.btn.wa{background:#1F9D5A}
+.btn[disabled]{opacity:.6;cursor:wait}
+.msg{margin-top:14px;min-height:1.4em;font-weight:500}
+.msg.err{color:#B3261E}
+.hp{position:absolute;left:-9999px}
+#ok{display:none;padding:60px 0 40px;text-align:center}
+#ok h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:2.6rem;margin:0}
+#ok p{max-width:30em;margin:12px auto 0}
+body.sent form,body.sent .bar,body.sent .intro-wrap{display:none}
+body.sent #ok{display:block}
+footer{padding:20px 0 50px;color:var(--mut);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="w intro-wrap"><header><img src="/logo.png" alt="KAMA" width="125" height="44"></header>
+<h1>Ficha de inicio<br><em>de tu web de pedidos</em></h1>
+<p class="intro">Con esta ficha armo tu web de pedidos a medida. Lo más importante son los productos, los precios y cómo entregas: con eso ya puedo empezar. Si alguna pregunta no la sabes, déjala en blanco y la vemos juntos. Lo que escribas se guarda en este dispositivo, así que puedes seguir después.</p>
+<div class="facts"><span>7 secciones</span><span>Unos 15 minutos</span><span>Solo el nombre y el WhatsApp son obligatorios</span></div></div>
+<div class="bar"><div class="w"><div class="track"><b id="prog"></b></div><span id="pct">0%</span></div></div>
+<form class="w" name="ficha-comida" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="f">
+<input type="hidden" name="subject" value="Nueva ficha de web de pedidos · KAMA">
+<p class="hp"><label>No completar: <input name="bot-field"></label></p>
+<fieldset id="s-negocio"><legend class="sh"><i>01</i><h2>Tu negocio</h2></legend><p class="sd">Lo básico para presentarte.</p><div class="q"><label for="f-nombre">Nombre del negocio <b class="req">*</b></label><input type="text" id="f-nombre" name="nombre" placeholder="Ej: Panadería Lola" required></div><div class="q"><label for="f-responsable">Tu nombre</label><input type="text" id="f-responsable" name="responsable"></div><div class="q" role="radiogroup" aria-label="¿Qué tipo de negocio es?"><span class="ql">¿Qué tipo de negocio es?</span><div class="opts"><label><input type="radio" name="tipo" value="Panadería"><span>Panadería</span></label><label><input type="radio" name="tipo" value="Pastelería"><span>Pastelería</span></label><label><input type="radio" name="tipo" value="Cafetería"><span>Cafetería</span></label><label><input type="radio" name="tipo" value="Pizzería"><span>Pizzería</span></label><label><input type="radio" name="tipo" value="Hamburguesería"><span>Hamburguesería</span></label><label><input type="radio" name="tipo" value="Comida casera o viandas"><span>Comida casera o viandas</span></label><label><input type="radio" name="tipo" value="Heladería"><span>Heladería</span></label><label><input type="radio" name="tipo" value="Restaurante"><span>Restaurante</span></label><label><input type="radio" name="tipo" value="Otro"><span>Otro</span></label></div></div><div class="q"><label for="f-ciudad">Ciudad y país</label><input type="text" id="f-ciudad" name="ciudad" placeholder="Ej: Madrid, España"></div><div class="q"><label for="f-estrella">¿Cuál es tu producto estrella?</label><input type="text" id="f-estrella" name="estrella" placeholder="Ej: la tarta de queso"></div><div class="q"><label for="f-diferencial">¿Por qué te eligen tus clientes?</label><textarea id="f-diferencial" name="diferencial" placeholder="Ej: todo casero, masa madre, porciones grandes, entregamos rápido"></textarea></div></fieldset><fieldset id="s-pedidos"><legend class="sh"><i>02</i><h2>Cómo recibes los pedidos</h2></legend><p class="sd">Esto define cómo funciona el carrito y qué datos te llegan en cada pedido.</p><div class="q"><label for="f-whatsapp">WhatsApp que recibirá los pedidos <b class="req">*</b></label><input type="text" id="f-whatsapp" name="whatsapp" placeholder="Con código de país. Ej: +34 612 345 678" required></div><div class="q" role="radiogroup" aria-label="¿En qué moneda vendes?"><span class="ql">¿En qué moneda vendes?</span><div class="opts"><label><input type="radio" name="moneda" value="USD · Dólar"><span>USD · Dólar</span></label><label><input type="radio" name="moneda" value="EUR · Euro"><span>EUR · Euro</span></label><label><input type="radio" name="moneda" value="MXN · Peso mexicano"><span>MXN · Peso mexicano</span></label><label><input type="radio" name="moneda" value="UYU · Peso uruguayo"><span>UYU · Peso uruguayo</span></label><label><input type="radio" name="moneda" value="ARS · Peso argentino"><span>ARS · Peso argentino</span></label><label><input type="radio" name="moneda" value="Otra"><span>Otra</span></label></div></div><div class="q"><span class="ql">¿Cómo entregas? <em>(puedes marcar varias)</em></span><input type="hidden" name="entrega"><div class="chips"><label><input type="checkbox" data-k="entrega" value="Retiro en el local"><span>Retiro en el local</span></label><label><input type="checkbox" data-k="entrega" value="Envío a domicilio"><span>Envío a domicilio</span></label><label><input type="checkbox" data-k="entrega" value="Encargos con anticipación"><span>Encargos con anticipación</span></label><label><input type="checkbox" data-k="entrega" value="Mesas o eventos"><span>Mesas o eventos</span></label></div></div><div class="q"><label for="f-zonas">Zonas y costo de envío</label><small>Si no haces envíos, déjalo en blanco.</small><textarea id="f-zonas" name="zonas" placeholder="Ej: Centro y Chamberí 3 €. Resto de Madrid 5 €. Gratis desde 40 €."></textarea></div><div class="q"><label for="f-minimo">¿Hay pedido mínimo?</label><input type="text" id="f-minimo" name="minimo" placeholder="Ej: 15 € para envíos"></div><div class="q"><label for="f-anticipacion">¿Hay productos que se encargan con anticipación?</label><input type="text" id="f-anticipacion" name="anticipacion" placeholder="Ej: tortas con 48 h de aviso"></div><div class="q"><span class="ql">¿Cómo te pagan? <em>(puedes marcar varias)</em></span><input type="hidden" name="pagos"><div class="chips"><label><input type="checkbox" data-k="pagos" value="Efectivo"><span>Efectivo</span></label><label><input type="checkbox" data-k="pagos" value="Transferencia"><span>Transferencia</span></label><label><input type="checkbox" data-k="pagos" value="Tarjeta al retirar o entregar"><span>Tarjeta al retirar o entregar</span></label><label><input type="checkbox" data-k="pagos" value="Link de pago"><span>Link de pago</span></label><label><input type="checkbox" data-k="pagos" value="Bizum"><span>Bizum</span></label><label><input type="checkbox" data-k="pagos" value="Mercado Pago"><span>Mercado Pago</span></label><label><input type="checkbox" data-k="pagos" value="Otro"><span>Otro</span></label></div></div><div class="q"><label for="f-horarios">Días y horarios en que recibes pedidos</label><textarea id="f-horarios" name="horarios" placeholder="Ej: Lunes a sábado de 8 a 20. Domingos de 9 a 14."></textarea></div></fieldset><fieldset id="s-catalogo"><legend class="sh"><i>03</i><h2>Productos y precios</h2></legend><p class="sd">Es lo más importante. Con la carta o la lista de precios ya puedo empezar.</p><div class="q" role="radiogroup" aria-label="¿Cuántos productos quieres mostrar?"><span class="ql">¿Cuántos productos quieres mostrar?</span><div class="opts"><label><input type="radio" name="cantidad" value="Menos de 15"><span>Menos de 15</span></label><label><input type="radio" name="cantidad" value="Entre 15 y 30"><span>Entre 15 y 30</span></label><label><input type="radio" name="cantidad" value="Entre 30 y 60"><span>Entre 30 y 60</span></label><label><input type="radio" name="cantidad" value="Más de 60"><span>Más de 60</span></label></div></div><div class="q" role="radiogroup" aria-label="¿Cómo me pasas los productos y precios?"><span class="ql">¿Cómo me pasas los productos y precios?</span><div class="opts"><label><input type="radio" name="lista" value="Te mando la carta o lista de precios (foto o PDF)"><span>Te mando la carta o lista de precios (foto o PDF)</span></label><label><input type="radio" name="lista" value="Están en mi Instagram"><span>Están en mi Instagram</span></label><label><input type="radio" name="lista" value="Te los escribo por WhatsApp"><span>Te los escribo por WhatsApp</span></label><label><input type="radio" name="lista" value="Prefiero que me mandes una planilla para completar"><span>Prefiero que me mandes una planilla para completar</span></label></div></div><div class="q"><label for="f-categorias">Categorías de tu carta</label><textarea id="f-categorias" name="categorias" placeholder="Ej: Panes, Tortas, Desayunos, Combos, Bebidas"></textarea></div><div class="q"><span class="ql">¿Tus productos tienen opciones? <em>(puedes marcar varias)</em></span><input type="hidden" name="variantes"><div class="chips"><label><input type="checkbox" data-k="variantes" value="Tamaños"><span>Tamaños</span></label><label><input type="checkbox" data-k="variantes" value="Sabores o gustos"><span>Sabores o gustos</span></label><label><input type="checkbox" data-k="variantes" value="Agregados o extras"><span>Agregados o extras</span></label><label><input type="checkbox" data-k="variantes" value="Sin gluten"><span>Sin gluten</span></label><label><input type="checkbox" data-k="variantes" value="Vegano"><span>Vegano</span></label><label><input type="checkbox" data-k="variantes" value="No tienen opciones"><span>No tienen opciones</span></label></div></div><div class="q"><label for="f-promos">Promos o combos que quieras destacar</label><textarea id="f-promos" name="promos" placeholder="Ej: Combo desayuno para 2 a 12 €. Martes 2x1 en cookies."></textarea></div></fieldset><fieldset id="s-fotos"><legend class="sh"><i>04</i><h2>Fotos</h2></legend><p class="sd">Las fotos venden. Si no tienes, te digo cómo sacarlas con el celular.</p><div class="q" role="radiogroup" aria-label="¿Qué fotos tienes de tus productos?"><span class="ql">¿Qué fotos tienes de tus productos?</span><div class="opts"><label><input type="radio" name="fotos" value="Fotos profesionales"><span>Fotos profesionales</span></label><label><input type="radio" name="fotos" value="Fotos de celular que se ven bien"><span>Fotos de celular que se ven bien</span></label><label><input type="radio" name="fotos" value="Las de mi Instagram"><span>Las de mi Instagram</span></label><label><input type="radio" name="fotos" value="Pocas o ninguna, necesito ayuda"><span>Pocas o ninguna, necesito ayuda</span></label></div></div><div class="q"><label for="f-fotos_link">Link a la carpeta de fotos</label><small>Si te resulta más fácil, mándamelas por WhatsApp.</small><input type="text" id="f-fotos_link" name="fotos_link" placeholder="Google Drive, Dropbox o WeTransfer"></div></fieldset><fieldset id="s-marca"><legend class="sh"><i>05</i><h2>Marca e imagen</h2></legend><p class="sd">Para que la web se parezca a tu negocio.</p><div class="q" role="radiogroup" aria-label="¿Tienes el logo en buena calidad?"><span class="ql">¿Tienes el logo en buena calidad?</span><div class="opts"><label><input type="radio" name="logo" value="Sí, en archivo editable (AI, PDF, SVG)"><span>Sí, en archivo editable (AI, PDF, SVG)</span></label><label><input type="radio" name="logo" value="Sí, en PNG o JPG"><span>Sí, en PNG o JPG</span></label><label><input type="radio" name="logo" value="Solo una foto del cartel"><span>Solo una foto del cartel</span></label><label><input type="radio" name="logo" value="No tengo logo"><span>No tengo logo</span></label></div></div><div class="q"><label for="f-colores">Colores de tu marca</label><input type="text" id="f-colores" name="colores" placeholder="Ej: negro, crema y dorado"></div><div class="q"><span class="ql">¿Cómo quieres que se sienta la web? <em>(puedes marcar varias)</em></span><input type="hidden" name="estilo"><div class="chips"><label><input type="checkbox" data-k="estilo" value="Artesanal y cálida"><span>Artesanal y cálida</span></label><label><input type="checkbox" data-k="estilo" value="Moderna y simple"><span>Moderna y simple</span></label><label><input type="checkbox" data-k="estilo" value="Gourmet o premium"><span>Gourmet o premium</span></label><label><input type="checkbox" data-k="estilo" value="Divertida y colorida"><span>Divertida y colorida</span></label><label><input type="checkbox" data-k="estilo" value="Tradicional"><span>Tradicional</span></label></div></div><div class="q"><label for="f-frase">Frase o eslogan</label><input type="text" id="f-frase" name="frase" placeholder="Ej: Hecho a mano, todos los días."></div><div class="q"><label for="f-referencias">Webs o cuentas que te gusten (de cualquier rubro)</label><small>Pega links o nombres. Me ayuda mucho a entender tu gusto.</small><textarea id="f-referencias" name="referencias"></textarea></div></fieldset><fieldset id="s-web"><legend class="sh"><i>06</i><h2>Dirección web y datos</h2></legend><p class="sd">Dónde va a vivir tu web y cómo te encuentran.</p><div class="q" role="radiogroup" aria-label="¿Tienes dominio propio?"><span class="ql">¿Tienes dominio propio?</span><small>El dominio es la dirección de tu web, por ejemplo panaderialola.com.</small><div class="opts"><label><input type="radio" name="dominio" value="Sí, ya tengo uno"><span>Sí, ya tengo uno</span></label><label><input type="radio" name="dominio" value="No, quiero comprar uno"><span>No, quiero comprar uno</span></label><label><input type="radio" name="dominio" value="Por ahora uso un link gratuito"><span>Por ahora uso un link gratuito</span></label></div></div><div class="q"><label for="f-dominio_cual">¿Cuál es o cuál te gustaría?</label><input type="text" id="f-dominio_cual" name="dominio_cual" placeholder="Ej: panaderialola.com"></div><div class="q"><label for="f-direccion">Dirección del local</label><small>Si no tienes local a la calle, déjalo en blanco.</small><input type="text" id="f-direccion" name="direccion"></div><div class="q"><label for="f-redes">Instagram y otras redes</label><input type="text" id="f-redes" name="redes" placeholder="Ej: @panaderialola"></div><div class="q" role="radiogroup" aria-label="¿Tienes perfil en Google Maps?"><span class="ql">¿Tienes perfil en Google Maps?</span><div class="opts"><label><input type="radio" name="google" value="Sí"><span>Sí</span></label><label><input type="radio" name="google" value="No"><span>No</span></label><label><input type="radio" name="google" value="No sé"><span>No sé</span></label></div></div><div class="q"><label for="f-email">Email para mandarte los accesos</label><input type="text" id="f-email" name="email" placeholder="Ej: hola@panaderialola.com"></div></fieldset><fieldset id="s-final"><legend class="sh"><i>07</i><h2>Algo más</h2></legend><p class="sd">Cualquier cosa que quieras que tenga en cuenta.</p><div class="q"><label for="f-comentarios">Comentarios</label><textarea id="f-comentarios" name="comentarios" placeholder="Ej: en enero cerramos dos semanas, queremos sumar una sección de catering"></textarea></div></fieldset>
+<div class="send"><h2>¡Listo!</h2><p>Revisa que esté todo y toca enviar. Me llegan las respuestas al instante.</p>
+<button class="btn" type="submit" id="send">Enviar ficha</button>
+<div class="msg" id="msg" role="status"></div></div>
+</form>
+<div class="w" id="ok"><img src="/logo.png" alt="KAMA" width="125" height="44" style="height:44px;width:auto;margin:0 auto 22px"><h2>¡Gracias!</h2>
+<p>Ya recibí tus respuestas. Te escribo para confirmar el material y arrancamos con tu web.</p>
+<p>Si quieres, también puedes mandarme el resumen por WhatsApp:</p>
+<a class="btn wa" id="wa" href="https://wa.me/5493543589401" target="_blank" rel="noopener">Mandar resumen por WhatsApp</a></div>
+<footer>KAMA · Webs que venden · WhatsApp +54 9 3543 58-9401</footer>
+<script>
+const LABELS={"nombre":"Nombre del negocio","responsable":"Tu nombre","tipo":"¿Qué tipo de negocio es?","ciudad":"Ciudad y país","estrella":"¿Cuál es tu producto estrella?","diferencial":"¿Por qué te eligen tus clientes?","whatsapp":"WhatsApp que recibirá los pedidos","moneda":"¿En qué moneda vendes?","entrega":"¿Cómo entregas?","zonas":"Zonas y costo de envío","minimo":"¿Hay pedido mínimo?","anticipacion":"¿Hay productos que se encargan con anticipación?","pagos":"¿Cómo te pagan?","horarios":"Días y horarios en que recibes pedidos","cantidad":"¿Cuántos productos quieres mostrar?","lista":"¿Cómo me pasas los productos y precios?","categorias":"Categorías de tu carta","variantes":"¿Tus productos tienen opciones?","promos":"Promos o combos que quieras destacar","fotos":"¿Qué fotos tienes de tus productos?","fotos_link":"Link a la carpeta de fotos","logo":"¿Tienes el logo en buena calidad?","colores":"Colores de tu marca","estilo":"¿Cómo quieres que se sienta la web?","frase":"Frase o eslogan","referencias":"Webs o cuentas que te gusten (de cualquier rubro)","dominio":"¿Tienes dominio propio?","dominio_cual":"¿Cuál es o cuál te gustaría?","direccion":"Dirección del local","redes":"Instagram y otras redes","google":"¿Tienes perfil en Google Maps?","email":"Email para mandarte los accesos","comentarios":"Comentarios"},SEC=[{"t":"Tu negocio","k":["nombre","responsable","tipo","ciudad","estrella","diferencial"]},{"t":"Cómo recibes los pedidos","k":["whatsapp","moneda","entrega","zonas","minimo","anticipacion","pagos","horarios"]},{"t":"Productos y precios","k":["cantidad","lista","categorias","variantes","promos"]},{"t":"Fotos","k":["fotos","fotos_link"]},{"t":"Marca e imagen","k":["logo","colores","estilo","frase","referencias"]},{"t":"Dirección web y datos","k":["dominio","dominio_cual","direccion","redes","google","email"]},{"t":"Algo más","k":["comentarios"]}],KEY="kama-ficha-comida-v1",f=document.getElementById("f");
+const $$=s=>[...f.querySelectorAll(s)];
+function syncHidden(){const g={};$$("input[data-k]").forEach(c=>{(g[c.dataset.k]=g[c.dataset.k]||[]);if(c.checked)g[c.dataset.k].push(c.value)});
+ for(const k in g)f.querySelector("[name=\""+k+"\"]").value=g[k].join(", ")}
+function values(){syncHidden();const fd=new FormData(f),v={};for(const k in LABELS)v[k]=String(fd.get(k)||"").trim();return v}
+function progress(){const v=values(),ks=Object.keys(LABELS),n=ks.filter(k=>v[k]).length,p=Math.round(n/ks.length*100);
+ document.getElementById("prog").style.width=p+"%";document.getElementById("pct").textContent=p+"%"}
+function save(){try{const st={};$$("input[type=text],textarea").forEach(x=>st[x.name]=x.value);
+ st._r={};$$("input[type=radio]:checked").forEach(x=>st._r[x.name]=x.value);st._c=$$("input[data-k]:checked").map(x=>x.dataset.k+"|"+x.value);
+ localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{const st=JSON.parse(localStorage.getItem(KEY)||"null");if(!st)return;
+ $$("input[type=text],textarea").forEach(x=>{if(st[x.name])x.value=st[x.name]});
+ $$("input[type=radio]").forEach(x=>x.checked=st._r&&st._r[x.name]===x.value);
+ $$("input[data-k]").forEach(x=>x.checked=(st._c||[]).includes(x.dataset.k+"|"+x.value))}catch(e){}}
+function summary(){const v=values(),d=new Date(),ln=["FICHA DE INICIO · WEB DE PEDIDOS · KAMA",d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear(),""];
+ SEC.forEach(s=>{const r=s.k.filter(k=>v[k]).map(k=>"• "+LABELS[k]+": "+v[k]);if(r.length)ln.push("— "+s.t.toUpperCase()+" —",...r,"")});return ln.join("\n").trim()}
+load();progress();
+f.addEventListener("input",()=>{progress();save()});f.addEventListener("change",()=>{progress();save()});
+f.addEventListener("submit",async ev=>{ev.preventDefault();syncHidden();const msg=document.getElementById("msg"),b=document.getElementById("send");
+ if(!f.elements.nombre.value.trim()){msg.className="msg err";msg.textContent="Falta el nombre del negocio (está al principio).";f.elements.nombre.focus();return}
+ b.disabled=true;b.textContent="Enviando…";msg.className="msg";msg.textContent="";
+ const fd=new FormData(f);fd.set("subject","Ficha web de pedidos: "+f.elements.nombre.value.trim()+" · KAMA");
+ try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()});
+  if(!r.ok)throw new Error(r.status);
+  document.getElementById("wa").href="https://wa.me/5493543589401?text="+encodeURIComponent(summary());
+  try{localStorage.removeItem(KEY)}catch(e){}
+  document.body.classList.add("sent");scrollTo(0,0)}
+ catch(e){b.disabled=false;b.textContent="Enviar ficha";msg.className="msg err";msg.textContent="No se pudo enviar. Revisa la conexión y prueba de nuevo, o escríbeme por WhatsApp al +54 9 3543 58-9401."}});
+</script>
+</body></html>
