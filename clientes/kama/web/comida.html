@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tu negocio de comida recibiendo pedidos por WhatsApp en 7 días · KAMA</title>
+<meta name="description" content="Web con catálogo y pedidos por WhatsApp para restaurantes, panaderías y tiendas de comida. Lista en 7 días hábiles, precio cerrado en dólares y 0% de comisión por pedido.">
+<meta property="og:title" content="Pedidos por WhatsApp en 7 días para tu negocio de comida">
+<meta property="og:description" content="Catálogo con precios, pedido armado directo a tu WhatsApp y 0% de comisión. Desde USD 1.200.">
+<meta property="og:image" content="https://kama-web.netlify.app/og-comida.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF5EE">
+<link rel="icon" href="/trab/kama-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#FAF5EE;--paper:#fff;--ink:#000;--mut:#3d332d;--line:#E2D4C0;--gold:#B88C4A;--gold-t:#8A6428;--dark:#17110D;--cream:#F5EDE2;--wa:#1F9D5A;--chat:#E9DFD2;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.w{max-width:1140px;margin:0 auto;padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.015em}
+nav{position:sticky;top:0;z-index:10;background:rgba(250,245,238,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav .w{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:10px}
+nav img{height:34px;width:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:15px 26px;font-weight:600;font-size:1rem;text-decoration:none;background:var(--dark);color:#fff;min-height:52px;cursor:pointer;white-space:nowrap}
+.btn.sm{padding:10px 18px;min-height:42px;font-size:.92rem}
+.btn.wa{background:var(--wa)}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn svg{width:20px;height:20px;flex:none}
+/* Hero */
+.hero{padding-block:clamp(36px,6vw,80px) clamp(40px,6vw,90px)}
+.hero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,70px);align-items:center}
+@media(max-width:880px){.hero .w{grid-template-columns:1fr}}
+.kicker{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:500}
+h1{font-size:clamp(2.7rem,6.4vw,5rem);line-height:.98;margin:18px 0 0}
+h1 em{color:var(--gold-t)}
+.lead{font-size:1.15rem;margin:20px 0 0;max-width:31em}
+.price-line{display:flex;flex-wrap:wrap;gap:8px 22px;margin:24px 0 0;font-size:.98rem}
+.price-line b{font-size:1.15rem}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+/* Phone mockup */
+.phone{width:min(330px,86vw);margin:0 auto;background:var(--dark);border-radius:44px;padding:12px;box-shadow:0 30px 60px -30px rgba(23,17,13,.55)}
+.screen{background:var(--paper);border-radius:34px;overflow:hidden;height:600px;display:flex;flex-direction:column;position:relative}
+.sbar{display:flex;justify-content:space-between;padding:12px 22px 4px;font-size:.75rem;font-weight:600}
+.shop{padding:6px 16px 10px;border-bottom:1px solid var(--line)}
+.shop b{font-family:"Instrument Serif",serif;font-weight:400;font-size:1.55rem;display:block;line-height:1.1}
+.shop span{font-size:.78rem;color:var(--wa);font-weight:600}
+.cats{display:flex;gap:6px;padding:10px 16px;overflow:hidden}
+.cats i{font-style:normal;font-size:.76rem;border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.cats i:first-child{background:var(--dark);color:#fff;border-color:var(--dark)}
+.items{padding:0 16px;display:grid;gap:9px}
+.it{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.86rem}
+.it .ph{width:52px;height:52px;border-radius:12px}
+.it b{display:block;font-weight:600;line-height:1.2}
+.it small{color:var(--mut)}
+.qty{display:flex;align-items:center;gap:6px;font-weight:600}
+.qty i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line)}
+.qty i.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.cart{margin:auto 12px 12px;background:var(--wa);color:#fff;border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.8rem;white-space:nowrap;gap:8px}
+.bubble{position:absolute;left:12px;right:12px;bottom:72px;background:#DCF8C6;border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:.78rem;line-height:1.45;box-shadow:0 10px 24px -10px rgba(0,0,0,.35);opacity:0;transform:translateY(14px);animation:pop .6s 1.2s forwards}
+.bubble b{display:block;font-size:.72rem;color:var(--wa);margin-bottom:2px}
+@keyframes pop{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.bubble{animation:none;opacity:1;transform:none}}
+/* Sections */
+section.band{padding-block:clamp(48px,7vw,96px)}
+.dark{background:var(--dark);color:var(--cream)}
+.dark .mut{color:#C9B89F}
+h2{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.02;margin:0;max-width:16em}
+.sec-lead{font-size:1.08rem;margin:14px 0 0;max-width:36em}
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+@media(max-width:820px){.pains{grid-template-columns:1fr}}
+.pain{border:1px solid #3A2E25;border-radius:18px;padding:22px}
+.pain .n{font-family:"Instrument Serif",serif;font-size:2.6rem;line-height:1;color:#E3C98F}
+.pain b{display:block;font-size:1.1rem;margin:8px 0 6px;color:#fff}
+.pain p{margin:0;color:#D9CBB6}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px;counter-reset:s}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;font-weight:600;margin-bottom:12px}
+.step b{display:block;font-size:1.12rem;margin-bottom:4px}
+.step p{margin:0;color:var(--mut)}
+.offer{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-top:34px;align-items:stretch}
+@media(max-width:880px){.offer{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column}
+.card.main{border:2px solid var(--gold)}
+.card .tag{align-self:flex-start;background:var(--dark);color:#fff;border-radius:99px;padding:4px 12px;font-size:.82rem;font-weight:600}
+.card h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:2rem;margin:12px 0 0;line-height:1.05}
+.amount{font-family:"Instrument Serif",serif;font-size:clamp(3rem,7vw,4.2rem);line-height:1;margin:12px 0 2px}
+.amount small{font-family:Jost,sans-serif;font-size:1rem;color:var(--mut);margin-left:6px}
+.card .note{color:var(--mut);font-size:.95rem;margin:0}
+ul.check{list-style:none;padding:0;margin:20px 0 22px;display:grid;gap:9px}
+.card.main ul.check{grid-template-columns:1fr 1fr;gap:9px 20px}
+@media(max-width:560px){.card.main ul.check{grid-template-columns:1fr}}
+ul.check li{display:grid;grid-template-columns:22px 1fr;gap:8px;line-height:1.4}
+ul.check li::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--wa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;margin-top:1px}
+.card .btn{margin-top:auto}
+.zero{display:flex;gap:16px;align-items:center;margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.zero b{font-family:"Instrument Serif",serif;font-weight:400;font-size:3rem;line-height:1;color:var(--wa)}
+.zero p{margin:0}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:34px;border-top:2px solid var(--gold)}
+@media(max-width:760px){.days{grid-template-columns:1fr 1fr;row-gap:20px}}
+.day{padding:18px 16px 0 0}
+.day span{font-weight:600;color:var(--gold-t);font-size:.92rem}
+.day b{display:block;font-size:1.1rem;margin:4px 0}
+.day p{margin:0;color:var(--mut);font-size:.95rem}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+@media(max-width:640px){.work{grid-template-columns:1fr}}
+.proj{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px}
+.proj img{width:150px;height:266px;object-fit:cover;border-radius:14px}
+.proj b{font-family:"Instrument Serif",serif;font-weight:400;font-size:1.6rem;line-height:1.1;display:block}
+.proj p{margin:8px 0 0;color:var(--mut)}
+.proj .pill{display:inline-block;margin-top:10px;font-size:.82rem;border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+@media(max-width:420px){.proj{grid-template-columns:110px minmax(0,1fr)}.proj img{width:110px;height:196px}}
+.faq{margin-top:28px;display:grid;gap:10px;max-width:820px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--gold-t)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--mut)}
+.final .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:880px){.final .w{grid-template-columns:1fr}}
+form{background:var(--paper);color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,30px);display:grid;gap:12px}
+form label{display:grid;gap:5px;font-weight:500;font-size:.95rem}
+form input,form select{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px}
+form input:focus,form select:focus{outline:none;border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.msg{min-height:1.4em;font-weight:500}
+.msg.err{color:#B3261E}
+.msg.ok{color:var(--wa)}
+.hp{position:absolute;left:-9999px}
+.or{display:flex;align-items:center;gap:12px;color:#C9B89F;margin:22px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#3A2E25}
+footer{padding-block:28px 40px;text-align:center;color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="/" aria-label="KAMA"><img src="/trab/kama-logo.png" alt="KAMA" width="96" height="34"></a><a class="btn sm" href="#contacto">Quiero mi web</a></div></nav>
+
+<header class="hero"><div class="w">
+ <div>
+  <span class="kicker">Para restaurantes, panaderías, pastelerías y tiendas de comida</span>
+  <h1 class="serif">Recibe pedidos por WhatsApp <em>en 7 días.</em></h1>
+  <p class="lead">Tu propia web con catálogo, precios y carrito. Tu cliente elige, y el pedido te llega a WhatsApp ya armado y listo para confirmar. Sin apps que se queden con tu ganancia.</p>
+  <div class="price-line"><span><b>USD 1.200</b> precio cerrado</span><span><b>0%</b> de comisión por pedido</span><span><b>7 días</b> hábiles</span></div>
+  <div class="ctas"><a class="btn" href="#contacto">Quiero mi web en 7 días</a><a class="btn o" href="#como">Cómo funciona</a></div>
+ </div>
+ <div class="phone" aria-label="Ejemplo de catálogo con pedido por WhatsApp" role="img">
+  <div class="screen">
+   <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+   <div class="shop"><b>Panadería del Barrio</b><span>● Abierto ahora · cierra 21:00</span></div>
+   <div class="cats"><i>Panadería</i><i>Facturas</i><i>Tortas</i><i>Promos</i></div>
+   <div class="items">
+    <div class="it"><div class="ph" style="background:linear-gradient(135deg,#E8C48A,#B88C4A)"></div><div><b>Pan de masa madre</b><small>USD 4,50 · 800 g</small></div><div class="qty"><i>−</i>2<i class="on">+</i></div></div>
+    <div class="it"><div class="ph" style="background:linear-gradient(135deg,#F3D9A4,#D9A25F)"></div><div><b>Medialunas x 6</b><small>USD 5,00</small></div><div class="qty"><i>−</i>1<i class="on">+</i></div></div>
+    <div class="it"><div class="ph" style="background:linear-gradient(135deg,#7A4A32,#3B2418)"></div><div><b>Torta de chocolate</b><small>USD 22,00 · 8 porciones</small></div><div class="qty"><i>−</i>0<i>+</i></div></div>
+    <div class="it"><div class="ph" style="background:linear-gradient(135deg,#F1E3C8,#CDB58C)"></div><div><b>Combo desayuno</b><small>USD 9,90 · café + 2 facturas</small></div><div class="qty"><i>−</i>1<i class="on">+</i></div></div>
+   </div>
+   <div class="bubble"><b>Nuevo pedido · Panadería del Barrio</b>2 × Pan de masa madre · 1 × Medialunas x 6 · 1 × Combo desayuno<br>Total: USD 23,90 · Retiro 18:30</div>
+   <div class="cart"><span>USD 23,90</span><span>Pedir por WhatsApp →</span></div>
+  </div>
+ </div>
+</div></header>
+
+<section class="band dark"><div class="w">
+ <h2 class="serif">Tu comida es buena. El problema es cómo te llegan los pedidos.</h2>
+ <div class="pains">
+  <div class="pain"><span class="n">01</span><b>Te preguntan el precio uno por uno</b><p>Pasas el día respondiendo "¿cuánto sale?" y "¿qué tienes hoy?". Cada respuesta que tarda es un cliente que se enfría.</p></div>
+  <div class="pain"><span class="n">02</span><b>Los pedidos se pierden en el chat</b><p>Audios, fotos, cambios de último momento. Anotar a mano lleva tiempo y un error es un cliente molesto.</p></div>
+  <div class="pain"><span class="n">03</span><b>Las apps se quedan con tu ganancia</b><p>Las plataformas de delivery suelen cobrar comisiones de hasta un 30% por pedido. Y el cliente queda en la app, no contigo.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="como"><div class="w">
+ <h2 class="serif">Así funciona tu nueva web</h2>
+ <p class="sec-lead">Tus clientes compran como en una tienda online, pero el pedido termina en tu WhatsApp, donde ya estás todo el día.</p>
+ <div class="steps">
+  <div class="step"><b>Tu cliente elige</b><p>Ve tus productos con fotos y precios, por categoría, y arma su pedido desde el celular.</p></div>
+  <div class="step"><b>El pedido te llega armado</b><p>Toca "Enviar" y te llega a WhatsApp con productos, cantidades, total, día y hora de entrega o retiro.</p></div>
+  <div class="step"><b>Confirmas y cobras</b><p>Respondes, cobras con tu método de siempre y listo. Sin intermediarios y sin comisiones.</p></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="w">
+ <h2 class="serif">Un precio cerrado. Sin sorpresas.</h2>
+ <div class="offer">
+  <div class="card main">
+   <span class="tag">Web de pedidos</span>
+   <h3>Todo listo para vender</h3>
+   <div class="amount">USD 1.200<small>pago único</small></div>
+   <p class="note">Precio final por proyecto completo. La web es tuya.</p>
+   <ul class="check">
+    <li>Diseño a medida con tu marca</li>
+    <li>Catálogo por categorías con fotos y precios</li>
+    <li>Carrito que envía el pedido armado a WhatsApp</li>
+    <li>Carga de hasta 50 productos</li>
+    <li>Horarios y aviso de "Abierto ahora"</li>
+    <li>Zonas y costo de envío, o retiro en local</li>
+    <li>Pensada primero para celular</li>
+    <li>Configuración de tu dominio propio</li>
+    <li>Optimizada para aparecer en Google de tu zona</li>
+    <li>2 rondas de ajustes incluidas</li>
+   </ul>
+   <a class="btn" href="#contacto">Quiero mi web en 7 días</a>
+  </div>
+  <div class="card">
+   <span class="tag" style="background:var(--gold)">Opcional</span>
+   <h3>Mantenimiento mensual</h3>
+   <div class="amount">USD 149<small>/ mes</small></div>
+   <p class="note">Para que tú cocines y yo me ocupe de la web.</p>
+   <ul class="check">
+    <li>Cambios de precios cuando los necesites</li>
+    <li>Productos nuevos y de temporada</li>
+    <li>Promos y fechas especiales</li>
+    <li>Hosting incluido</li>
+    <li>Soporte con respuesta en 24 h hábiles</li>
+   </ul>
+   <a class="btn o" href="#contacto">Consultar</a>
+  </div>
+ </div>
+ <div class="zero"><b>0%</b><p><strong>de comisión por pedido, siempre.</strong> Todo lo que vendes es tuyo. Si vendes 300 pedidos de USD 20 al mes en una app que cobra 30%, son USD 1.800 que se quedan en la app. Cada mes.</p></div>
+</div></section>
+
+<section class="band dark"><div class="w">
+ <h2 class="serif">De la primera llamada a recibir pedidos, en 7 días hábiles</h2>
+ <div class="days">
+  <div class="day"><span>Día 1</span><b>Llamada y ficha</b><p class="mut">Conocemos tu negocio y me envías logo, fotos y lista de productos.</p></div>
+  <div class="day"><span>Días 2 a 5</span><b>Diseño y carga</b><p class="mut">Armo tu web y cargo todo tu catálogo.</p></div>
+  <div class="day"><span>Día 6</span><b>Revisión</b><p class="mut">La pruebas, me pides ajustes y los hago.</p></div>
+  <div class="day"><span>Día 7</span><b>Publicación</b><p class="mut">Tu web en línea y recibiendo pedidos.</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="w">
+ <h2 class="serif">Proyectos recientes</h2>
+ <p class="sec-lead">Negocios de comida que ya reciben pedidos con una web hecha por KAMA.</p>
+ <div class="work">
+  <div class="proj"><img src="/trab/p-pastu.jpg" alt="Web de Pastú en un celular" width="150" height="266" loading="lazy"><div><b>Pastú</b><p>Pastelería de autor. Página con carta, armado de cajas y pedido por WhatsApp.</p><span class="pill">Argentina</span></div></div>
+  <div class="proj"><img src="/trab/p-repollo.jpg" alt="Catálogo de Repollo en un celular" width="150" height="266" loading="lazy"><div><b>Repollo</b><p>Verdulería, frutería y pollería. Bolsones, ofertas y pedidos armados a WhatsApp.</p><span class="pill">Argentina</span></div></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="w">
+ <h2 class="serif">Preguntas frecuentes</h2>
+ <div class="faq">
+  <details><summary>¿Trabajas con negocios fuera de Argentina?</summary><p>Sí. Todo el proceso es remoto, por videollamada y WhatsApp, y trabajo con negocios de habla hispana de cualquier país. Los precios son en dólares.</p></details>
+  <details><summary>¿Necesito saber de tecnología?</summary><p>No. Tú me envías la información de tu negocio y yo me ocupo de todo. Te entrego la web funcionando y te explico cómo usarla.</p></details>
+  <details><summary>¿La web es mía?</summary><p>Sí. La web y el dominio quedan a nombre de tu negocio.</p></details>
+  <details><summary>¿Cobras comisión por cada pedido?</summary><p>No, nunca. Pagas el proyecto una vez y, si quieres, el mantenimiento mensual. Lo que vendes es todo tuyo.</p></details>
+  <details><summary>¿Cómo cobro a mis clientes?</summary><p>Como lo haces hoy: efectivo, transferencia o tu plataforma de pagos. El pedido llega por WhatsApp y tú confirmas la forma de pago.</p></details>
+  <details><summary>¿Qué pasa si tengo más de 50 productos?</summary><p>Se pueden cargar todos. Te paso el costo de la carga adicional antes de empezar, para que no haya sorpresas.</p></details>
+  <details><summary>¿Cómo se paga el proyecto?</summary><p>En dólares, en partes: una para empezar y el resto al publicar tu web. Te paso el detalle en la llamada.</p></details>
+ </div>
+</div></section>
+
+<section class="band dark final" id="contacto"><div class="w">
+ <div>
+  <h2 class="serif">Hablemos de tu negocio</h2>
+  <p class="sec-lead mut">Déjame tus datos y te escribo en menos de 24 horas hábiles para coordinar una llamada corta. Trabajo con pocos negocios por mes para dedicarle a cada uno el tiempo que necesita.</p>
+  <div class="or">o escríbeme directo</div>
+  <a class="btn wa" id="wa" href="https://wa.me/5493543589401?text=Hola%20Roc%C3%ADo%2C%20vi%20la%20web%20de%20pedidos%20por%20WhatsApp%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp +54 9 3543 58-9401</a>
+ </div>
+ <form name="comida-usd" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="f" novalidate>
+  <input type="hidden" name="subject" value="Nuevo contacto · Web de pedidos (USD) · KAMA">
+  <p class="hp"><label>No completar <input name="bot-field"></label></p>
+  <label>Nombre del negocio<input type="text" name="negocio" id="negocio" autocomplete="organization" placeholder="Ej: Panadería del Barrio"></label>
+  <div class="two">
+   <label>Tu nombre<input type="text" name="nombre" id="nombre" autocomplete="name"></label>
+   <label>País y ciudad<input type="text" name="ubicacion" id="ubicacion" placeholder="Ej: Madrid, España"></label>
+  </div>
+  <label>Tipo de negocio<select name="tipo"><option>Restaurante</option><option>Panadería o pastelería</option><option>Cafetería</option><option>Tienda de alimentos</option><option>Comida para llevar o viandas</option><option>Otro</option></select></label>
+  <div class="two">
+   <label>WhatsApp con código de país<input type="tel" name="whatsapp" id="whatsapp" inputmode="tel" autocomplete="tel" placeholder="Ej: +34 600 000 000"></label>
+   <label>Email<input type="text" name="email" id="email" inputmode="email" autocomplete="email"></label>
+  </div>
+  <label>Instagram o web actual <small style="font-weight:400;color:var(--mut)">(opcional)</small><input type="text" name="instagram"></label>
+  <div class="msg" id="msg" role="status"></div>
+  <button class="btn" type="submit" id="send">Quiero mi web en 7 días</button>
+ </form>
+</div></section>
+
+<footer class="w">KAMA · Estrategia digital a medida · Córdoba, Argentina · Trabajo con negocios de habla hispana de todo el mundo</footer>
+
+<script>
+(()=>{
+const f=document.getElementById("f"),msg=document.getElementById("msg"),b=document.getElementById("send");
+f.addEventListener("submit",async e=>{e.preventDefault();msg.className="msg err";
+ const v=k=>(f.elements[k].value||"").trim();
+ if(!v("negocio")){msg.textContent="Cuéntame el nombre de tu negocio.";f.negocio.focus();return}
+ if(!v("nombre")){msg.textContent="Cuéntame tu nombre.";f.nombre.focus();return}
+ const tel=v("whatsapp").replace(/\D/g,""),mail=v("email");
+ if(tel.length<8&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){msg.textContent="Déjame un WhatsApp con código de país o un email para poder escribirte.";f.whatsapp.focus();return}
+ const fd=new FormData(f);fd.set("subject","Web de pedidos USD: "+v("negocio")+(v("ubicacion")?" · "+v("ubicacion"):"")+" · KAMA");
+ b.disabled=true;b.textContent="Enviando…";msg.className="msg";msg.textContent="";
+ try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()});if(!r.ok)throw 0;
+  f.reset();msg.className="msg ok";msg.textContent="¡Listo! Recibí tus datos y te escribo en menos de 24 horas hábiles.";b.textContent="Enviado"}
+ catch(x){b.disabled=false;b.textContent="Quiero mi web en 7 días";msg.className="msg err";msg.textContent="No se pudo enviar. Prueba de nuevo o escríbeme por WhatsApp."}});
+})();
+</script>
+</body></html>
