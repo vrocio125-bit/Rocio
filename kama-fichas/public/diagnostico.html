@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>¿Tu negocio vende por internet o solo está? · Diagnóstico KAMA</title>
+<meta name="description" content="Diagnóstico gratuito de 2 minutos: descubrí dónde está perdiendo ventas tu negocio en internet.">
+<meta property="og:title" content="¿Tu negocio vende por internet o solo está?">
+<meta property="og:description" content="Diagnóstico gratuito de 2 minutos. Resultado al instante.">
+<meta property="og:image" content="https://kama-fichas.netlify.app/og-diagnostico.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF5EE">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#FAF5EE;--paper:#fff;--ink:#000;--mut:#3d332d;--line:#E2D4C0;--gold:#B88C4A;--gold-t:#8A6428;--dark:#17110D;--red:#B3261E;--amber:#C9822B;--green:#2F7A4B;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.w{max-width:640px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+header{padding-top:max(22px,env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:center;gap:12px}
+header img{height:36px;width:auto;display:block}
+header span{font-size:.85rem;color:var(--mut)}
+.screen{padding-block:28px 48px}
+.screen[hidden]{display:none}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.5rem,10vw,3.9rem);line-height:1;letter-spacing:-.015em;margin:18px 0 0}
+h1 em{color:var(--gold-t)}
+.lead{font-size:1.1rem;margin:18px 0 0;max-width:30em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.facts span{font-size:.88rem;border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:var(--paper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:17px 28px;font-weight:600;font-size:1.05rem;background:var(--dark);color:#fff;text-decoration:none;min-height:56px}
+.btn.wa{background:#1F9D5A;width:100%}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.55;cursor:wait}
+.cta{margin-top:30px}
+.who{display:flex;gap:14px;align-items:center;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:.95rem}
+.who b{display:block}
+.dial-prev{margin-top:30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:480px){.dial-prev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dial-prev div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 10px;font-size:.82rem;font-weight:500}
+.dial-prev i{display:block;height:6px;border-radius:6px;background:var(--line);margin-top:8px;overflow:hidden}
+.dial-prev i::after{content:"";display:block;height:100%;width:var(--v);background:var(--gold)}
+.top{display:flex;align-items:center;gap:12px}
+.track{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.track b{display:block;height:100%;width:0;background:var(--gold);transition:width .35s}
+.count{font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.back{border:0;background:none;padding:8px 0;font-size:.95rem;color:var(--mut)}
+.area{margin-top:28px;font-size:.85rem;font-weight:600;color:var(--gold-t)}
+.q{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(1.9rem,7.5vw,2.6rem);line-height:1.08;margin:6px 0 24px;letter-spacing:-.01em}
+.opts{display:grid;gap:10px}
+.opts button{display:flex;align-items:center;gap:14px;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:16px 16px;font-size:1.02rem;min-height:60px;transition:border-color .15s,transform .1s}
+.opts button::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #6d6058}
+.opts button:hover{border-color:var(--gold)}
+.opts button[aria-pressed=true]{border-color:var(--gold);background:#FFF8EC}
+.opts button[aria-pressed=true]::before{border-color:var(--gold);background:radial-gradient(circle,var(--gold) 0 45%,transparent 50%)}
+.opts button:active{transform:scale(.99)}
+form label{display:block;font-weight:500;margin:18px 0 6px}
+form label small{font-weight:400;color:var(--mut)}
+input[type=text],input[type=tel]{width:100%;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:15px 14px;font-size:16px}
+input:focus{outline:none;border-color:var(--gold)}
+.err{color:var(--red);font-weight:500;min-height:1.5em;margin-top:12px}
+.priv{font-size:.85rem;color:var(--mut);margin-top:14px}
+.hp{position:absolute;left:-9999px}
+.res-head{text-align:center}
+.gauge{width:min(300px,78vw);margin:10px auto 0;display:block}
+.score{font-family:"Instrument Serif",Georgia,serif;font-size:4.2rem;line-height:1}
+.level{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(2rem,8vw,2.7rem);line-height:1.05;margin:4px 0 0}
+.verdict{margin:12px auto 0;max-width:28em}
+.areas{display:grid;gap:12px;margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:.95rem}
+.ar span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:10px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:10px;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:2rem;line-height:1.1;margin:34px 0 12px}
+.leaks{display:grid;gap:10px;counter-reset:l}
+.leak{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:14px 16px}
+.leak b{display:block;margin-bottom:2px}
+.leak p{margin:0;color:var(--mut);font-size:.96rem}
+.offer{margin-top:30px;background:var(--dark);color:#F5EDE2;border-radius:18px;padding:24px 20px}
+.offer h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.9rem;line-height:1.1;margin:0 0 8px;color:#fff}
+.offer p{margin:0 0 18px;color:#E6DACA}
+.offer small{display:block;margin-top:12px;color:#C9B89F;font-size:.85rem;text-align:center}
+footer{padding:10px 0 40px;color:var(--mut);font-size:.85rem;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="w"><img src="/logo.png" alt="KAMA" width="102" height="36"><span>Diagnóstico gratuito</span></header>
+
+<section class="screen w" id="s-intro">
+ <h1>¿Tu negocio <em>vende</em> por internet o solo está?</h1>
+ <p class="lead">Respondé 8 preguntas y descubrí en qué parte del camino se te están escapando clientes. Sin vueltas y sin tecnicismos.</p>
+ <div class="facts"><span>8 preguntas</span><span>2 minutos</span><span>Resultado al instante</span><span>Gratis</span></div>
+ <div class="dial-prev" aria-hidden="true"><div style="--v:70%">Te encuentran<i></i></div><div style="--v:45%">Confían<i></i></div><div style="--v:30%">Te compran<i></i></div><div style="--v:55%">Crecés<i></i></div></div>
+ <div class="cta"><button class="btn" id="start">Empezar el diagnóstico</button></div>
+ <div class="who"><div><b>Rocío Karen Vera · Fundadora de KAMA</b>Estrategia digital a medida para negocios que quieren vender más.</div></div>
+</section>
+
+<section class="screen w" id="s-quiz" hidden>
+ <div class="top"><div class="track"><b id="prog"></b></div><span class="count" id="count">1 de 8</span></div>
+ <button class="back" id="back">← Anterior</button>
+ <div class="area" id="q-area"></div>
+ <h1 class="q" id="q-text"></h1>
+ <div class="opts" id="q-opts"></div>
+</section>
+
+<section class="screen w" id="s-data" hidden>
+ <div class="top"><div class="track"><b style="width:100%"></b></div><span class="count">Último paso</span></div>
+ <button class="back" id="back2">← Anterior</button>
+ <h1 class="q" style="margin-top:20px">¡Listo! ¿A nombre de quién preparo tu diagnóstico?</h1>
+ <form name="diagnostico" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="f" novalidate>
+  <input type="hidden" name="subject" value="Nuevo diagnóstico · KAMA">
+  <p class="hp"><label>No completar: <input name="bot-field"></label></p>
+  <label for="negocio">Nombre del negocio</label><input type="text" id="negocio" name="negocio" autocomplete="organization" placeholder="Ej: Panadería La Espiga">
+  <label for="nombre">Tu nombre</label><input type="text" id="nombre" name="nombre" autocomplete="given-name">
+  <label for="rubro">Rubro <small>(opcional)</small></label><input type="text" id="rubro" name="rubro" placeholder="Ej: gastronomía, ropa, inmobiliaria">
+  <label for="whatsapp">WhatsApp</label><input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="Ej: 351 000-0000">
+  <input type="hidden" name="puntaje"><input type="hidden" name="nivel"><input type="hidden" name="areas"><input type="hidden" name="fugas">
+  <input type="hidden" name="q1"><input type="hidden" name="q2"><input type="hidden" name="q3"><input type="hidden" name="q4"><input type="hidden" name="q5"><input type="hidden" name="q6"><input type="hidden" name="q7"><input type="hidden" name="q8">
+  <div class="err" id="err" role="alert"></div>
+  <button class="btn" type="submit" id="see" style="width:100%">Ver mi diagnóstico</button>
+  <p class="priv">Tus datos los uso solo para este diagnóstico. No envío publicidad ni los comparto.</p>
+ </form>
+</section>
+
+<section class="screen w" id="s-res" hidden>
+ <div class="res-head">
+  <svg class="gauge" viewBox="0 0 300 170" aria-hidden="true"><path d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="#E2D4C0" stroke-width="22" stroke-linecap="round"/><path id="g-arc" d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="#B88C4A" stroke-width="22" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)"/></svg>
+  <div class="score" style="margin-top:-74px"><span id="r-score">0</span><small style="font-size:1.6rem;color:var(--mut)">/100</small></div>
+  <p class="level" id="r-level"></p>
+  <p class="verdict" id="r-verdict"></p>
+ </div>
+ <div class="areas" id="r-areas"></div>
+ <h2 id="r-leaks-title">Dónde se te están escapando ventas</h2>
+ <div class="leaks" id="r-leaks"></div>
+ <div class="offer">
+  <h3>Esto tiene solución.</h3>
+  <p id="r-offer">Te muestro qué cambiaría primero en tu negocio y cuánto podría mover tus ventas. La primera charla es sin cargo.</p>
+  <a class="btn wa" id="wa" href="https://wa.me/5493543589401" target="_blank" rel="noopener">Quiero ver cómo mejorarlo</a>
+  <small>Trabajo con pocos negocios por mes. Cupos limitados.</small>
+ </div>
+ <p style="text-align:center;margin-top:22px"><button class="btn o" id="again">Hacer el diagnóstico de nuevo</button></p>
+</section>
+
+<footer class="w">KAMA · Estrategia digital a medida · Córdoba, Argentina · WhatsApp 3543 58-9401</footer>
+
+<script>
+(()=>{
+const AREAS=["Te encuentran","Confían en vos","Te compran fácil","Crecés"];
+const Q=[
+ {a:0,t:"Si alguien busca tu rubro en tu zona en Google, ¿aparecés?",o:[["Sí, entre los primeros",3],["Aparezco, pero más abajo",1],["No sé",0],["No aparezco",0]],
+  f:["Cuando te buscan, no te encuentran","Si alguien busca lo que vendés en tu zona y no aparecés, esa venta se la lleva otro negocio."]},
+ {a:0,t:"¿Tenés tu perfil de Google Maps completo, con fotos, horarios y reseñas?",o:[["Sí, completo y con reseñas",3],["Lo tengo, pero incompleto",1],["No tengo",0]],
+  f:["Tu ficha de Google no te ayuda a vender","Es lo primero que mira un cliente antes de ir o escribir. Sin fotos ni reseñas, genera dudas."]},
+ {a:1,t:"¿Tenés página web propia?",o:[["Sí, y está actualizada",3],["Sí, pero está desactualizada",1],["Solo tengo redes sociales",1],["No tengo nada",0]],
+  f:["Dependés solo de las redes","Las redes no son tuyas: el alcance baja y no muestran todo lo que ofrecés. Una web propia trabaja las 24 horas."]},
+ {a:1,t:"Si un cliente nuevo mira tu Instagram, ¿qué se lleva?",o:[["Que somos profesionales",3],["Que está bien, pero desordenado",1],["Que hace mucho no publicamos",0],["No tenemos Instagram",0]],
+  f:["Tu imagen no refleja lo que valés","El cliente decide en segundos. Si tu perfil no transmite calidad, compara solo por precio."]},
+ {a:2,t:"¿Tus clientes pueden ver tus productos o servicios con precios sin preguntarte?",o:[["Sí, todo está a la vista",3],["Algunas cosas",1],["No, todo es por mensaje",0]],
+  f:["Para comprarte, primero tienen que preguntar","Cada \"¿precio?\" sin respuesta inmediata es un cliente que se enfría o se va."]},
+ {a:2,t:"¿Cómo te llegan hoy los pedidos o las consultas?",o:[["Por la web o un catálogo, ordenados",3],["Por WhatsApp, y respondemos todo a mano",1],["Por mensaje, y a veces se nos pierden",0]],
+  f:["Los pedidos te llegan desordenados","Responder todo a mano te quita horas, y los mensajes que se pierden son ventas que no vuelven."]},
+ {a:3,t:"¿Hacés publicidad en Instagram, Facebook o Google?",o:[["Sí, y sé cuánto me deja",3],["Sí, pero no sé si funciona",1],["Probé y no me funcionó",1],["Nunca",0]],
+  f:["La publicidad no está trabajando para vos","Bien hecha, la publicidad lleva clientes de tu zona directo a tu negocio. Mal hecha, es plata perdida."]},
+ {a:3,t:"¿Sabés cuántos clientes nuevos te llegan por internet cada mes?",o:[["Sí, lo mido",3],["Más o menos",1],["Ni idea",0]],
+  f:["No sabés qué te está funcionando","Sin medir, es imposible saber dónde poner el tiempo y la plata para vender más."]}];
+const LEVELS=[
+ [0,"Internet todavía no te trae clientes","Hoy la mayoría de los clientes que te buscan no llegan a vos. La buena noticia: es donde más rápido se nota el cambio."],
+ [35,"Tenés presencia, pero no vende","Te pueden encontrar, pero en el camino se te escapan clientes. Con algunos ajustes clave, esa presencia empieza a convertirse en ventas."],
+ [65,"Vendés, y podés vender bastante más","Tenés una buena base. Ahora el salto está en los detalles que convierten más visitas en clientes."],
+ [88,"Tu negocio está muy bien encaminado","Estás por encima de la mayoría. El próximo paso es escalar: más alcance y medir cada peso invertido."]];
+const $=s=>document.querySelector(s);
+const show=id=>{for(const s of document.querySelectorAll(".screen"))s.hidden=s.id!==id;scrollTo(0,0)};
+let i=0,ans=Array(Q.length).fill(null);
+try{const s=JSON.parse(localStorage.getItem("kama-diag")||"null");if(s&&Array.isArray(s.ans)&&s.ans.length===Q.length)ans=s.ans}catch(e){}
+const save=()=>{try{localStorage.setItem("kama-diag",JSON.stringify({ans}))}catch(e){}};
+function renderQ(){const q=Q[i];
+ $("#prog").style.width=(i/Q.length*100)+"%";$("#count").textContent=(i+1)+" de "+Q.length;
+ $("#q-area").textContent=AREAS[q.a];$("#q-text").textContent=q.t;$("#back").style.visibility=i?"visible":"hidden";
+ const box=$("#q-opts");box.innerHTML="";
+ q.o.forEach(([txt],k)=>{const b=document.createElement("button");b.type="button";b.textContent=txt;b.setAttribute("aria-pressed",ans[i]===k);
+  b.addEventListener("click",()=>{ans[i]=k;save();box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));setTimeout(()=>{if(i<Q.length-1){i++;renderQ()}else show("s-data")},220)});box.appendChild(b)});}
+$("#start").addEventListener("click",()=>{i=Math.max(0,ans.findIndex(a=>a===null));if(i<0)i=0;show("s-quiz");renderQ()});
+$("#back").addEventListener("click",()=>{if(i>0){i--;renderQ()}});
+$("#back2").addEventListener("click",()=>{i=Q.length-1;show("s-quiz");renderQ()});
+function compute(){
+ const pts=ans.map((k,j)=>Q[j].o[k??Q[j].o.length-1][1]);
+ const total=Math.round(pts.reduce((a,b)=>a+b,0)/(Q.length*3)*100);
+ const areas=AREAS.map((n,a)=>{const qs=Q.map((q,j)=>j).filter(j=>Q[j].a===a);return Math.round(qs.reduce((s,j)=>s+pts[j],0)/(qs.length*3)*100)});
+ const leaks=Q.map((q,j)=>({j,p:pts[j]})).filter(x=>x.p<=1).sort((a,b)=>a.p-b.p||a.j-b.j).slice(0,3).map(x=>Q[x.j].f);
+ const lv=LEVELS.filter(l=>total>=l[0]).pop();
+ return {pts,total,areas,leaks,lv}}
+function renderRes(r){
+ $("#r-score").textContent=r.total;$("#r-level").textContent=r.lv[1];$("#r-verdict").textContent=r.lv[2];
+ const col=v=>v<35?"var(--red)":v<65?"var(--amber)":"var(--green)";
+ $("#g-arc").style.stroke=r.total<35?"#B3261E":r.total<65?"#C9822B":"#2F7A4B";
+ $("#r-areas").innerHTML=AREAS.map((n,a)=>`<div class="ar"><span>${n}</span><div class="bar"><i data-w="${r.areas[a]}" style="background:${col(r.areas[a])}"></i></div><span>${r.areas[a]}%</span></div>`).join("");
+ const L=$("#r-leaks");L.innerHTML="";
+ if(r.leaks.length){$("#r-leaks-title").textContent="Dónde se te están escapando ventas";r.leaks.forEach(([t,p])=>{const d=document.createElement("div");d.className="leak";const b=document.createElement("b");b.textContent=t;const pp=document.createElement("p");pp.textContent=p;d.append(b,pp);L.appendChild(d)})}
+ else{$("#r-leaks-title").textContent="Lo que estás haciendo bien";const d=document.createElement("div");d.className="leak";d.style.borderLeftColor="var(--green)";d.innerHTML="<b>Tu base digital es sólida</b><p>Ahora el desafío es crecer: más alcance, más clientes nuevos y medir cada resultado.</p>";L.appendChild(d)}
+ requestAnimationFrame(()=>setTimeout(()=>{$("#g-arc").setAttribute("stroke-dasharray",r.total+" 100");document.querySelectorAll(".bar i").forEach(x=>x.style.width=x.dataset.w+"%")},80));
+ const neg=$("#negocio").value.trim();
+ const msg=`Hola Rocío, hice el diagnóstico de KAMA.${neg?"\nNegocio: "+neg:""}\nResultado: ${r.total}/100 · ${r.lv[1]}\nQuiero ver cómo mejorarlo.`;
+ $("#wa").href="https://wa.me/5493543589401?text="+encodeURIComponent(msg)}
+$("#f").addEventListener("submit",async e=>{e.preventDefault();const err=$("#err");err.textContent="";
+ const neg=$("#negocio").value.trim(),nom=$("#nombre").value.trim(),wa=$("#whatsapp").value.trim();
+ if(!neg){err.textContent="Contame el nombre de tu negocio.";$("#negocio").focus();return}
+ if(!nom){err.textContent="Contame tu nombre.";$("#nombre").focus();return}
+ if(wa.replace(/\D/g,"").length<8){err.textContent="Revisá el WhatsApp: tiene que tener el código de área y el número.";$("#whatsapp").focus();return}
+ if(ans.some(a=>a===null)){i=ans.findIndex(a=>a===null);show("s-quiz");renderQ();return}
+ const r=compute(),f=e.target;
+ f.puntaje.value=r.total+"/100";f.nivel.value=r.lv[1];f.areas.value=AREAS.map((n,a)=>n+": "+r.areas[a]+"%").join(" · ");f.fugas.value=r.leaks.map(l=>l[0]).join(" · ")||"Ninguna";
+ Q.forEach((q,j)=>f["q"+(j+1)].value=q.o[ans[j]][0]);
+ const fd=new FormData(f);fd.set("subject","Diagnóstico: "+neg+" · "+r.total+"/100 · KAMA");
+ const b=$("#see");b.disabled=true;b.textContent="Preparando tu diagnóstico…";
+ try{await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()})}catch(x){}
+ b.disabled=false;b.textContent="Ver mi diagnóstico";
+ renderRes(r);show("s-res")});
+$("#again").addEventListener("click",()=>{ans=Array(Q.length).fill(null);save();i=0;show("s-quiz");renderQ()});
+})();
+</script>
+</body></html>
