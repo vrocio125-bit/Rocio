@@ -1,0 +1,223 @@
+<title>Panel KAMA</title>
+<meta name="claude:search" content="Panel de trabajo para organizar clientes, tareas y pendientes de un estudio de diseño web y marketing. Se cargan clientes y tareas con responsable, fecha y estado, se ven las vencidas y las de la semana, se mueven por un tablero y se genera el checklist mensual de cada cliente. Parecido a un tablero tipo Trello o una lista de pendientes compartida.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* VOICE work, de todos los días
+   IDEA la libreta de trabajo de KAMA: lo vencido arriba, en rojo, y el resto por semana
+   PICTURE la lista de pendientes misma, con la barra de cifras arriba
+   COLOUR crema #FAF5EE, tinta negra, dorado KAMA, rojo para vencido, verde para hecho
+   TYPE Instrument Serif para títulos + Jost para todo lo demás
+   LAYOUT título y cifras arriba, pestañas, lista; en celular todo en una columna */
+:root{color-scheme:light dark;--bg:light-dark(#FAF5EE,#17110D);--paper:light-dark(#fff,#211913);--ink:light-dark(#000,#F5EDE2);--mut:light-dark(#4a3f38,#C2B4A3);--line:light-dark(#E2D4C0,#3A2E25);--gold:light-dark(#9C7436,#E3C98F);--goldbg:light-dark(#F6ECDC,#2E2419);--red:light-dark(#B3261E,#FF8A80);--redbg:light-dark(#FCEDEB,#3A1C19);--ok:light-dark(#2F7A4B,#7CD39A);--sel:light-dark(#2E211C,#E3C98F);--onsel:light-dark(#fff,#1B140F)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.w{max-width:1100px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:28px 10px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.2rem,6vw,3.2rem);line-height:1.05;letter-spacing:-.01em;margin:0}
+.sub{color:var(--mut);margin:4px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left}
+.stat b{display:block;font-size:1.7rem;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.85rem;color:var(--mut)}
+.stat.alert b{color:var(--red)}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.bar .w{display:flex;gap:8px;align-items:center;padding-block:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
+.tabs button{border:0;background:none;border-radius:999px;padding:7px 14px;font-weight:500;font-size:.93rem}
+.tabs button[aria-pressed=true]{background:var(--sel);color:var(--onsel)}
+.filters{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+select,input[type=text],input[type=date]{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px;min-height:42px}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:600;background:var(--sel);color:var(--onsel);min-height:42px}
+.btn.o{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.sm{padding:6px 12px;min-height:34px;font-size:.88rem}
+main{padding-block:18px 60px}
+.add{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr auto;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:22px}
+@media(max-width:760px){.add{grid-template-columns:1fr 1fr}.add .t{grid-column:1/-1}.add .btn{grid-column:1/-1}}
+h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.6rem;margin:22px 0 8px;display:flex;align-items:baseline;gap:10px}
+h2 small{font-family:Jost,sans-serif;font-size:.85rem;color:var(--mut)}
+h2.late{color:var(--red)}
+.list{display:grid;gap:8px}
+.task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.task.late{border-color:color-mix(in srgb,var(--red) 45%,var(--line));background:var(--redbg)}
+.task.done .tt{text-decoration:line-through;color:var(--mut)}
+.chk{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--mut);background:transparent;display:grid;place-items:center;padding:0}
+.chk[aria-checked=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.tt{font-weight:500;overflow-wrap:anywhere}
+.meta{grid-column:2/3;display:flex;flex-wrap:wrap;gap:6px;font-size:.84rem;color:var(--mut);align-items:center}
+.pill{border-radius:999px;padding:1px 9px;background:var(--goldbg);color:var(--ink);font-weight:500}
+.pill.r{background:var(--sel);color:var(--onsel)}
+.due.late{color:var(--red);font-weight:600}
+.acts{grid-row:1/3;grid-column:3;display:flex;gap:6px;align-items:center}
+.acts select{min-height:36px;padding:4px 8px;font-size:.88rem}
+.x{border:0;background:none;color:var(--mut);font-size:1.2rem;width:34px;height:34px;border-radius:8px}
+.x.sure{background:var(--red);color:#fff;font-size:.75rem;width:auto;padding:0 8px}
+@media(max-width:600px){.task{grid-template-columns:auto minmax(0,1fr)}.acts{grid-row:auto;grid-column:1/-1;justify-content:flex-end}}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.board{grid-template-columns:1fr}}
+.col{background:color-mix(in srgb,var(--paper) 55%,var(--bg));border:1px solid var(--line);border-radius:14px;padding:10px}
+.col h3{margin:2px 4px 10px;font-size:1rem;display:flex;justify-content:space-between}
+.col .task{grid-template-columns:auto minmax(0,1fr)}
+.col .acts{grid-row:auto;grid-column:1/-1;justify-content:flex-end}
+.clients{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.6rem;margin:0;line-height:1.1}
+.card .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.card p{margin:0;color:var(--mut);font-size:.92rem;overflow-wrap:anywhere}
+.prog{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok)}
+.st-Activo{background:color-mix(in srgb,var(--ok) 20%,var(--paper))}
+.st-Propuesta{background:var(--goldbg)}
+.st-Pausado{background:var(--line)}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:28px 18px;text-align:center;color:var(--mut)}
+.empty b{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:4px}
+.note{font-size:.88rem;color:var(--mut);min-height:1.3em;margin-top:8px}
+.note.err{color:var(--red)}
+.cform{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:18px}
+@media(max-width:760px){.cform{grid-template-columns:1fr 1fr}.cform .t,.cform .btn{grid-column:1/-1}}
+</style>
+
+<header class="w">
+ <div class="top"><div><h1>Panel KAMA</h1><p class="sub" id="today"></p></div></div>
+ <div class="stats">
+  <div class="stat alert"><b id="n-late">–</b><span>Vencidas</span></div>
+  <div class="stat"><b id="n-week">–</b><span>Esta semana</span></div>
+  <div class="stat"><b id="n-rev">–</b><span>En revisión</span></div>
+  <div class="stat"><b id="n-cli">–</b><span>Clientes activos</span></div>
+ </div>
+</header>
+<div class="bar"><div class="w">
+ <div class="tabs" role="group" aria-label="Vista">
+  <button data-v="pend" aria-pressed="true">Pendientes</button><button data-v="board" aria-pressed="false">Tablero</button><button data-v="cli" aria-pressed="false">Clientes</button>
+ </div>
+ <div class="filters">
+  <select id="f-resp" aria-label="Responsable"><option value="">Todos</option><option>Rocío</option><option>Equipo</option></select>
+  <select id="f-cli" aria-label="Cliente"><option value="">Todos los clientes</option></select>
+ </div>
+</div></div>
+<main class="w">
+ <form class="add" id="add-task" autocomplete="off">
+  <input class="t" type="text" id="t-title" placeholder="Nueva tarea, ej: mandar presupuesto" aria-label="Tarea" required>
+  <select id="t-cli" aria-label="Cliente"><option value="">Sin cliente</option></select>
+  <select id="t-resp" aria-label="Responsable"><option>Rocío</option><option>Equipo</option></select>
+  <input type="date" id="t-due" aria-label="Fecha límite">
+  <button class="btn" type="submit">Agregar</button>
+ </form>
+ <div id="note" class="note" role="status"></div>
+ <section id="v-pend"></section>
+ <section id="v-board" hidden></section>
+ <section id="v-cli" hidden>
+  <form class="cform" id="add-cli" autocomplete="off">
+   <input class="t" type="text" id="c-name" placeholder="Nombre del cliente" aria-label="Cliente" required>
+   <select id="c-st" aria-label="Estado"><option>Propuesta</option><option>Activo</option><option>Pausado</option></select>
+   <select id="c-plan" aria-label="Plan"><option value="">Sin abono</option><option>Abono Básico</option><option>Abono Activo</option><option>Redes Esencial</option><option>Redes Crecimiento</option></select>
+   <input type="text" id="c-rubro" placeholder="Rubro" aria-label="Rubro">
+   <button class="btn" type="submit">Agregar cliente</button>
+  </form>
+  <div id="cli-list"></div>
+ </section>
+</main>
+<script>
+{
+const ESTADOS=["Por hacer","En curso","En revisión","Hecho"];
+const PLANTILLA=[
+ ["Pedir fotos, videos, promos y fechas del mes",3,"Equipo"],
+ ["Armar calendario de contenido del mes",5,"Equipo"],
+ ["Aprobar calendario de contenido",6,"Rocío"],
+ ["Mejorar las fotos del abono",12,"Equipo"],
+ ["Diseñar publicaciones, historias y reels",14,"Equipo"],
+ ["Revisar y aprobar piezas antes de publicar",15,"Rocío"],
+ ["Cargar novedades y cambios de precio en la web",15,"Equipo"],
+ ["Revisar que la web funcione (links, WhatsApp, formularios)",20,"Equipo"],
+ ["Completar el informe mensual",28,"Equipo"],
+ ["Revisar el informe y enviarlo al cliente",30,"Rocío"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const now=new Date(),TODAY=ymd(now);
+const wk=new Date(now);wk.setDate(now.getDate()+7);const WEEK=ymd(wk);
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const fdate=s=>{if(!s)return"";const[y,m,d]=s.split("-").map(Number);return d+" "+MESES[m-1].slice(0,3)};
+$("#today").textContent="Hoy es "+now.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"});
+let db=null,T=[],C=[],view="pend",loaded={t:false,c:false},sure=null;
+try{view=localStorage.getItem("kama-panel-view")||"pend"}catch(e){}
+const note=(m,err)=>{const n=$("#note");n.textContent=m;n.className="note"+(err?" err":"");if(!err)setTimeout(()=>{if(n.textContent===m)n.textContent=""},2500)};
+const cname=id=>(C.find(c=>c.id===id)||{}).nombre||"";
+function filt(){const r=$("#f-resp").value,c=$("#f-cli").value;return T.filter(t=>(!r||t.resp===r)&&(!c||t.cliente===c))}
+const isLate=t=>t.estado!=="Hecho"&&t.due&&t.due<TODAY;
+function row(t){
+ const late=isLate(t),done=t.estado==="Hecho",cn=cname(t.cliente);
+ return `<div class="task${late?" late":""}${done?" done":""}" data-id="${esc(t.id)}">
+ <button class="chk" role="checkbox" aria-checked="${done}" aria-label="Marcar como hecha" data-a="toggle">${done?"✓":""}</button>
+ <div class="tt">${esc(t.titulo)}</div>
+ <div class="meta">${cn?`<span class="pill">${esc(cn)}</span>`:""}<span class="pill${t.resp==="Rocío"?" r":""}">${esc(t.resp)}</span>${t.due?`<span class="due${late?" late":""}">${late?"Venció el ":"Para el "}${fdate(t.due)}</span>`:""}${t.estado!=="Por hacer"&&!done?`<span>· ${esc(t.estado)}</span>`:""}</div>
+ <div class="acts"><select data-a="estado" aria-label="Estado">${ESTADOS.map(e=>`<option${e===t.estado?" selected":""}>${e}</option>`).join("")}</select><button class="x${sure===t.id?" sure":""}" data-a="del" aria-label="Borrar tarea">${sure===t.id?"¿Borrar?":"×"}</button></div></div>`}
+function group(title,list,cls){return list.length?`<h2${cls?` class="${cls}"`:""}>${title}<small>${list.length}</small></h2><div class="list">${list.map(row).join("")}</div>`:""}
+const byDue=(a,b)=>(a.due||"9999").localeCompare(b.due||"9999")||(a.creado||0)-(b.creado||0);
+function render(){
+ const all=T.filter(t=>t.estado!=="Hecho");
+ $("#n-late").textContent=all.filter(isLate).length;
+ $("#n-week").textContent=all.filter(t=>t.due&&t.due>=TODAY&&t.due<=WEEK).length;
+ $("#n-rev").textContent=all.filter(t=>t.estado==="En revisión").length;
+ $("#n-cli").textContent=C.filter(c=>c.estado==="Activo").length;
+ const opts=C.slice().sort((a,b)=>a.nombre.localeCompare(b.nombre)).map(c=>`<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join("");
+ for(const [sel,first] of [["#f-cli","Todos los clientes"],["#t-cli","Sin cliente"]]){const s=$(sel),v=s.value;s.innerHTML=`<option value="">${first}</option>`+opts;s.value=C.some(c=>c.id===v)?v:""}
+ const F=filt().sort(byDue),open=F.filter(t=>t.estado!=="Hecho");
+ const ready=loaded.t&&loaded.c;
+ if(!ready){$("#v-pend").innerHTML=`<div class="empty"><b>Cargando el panel…</b></div>`}
+ else if(!T.length){$("#v-pend").innerHTML=`<div class="empty"><b>Todavía no hay tareas</b>Cargá la primera arriba, o andá a Clientes y generá el checklist del mes de un cliente.</div>`}
+ else{const done=F.filter(t=>t.estado==="Hecho").sort((a,b)=>(b.hecho||0)-(a.hecho||0)).slice(0,10);
+  $("#v-pend").innerHTML=(group("Vencidas",open.filter(isLate),"late")+group("Esta semana",open.filter(t=>t.due&&t.due>=TODAY&&t.due<=WEEK))+group("Más adelante",open.filter(t=>t.due>WEEK))+group("Sin fecha",open.filter(t=>!t.due))+group("Hechas hace poco",done))||`<div class="empty"><b>Nada pendiente con este filtro</b>Probá con otro responsable o cliente.</div>`}
+ $("#v-board").innerHTML=`<div class="board">${ESTADOS.map(e=>{const l=F.filter(t=>t.estado===e);return `<div class="col"><h3>${e}<span>${l.length}</span></h3><div class="list">${(e==="Hecho"?l.slice(-8):l).map(row).join("")||`<p class="note">Vacío</p>`}</div></div>`}).join("")}</div>`;
+ $("#cli-list").innerHTML=!ready?"":C.length?`<div class="clients">${C.slice().sort((a,b)=>["Activo","Propuesta","Pausado"].indexOf(a.estado)-["Activo","Propuesta","Pausado"].indexOf(b.estado)||a.nombre.localeCompare(b.nombre)).map(c=>{
+  const ct=T.filter(t=>t.cliente===c.id),op=ct.filter(t=>t.estado!=="Hecho"),lt=op.filter(isLate).length,mes=MESES[now.getMonth()]+" "+now.getFullYear(),mt=ct.filter(t=>t.mes===mes),md=mt.filter(t=>t.estado==="Hecho").length;
+  return `<div class="card" data-c="${esc(c.id)}"><div class="row"><h3>${esc(c.nombre)}</h3></div>
+  <div class="row"><select data-a="cest" aria-label="Estado del cliente" class="st-${esc(c.estado)}">${["Propuesta","Activo","Pausado"].map(e=>`<option${e===c.estado?" selected":""}>${e}</option>`).join("")}</select>${c.plan?`<span class="pill">${esc(c.plan)}</span>`:""}${c.rubro?`<span class="pill">${esc(c.rubro)}</span>`:""}</div>
+  <p>${op.length} pendiente${op.length===1?"":"s"}${lt?` · <b style="color:var(--red)">${lt} vencida${lt===1?"":"s"}</b>`:""}</p>
+  ${mt.length?`<p>Checklist de ${mes}: ${md} de ${mt.length}</p><div class="prog"><i style="width:${Math.round(md/mt.length*100)}%"></i></div>`:""}
+  <div class="row"><button class="btn sm o" data-a="ver">Ver tareas</button>${mt.length?"":`<button class="btn sm" data-a="check">Checklist de ${MESES[now.getMonth()]}</button>`}</div></div>`}).join("")}</div>`:`<div class="empty"><b>Todavía no hay clientes</b>Cargá el primero con el formulario de arriba.</div>`;
+}
+function setView(v){view=v;try{localStorage.setItem("kama-panel-view",v)}catch(e){}
+ document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+ for(const k of ["pend","board","cli"])$("#v-"+k).hidden=k!==v;$("#add-task").hidden=v==="cli"}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v)});
+$("#f-resp").addEventListener("change",render);$("#f-cli").addEventListener("change",render);
+const need=()=>{if(!db){note("El panel todavía no se conectó. Esperá unos segundos.",true);return false}return true};
+const fail=e=>note(e&&e.code==="permission_denied"?"No tenés permiso para editar este panel.":"No se pudo guardar. Probá de nuevo.",true);
+$("#add-task").addEventListener("submit",async e=>{e.preventDefault();if(!need())return;const ti=$("#t-title").value.trim();if(!ti)return;
+ try{await db.collection("tareas").add({titulo:ti,cliente:$("#t-cli").value,resp:$("#t-resp").value,due:$("#t-due").value,estado:"Por hacer",creado:Date.now()});$("#t-title").value="";$("#t-due").value="";note("Tarea agregada")}catch(err){fail(err)}});
+$("#add-cli").addEventListener("submit",async e=>{e.preventDefault();if(!need())return;const n=$("#c-name").value.trim();if(!n)return;
+ try{await db.collection("clientes").add({nombre:n,estado:$("#c-st").value,plan:$("#c-plan").value,rubro:$("#c-rubro").value.trim(),creado:Date.now()});$("#c-name").value="";$("#c-rubro").value="";note("Cliente agregado")}catch(err){fail(err)}});
+document.querySelector("main").addEventListener("click",async e=>{const b=e.target.closest("button[data-a]");if(!b)return;
+ const a=b.dataset.a;
+ if(a==="ver"){$("#f-cli").value=b.closest(".card").dataset.c;setView("pend");render();scrollTo(0,0);return}
+ if(!need())return;
+ if(a==="check"){const cid=b.closest(".card").dataset.c,mes=MESES[now.getMonth()]+" "+now.getFullYear(),y=now.getFullYear(),m=now.getMonth(),last=new Date(y,m+1,0).getDate();
+  b.disabled=true;try{for(const [ti,d,r] of PLANTILLA)await db.collection("tareas").add({titulo:ti,cliente:cid,resp:r,due:(x=>x<TODAY?TODAY:x)(ymd(new Date(y,m,Math.min(d,last)))),estado:"Por hacer",mes,creado:Date.now()});note("Checklist de "+MESES[m]+" cargado")}catch(err){fail(err);b.disabled=false}return}
+ const id=b.closest(".task")?.dataset.id,t=T.find(x=>x.id===id);if(!t)return;
+ if(a==="toggle"){const done=t.estado!=="Hecho";try{await db.doc("tareas/"+id).update({estado:done?"Hecho":"Por hacer",hecho:done?Date.now():0})}catch(err){fail(err)}}
+ if(a==="del"){if(sure!==id){sure=id;render();setTimeout(()=>{if(sure===id){sure=null;render()}},3000);return}sure=null;try{await db.doc("tareas/"+id).delete();note("Tarea borrada")}catch(err){fail(err)}}});
+document.querySelector("main").addEventListener("change",async e=>{const s=e.target;if(!s.dataset||!need())return;
+ if(s.dataset.a==="estado"){const id=s.closest(".task").dataset.id;try{await db.doc("tareas/"+id).update({estado:s.value,hecho:s.value==="Hecho"?Date.now():0})}catch(err){fail(err)}}
+ if(s.dataset.a==="cest"){const id=s.closest(".card").dataset.c;try{await db.doc("clientes/"+id).update({estado:s.value})}catch(err){fail(err)}}});
+setView(view);render();
+const timer=setTimeout(()=>{if(!(loaded.t&&loaded.c))note("El panel tarda en conectarse. Revisá que hayas iniciado sesión en Claude.",true)},10000);
+(window.claude?.use?window.claude.use("db"):Promise.resolve(null)).then(d=>{
+ if(!d){clearTimeout(timer);note("Para usar el panel tenés que abrirlo con tu sesión de Claude iniciada.",true);return}
+ db=d;
+ const sub=(col,key,set)=>db.collection(col).onSnapshot(s=>{set(s.docs.map(x=>({id:x.id,...x.data()})));loaded[key]=true;if(loaded.t&&loaded.c)clearTimeout(timer);render()},()=>{clearTimeout(timer);note("No se pudieron leer los datos del panel.",true)});
+ sub("tareas","t",v=>T=v);sub("clientes","c",v=>C=v);
+});
+}
+</script>

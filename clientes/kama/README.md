@@ -21,3 +21,5 @@
 - Extras: propiedad/producto extra $15.000 · foto mejorada extra $3.000 · sesión de fotos premium (10 fotos + video) $70.000 de lanzamiento ($120.000).
 - Redes: Esencial $180.000/mes · Crecimiento $330.000/mes · Anuncios $60.000/mes (con plan de redes, hasta 2 campañas).
 - Pendiente: revisar la regla "Plan Integral" (con redes el mantenimiento sale gratis); con los precios nuevos conviene un 20% de descuento en lugar de gratis.
+
+- Panel KAMA (clientes, tareas y pendientes): https://claude.ai/artifact/PT41e8wG9apXkPdpRveuYm
