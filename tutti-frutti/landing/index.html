@@ -87,19 +87,17 @@ nav a:hover::after,nav a.cur::after{transform:scaleX(1)}
 .tape span{display:inline-flex;align-items:center;gap:26px}
 .tape span::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--nar);opacity:.6}
 @keyframes tape{to{transform:translateX(-50%)}}
+/* íconos de línea */
+.li{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
 /* productos */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
-.card{position:relative;overflow:hidden;border-radius:32px;padding:30px 28px 30px;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
-.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -34px #1F4D2E55}
-.card.c1{background:#FFE9DA}.card.c2{background:var(--sal)}.card.c3{background:#FFF0C2}
-.card .ic{position:relative;width:112px;height:112px;border-radius:50%;background:#fffc;display:grid;place-items:center;font-size:56px;line-height:1;margin-bottom:22px;box-shadow:0 18px 30px -22px #1F4D2E66}
-.card .ic i{position:absolute;font-style:normal;font-size:30px;filter:drop-shadow(0 6px 8px #0002)}
-.card .ic i:nth-of-type(1){right:-14px;top:-4px;rotate:14deg}
-.card .ic i:nth-of-type(2){left:-10px;bottom:-6px;rotate:-12deg}
-.card h3{margin:0 0 6px;font-size:26px}
-.card p{margin:0;color:var(--sub)}
-.card .bg{position:absolute;right:-26px;bottom:-30px;font-size:120px;opacity:.13;rotate:-14deg;pointer-events:none;line-height:1}
-@media(max-width:860px){.cards{grid-template-columns:1fr;gap:14px}.card{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center;padding:20px 20px;border-radius:26px}.card .ic{width:84px;height:84px;font-size:42px;margin:0}.card .ic i{font-size:22px}.card h3{font-size:22px;margin-bottom:2px}.card p{font-size:15px;line-height:1.5}.card .bg{font-size:90px;bottom:-24px}}
+.card{position:relative;border-radius:30px;padding:34px 30px 32px;background:#fff;border:1px solid var(--line);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s}
+.card:hover{transform:translateY(-4px);box-shadow:0 30px 50px -36px #1F4D2E55;border-color:#1F4D2E26}
+.card .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;color:var(--ver);margin-bottom:26px}
+.card.c1 .ic{background:#FFE9DA}.card.c2 .ic{background:var(--sal)}.card.c3 .ic{background:#FFF0C2}
+.card h3{margin:0 0 8px;font-size:25px}
+.card p{margin:0;color:var(--sub);font-size:15.5px}
+@media(max-width:860px){.cards{grid-template-columns:1fr;gap:12px}.card{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:center;padding:20px 22px;border-radius:24px}.card .ic{width:56px;height:56px;font-size:26px;margin:0}.card h3{font-size:21px;margin-bottom:2px}.card p{font-size:14.5px;line-height:1.5}}
 .today{margin-top:30px;background:var(--amas);border-radius:28px;padding:22px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .today p{margin:0;font-family:Fraunces,serif;font-size:22px;font-weight:600;color:var(--ver);max-width:none}
 /* historia */
@@ -113,10 +111,10 @@ nav a:hover::after,nav a.cur::after{transform:scaleX(1)}
 .pics .main img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
 .pics .mini{position:absolute;right:0;bottom:0;width:46%;border-radius:28px;overflow:hidden;border:7px solid var(--crema);rotate:4deg;translate:0 var(--py,0px);box-shadow:0 30px 50px -28px #1F4D2E99}
 .pics .mini img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 64%}
-.pics .tag{position:absolute;left:-14px;bottom:24%;background:var(--crema);border-radius:99px;padding:10px 18px;font-weight:700;font-size:14.5px;color:var(--ver);box-shadow:0 16px 30px -18px #1F4D2E80;rotate:-4deg}
+.pics .tag{position:absolute;left:-14px;bottom:24%;display:inline-flex;align-items:center;gap:8px;background:var(--crema);border-radius:99px;padding:10px 18px;font-weight:600;font-size:14px;color:var(--ver);box-shadow:0 16px 30px -18px #1F4D2E80;rotate:-4deg}
 .story .hand{font-size:clamp(28px,3.2vw,36px);margin-bottom:8px}
 .story .facts{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 28px}
-.story .facts span{background:#fff;border-radius:99px;padding:8px 16px;font-weight:600;font-size:15px;color:var(--ver)}
+.story .facts span{display:inline-flex;align-items:center;gap:8px;background:#ffffffb3;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:600;font-size:14.5px;color:var(--ver)}
 @media(max-width:860px){.story .in{grid-template-columns:1fr}.pics{max-width:400px;margin-inline:auto;width:100%}}
 /* como pedir */
 .how{background:var(--amas)}
@@ -125,7 +123,7 @@ nav a:hover::after,nav a.cur::after{transform:scaleX(1)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:44px 0 34px;position:relative}
 .steps::before{content:"";position:absolute;top:33px;left:12%;right:12%;height:2px;background:repeating-linear-gradient(90deg,var(--ver) 0 8px,transparent 8px 16px);opacity:.35;transform-origin:0 50%;transform:scaleX(var(--p,1));transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
 .step{position:relative;text-align:center;padding:0 10px}
-.step i{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 18px;border-radius:50%;background:#fff;font-size:30px;font-style:normal;box-shadow:0 14px 24px -16px #1F4D2E66}
+.step i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:#fff;font-size:28px;font-style:normal;color:var(--ver);border:1px solid var(--line)}
 .step p{color:var(--sub);margin:0 auto}
 @media(max-width:720px){.steps{grid-template-columns:1fr;gap:26px}.steps::before{display:none}}
 .pay{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
@@ -153,7 +151,7 @@ nav a:hover::after,nav a.cur::after{transform:scaleX(1)}
 .where .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 28px}
 .info div{background:#fff;border-radius:22px;padding:16px 20px}
-.info small{display:block;font-weight:700;color:var(--nar);font-size:13px}
+.info small{display:flex;align-items:center;gap:7px;font-weight:700;color:var(--nar);font-size:13px;letter-spacing:.02em}
 .info strong{font-size:17px;font-weight:700;color:var(--ver);line-height:1.35;display:block}
 .where .photo{border-radius:32px;overflow:hidden;box-shadow:0 40px 70px -44px #1F4D2E66}
 .where .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%}
@@ -199,11 +197,11 @@ footer a{color:var(--ama);font-weight:700}
 <section class="band hero">
   <div class="hbg"><img id="par" src="img/local-centro.webp" alt="Interior de Tutti Frutti: góndolas llenas de frutas y verduras"></div>
   <div class="in"><div class="hcard">
-    <span class="hand rv">frutas y verduras en La Calera 🍋</span>
+    <span class="hand rv">frutas y verduras en La Calera</span>
     <h1 class="rv" style="--d:.1s">Ayudamos a las familias a <em>alimentarse mejor</em></h1>
   </div></div>
   <div class="in foot rv" style="--d:.25s">
-    <div class="hour"><small>🕣 Horario</small>8:30 a 13:30<br>17:30 a 21:30</div>
+    <div class="hour"><small>Horario</small>8:30 a 13:30<br>17:30 a 21:30</div>
     <div class="seal" aria-hidden="true">
       <svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#c">ENVÍOS A DOMICILIO · TODOS LOS MEDIOS DE PAGO ·</textPath></text></svg>
       <img src="img/logo.webp" alt="">
@@ -219,12 +217,12 @@ footer a{color:var(--ama);font-weight:700}
     <h2 class="rv">Todo para tu semana, <em>en un solo lugar</em></h2>
     <p class="lead rv">Lo que hay cambia según la temporada. Si querés saber qué llegó hoy, preguntanos.</p>
     <div class="cards">
-      <article class="card c1 rv"><div class="ic" aria-hidden="true">🍊<i>🍓</i><i>🍌</i></div><div><h3>Frutas</h3><p>De estación y de todos los días: cítricos, manzanas, bananas, frutillas y más.</p></div><span class="bg" aria-hidden="true">🍎</span></article>
-      <article class="card c2 rv" style="--d:.12s"><div class="ic" aria-hidden="true">🥬<i>🍅</i><i>🥕</i></div><div><h3>Verduras</h3><p>Hojas verdes, tomates, papas, zapallos y todo lo que necesitás para cocinar.</p></div><span class="bg" aria-hidden="true">🥦</span></article>
-      <article class="card c3 rv" style="--d:.24s"><div class="ic" aria-hidden="true">🥚<i>🐣</i><i>🍳</i></div><div><h3>Huevos</h3><p>Frescos, para que nunca falten en casa.</p></div><span class="bg" aria-hidden="true">🥚</span></article>
+      <article class="card c1 rv"><div class="ic"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-citrus"/></svg></div><div><h3>Frutas</h3><p>De estación y de todos los días: cítricos, manzanas, bananas, frutillas y más.</p></div></article>
+      <article class="card c2 rv" style="--d:.12s"><div class="ic"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg></div><div><h3>Verduras</h3><p>Hojas verdes, tomates, papas, zapallos y todo lo que necesitás para cocinar.</p></div></article>
+      <article class="card c3 rv" style="--d:.24s"><div class="ic"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-egg"/></svg></div><div><h3>Huevos</h3><p>Frescos, para que nunca falten en casa.</p></div></article>
     </div>
     <div class="today rv">
-      <p>¿Qué llegó hoy? 🍑 Escribinos y te contamos.</p>
+      <p>¿Qué llegó hoy? Escribinos y te contamos.</p>
       <a class="btn wa" data-wa="hoy" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico"/></svg>Preguntar por WhatsApp</a>
     </div>
   </div>
@@ -238,15 +236,15 @@ footer a{color:var(--ama);font-weight:700}
     <div class="pics rv l">
       <div class="main"><img src="img/duena.webp" alt="La dueña de Tutti Frutti con una taza, frente a la góndola de verduras" loading="lazy"></div>
       <div class="mini"><img src="img/fachada.webp" alt="Fachada amarilla del local en Saúl Moyano 133" loading="lazy"></div>
-      <span class="tag">👋 ¡Hola, vecino!</span>
+      <span class="tag"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Saúl Moyano 133</span>
     </div>
     <div>
       <span class="hand rv">conocé a quien te atiende</span>
       <h2 class="rv" style="--d:.1s">En pleno centro de La&nbsp;Calera, <em>atendido por su dueña</em></h2>
       <p class="lead rv" style="--d:.2s">En Tutti Frutti la mercadería está a la vista, ordenada y con color. Venís, elegís, y si tenés dudas te recomendamos qué está mejor hoy.</p>
       <p class="rv" style="--d:.28s;color:var(--sub)">Y si no podés venir, te lo llevamos. Porque comer rico y sano tiene que ser fácil para toda la familia.</p>
-      <div class="facts rv" style="--d:.34s"><span>🧺 Atención personalizada</span><span>🌱 Fresco todos los días</span><span>🛵 Envíos a domicilio</span></div>
-      <div class="rv" style="--d:.4s"><a class="btn ghost" href="https://www.instagram.com/tuttifruttilacalera/" target="_blank" rel="noopener">📸 Seguinos en Instagram</a></div>
+      <div class="facts rv" style="--d:.34s"><span><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-basket"/></svg>Atención personalizada</span><span><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sprout"/></svg>Fresco todos los días</span><span><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-box"/></svg>Envíos a domicilio</span></div>
+      <div class="rv" style="--d:.4s"><a class="btn ghost" href="https://www.instagram.com/tuttifruttilacalera/" target="_blank" rel="noopener">Seguinos en Instagram</a></div>
     </div>
   </div>
   <svg class="wave wb" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFEDE0" d="M0,40 C260,80 520,0 760,30 C1000,60 1220,74 1440,30 L1440,80 L0,80 Z"/></svg>
@@ -260,11 +258,11 @@ footer a{color:var(--ama);font-weight:700}
       <p class="lead rv">Tres pasos y listo.</p>
     </div>
     <div class="steps" id="steps">
-      <div class="step rv"><i>💬</i><h3>1. Escribinos</h3><p>Mandanos tu lista por WhatsApp al 351 819-7542.</p></div>
-      <div class="step rv" style="--d:.15s"><i>🧺</i><h3>2. Lo armamos</h3><p>Te confirmamos el pedido y el costo del envío según tu zona.</p></div>
-      <div class="step rv" style="--d:.3s"><i>🛵</i><h3>3. Te lo llevamos</h3><p>Lo recibís en tu casa, o pasás a buscarlo por el local.</p></div>
+      <div class="step rv"><i><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></i><h3>Escribinos</h3><p>Mandanos tu lista por WhatsApp al 351 819-7542.</p></div>
+      <div class="step rv" style="--d:.15s"><i><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-basket"/></svg></i><h3>Lo armamos</h3><p>Te confirmamos el pedido y el costo del envío según tu zona.</p></div>
+      <div class="step rv" style="--d:.3s"><i><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-box"/></svg></i><h3>Te lo llevamos</h3><p>Lo recibís en tu casa, o pasás a buscarlo por el local.</p></div>
     </div>
-    <div class="pay rv"><span>💵 Efectivo</span><span>📲 Transferencia</span><span>💳 Tarjetas</span><span>✨ Todos los medios de pago</span></div>
+    <div class="pay rv"><span>Efectivo</span><span>Transferencia</span><span>Tarjetas</span><span>Todos los medios de pago</span></div>
     <div class="cta rv" style="justify-content:center;margin-bottom:0"><a class="btn wa" data-wa="pedido" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico"/></svg>Hacer mi pedido</a></div>
   </div>
 </section>
@@ -292,13 +290,13 @@ footer a{color:var(--ama);font-weight:700}
       <span class="hand rv" style="font-size:30px">pasá cuando quieras</span>
       <h2 class="rv">Te <em>esperamos</em></h2>
       <div class="info">
-        <div class="rv"><small>📍 Dirección</small><strong>Saúl Moyano 133, La Calera</strong></div>
-        <div class="rv" style="--d:.08s"><small>🕣 Horario</small><strong>8:30 a 13:30<br>17:30 a 21:30</strong></div>
-        <div class="rv" style="--d:.16s"><small>💬 WhatsApp</small><strong>351 819-7542</strong></div>
-        <div class="rv" style="--d:.24s"><small>🛵 Envíos</small><strong>A domicilio, costo a consultar</strong></div>
+        <div class="rv"><small><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Dirección</small><strong>Saúl Moyano 133, La Calera</strong></div>
+        <div class="rv" style="--d:.08s"><small><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>Horario</small><strong>8:30 a 13:30<br>17:30 a 21:30</strong></div>
+        <div class="rv" style="--d:.16s"><small><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</small><strong>351 819-7542</strong></div>
+        <div class="rv" style="--d:.24s"><small><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-box"/></svg>Envíos</small><strong>A domicilio, costo a consultar</strong></div>
       </div>
       <div class="cta rv" style="margin:0">
-        <a class="btn wa" href="https://www.google.com/maps/search/?api=1&query=Sa%C3%BAl%20Moyano%20133%2C%20La%20Calera%2C%20C%C3%B3rdoba" target="_blank" rel="noopener">📍 Cómo llegar</a>
+        <a class="btn wa" href="https://www.google.com/maps/search/?api=1&query=Sa%C3%BAl%20Moyano%20133%2C%20La%20Calera%2C%20C%C3%B3rdoba" target="_blank" rel="noopener">Cómo llegar</a>
         <a class="btn ghost" data-wa="pedido" href="#">Escribinos</a>
       </div>
     </div>
@@ -317,6 +315,15 @@ footer a{color:var(--ama);font-weight:700}
 <a class="float" data-wa="pedido" href="#" aria-label="Pedir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico"/></svg></a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-citrus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="6"/><path d="M12 6v12M6.8 9l10.4 6M6.8 15l10.4-6"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5.5-14 14-14 0 8.5-6 14-14 14z"/><path d="M5 19l8.5-8.5"/></symbol>
+  <symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 3.5c3.4 0 6.3 5.3 6.3 9.6a6.3 6.3 0 0 1-12.6 0c0-4.3 2.9-9.6 6.3-9.6z"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3.5 10h17l-1.8 8.5a1.5 1.5 0 0 1-1.5 1.2H6.8a1.5 1.5 0 0 1-1.5-1.2z"/><path d="M8 10l3-5.5M16 10l-3-5.5M9.5 13.5v3M14.5 13.5v3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5L12 11.5l8.5-4M12 11.5v9"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 20v-8"/><path d="M12 12c0-3.8-2.8-6-6.5-6 0 3.8 2.8 6 6.5 6zM12 12c0-3 2-5 5.5-5 0 3-2 5-5.5 5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"/><path d="M9 11h.01M12 11h.01M15 11h.01" stroke-width="2.2"/></symbol>
   <symbol id="ico" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"/><path fill="currentColor" d="M9.2 8.3c.2-.4.6-.4.8 0l.6 1.3c.1.3 0 .6-.2.8l-.4.4c.5 1.1 1.4 2 2.6 2.6l.4-.4c.2-.2.5-.3.8-.2l1.3.6c.4.2.4.6 0 .9-.6.6-1.4.9-2.2.6-2-.7-3.6-2.3-4.3-4.3-.3-.8 0-1.6.6-2.3z"/></symbol>
 </svg>
 
@@ -325,12 +332,12 @@ footer a{color:var(--ama);font-weight:700}
 // ── Configuración ─────────────────────────────────────
 const PHONE='5493518197542';
 const MSG={pedido:'¡Hola Tutti Frutti! Quiero hacer un pedido.',hoy:'¡Hola Tutti Frutti! ¿Qué llegó hoy?'};
-const CINTA=['🍓 Frutas','🥬 Verduras','🥚 Huevos','🛵 Envíos a domicilio','💳 Todos los medios de pago','📍 Saúl Moyano 133, La Calera'];
+const CINTA=['Frutas','Verduras','Huevos','Envíos a domicilio','Todos los medios de pago','Saúl Moyano 133, La Calera'];
 const RECETAS=[
-  {e:'🥕',n:'Naranja y zanahoria',img:'receta-1',i:['2 zanahorias','1 naranja','1/2 limón','jengibre']},
-  {e:'🍎',n:'Remolacha y manzana',img:'receta-2',i:['remolacha','1 manzana','1/2 zanahoria','1/2 limón']},
-  {e:'🥬',n:'Jugo verde',img:'receta-3',i:['1 taza de espinacas','1 tallo de apio','1/2 pepino','1/2 manzana verde','1/2 limón']},
-  {e:'🍓',n:'Frutilla y naranja',img:'receta-4',i:['1 taza de frutillas','1 naranja','1/2 limón']}
+  {n:'Naranja y zanahoria',img:'receta-1',i:['2 zanahorias','1 naranja','1/2 limón','jengibre']},
+  {n:'Remolacha y manzana',img:'receta-2',i:['remolacha','1 manzana','1/2 zanahoria','1/2 limón']},
+  {n:'Jugo verde',img:'receta-3',i:['1 taza de espinacas','1 tallo de apio','1/2 pepino','1/2 manzana verde','1/2 limón']},
+  {n:'Frutilla y naranja',img:'receta-4',i:['1 taza de frutillas','1 naranja','1/2 limón']}
 ];
 // ──────────────────────────────────────────────────────
 const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
@@ -342,7 +349,7 @@ document.getElementById('tape').innerHTML=t+t+t+t;
 
 const track=document.getElementById('track');
 track.innerHTML=`<article class="r cover"><img src="img/receta-portada.webp" alt="Jugos de colores rodeados de frutas y verduras" loading="lazy"><div class="t"><h3>Un jugo para cada momento</h3><p>Deslizá para ver las cuatro recetas.</p></div></article>`+
- RECETAS.map(r=>`<article class="r"><img src="img/${r.img}.webp" alt="Receta de jugo de ${esc(r.n.toLowerCase())}: ${esc(r.i.join(', '))}" loading="lazy"><div class="t"><h3>${r.e} ${esc(r.n)}</h3><a class="btn wa" target="_blank" rel="noopener" href="${esc(wa('¡Hola Tutti Frutti! Quiero los ingredientes para el jugo de '+r.n.toLowerCase()+': '+r.i.join(', ')+'.'))}">Pedir ingredientes</a></div></article>`).join('');
+ RECETAS.map(r=>`<article class="r"><img src="img/${r.img}.webp" alt="Receta de jugo de ${esc(r.n.toLowerCase())}: ${esc(r.i.join(', '))}" loading="lazy"><div class="t"><h3>${esc(r.n)}</h3><a class="btn wa" target="_blank" rel="noopener" href="${esc(wa('¡Hola Tutti Frutti! Quiero los ingredientes para el jugo de '+r.n.toLowerCase()+': '+r.i.join(', ')+'.'))}">Pedir ingredientes</a></div></article>`).join('');
 const cards=[...track.children],dots=document.getElementById('dots');
 dots.innerHTML=cards.map(()=>'<i></i>').join('');
 const step=()=>cards[0].offsetWidth+22;
