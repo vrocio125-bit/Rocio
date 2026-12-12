@@ -337,7 +337,7 @@ window.REPOLLO = {
     { nombre: "menta", emoji: "🌿", categoria: "hojas", precio: 3900, por: "unidad" },
     { nombre: "cilantro", emoji: "🌿", categoria: "hojas", precio: 6000, por: "kg", pesoUnidad: 100 },
     { nombre: "ciboulette", emoji: "🌿", categoria: "hojas", precio: 2000, por: "unidad" },
-    { nombre: "brócoli", emoji: "🥦", categoria: "hojas", precio: 3000, por: "unidad", promos: { 2: 5500 }, oferta: true },
+    { nombre: "brócoli", emoji: "🥦", categoria: "hojas", precio: 3000, por: "unidad" },
     { nombre: "coliflor", emoji: "🥦", categoria: "hojas", precio: 3900, por: "unidad" },
     { nombre: "remolacha", emoji: "🟣", categoria: "hojas", precio: 2900, por: "kg", pesoUnidad: 200 },
     { nombre: "repollo blanco", emoji: "🥬", categoria: "hojas", precio: 3500, por: "kg", pesoUnidad: 1200 },
