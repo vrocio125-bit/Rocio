@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tutti Frutti · Flyers estilo 2.0 (Fresco y suave)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#FFF8EE;--ver:#1F4D2E;--ama:#FFE07A;--nar:#E07A3A;--sal:#DCEBD5;--dur:#FFD9BD;--ink:#22332A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#999;display:flex;flex-direction:column;gap:40px;padding:40px;align-items:flex-start}
+.p{position:relative;overflow:hidden;width:1080px;flex:none;background:var(--crema);font-family:"Plus Jakarta Sans",sans-serif;color:var(--ver)}
+.feed{height:1350px}.story{height:1920px}
+.F{font-family:Fraunces,serif;font-weight:600;letter-spacing:-.02em;line-height:.98}
+.F em{font-style:italic;font-weight:500;color:var(--nar)}
+.C{font-family:Caveat,cursive;font-weight:700;color:var(--nar);line-height:1}
+.ab{position:absolute}
+.logo{position:absolute;filter:drop-shadow(0 8px 12px rgba(31,77,46,.18))}
+.pill{position:absolute;background:#fff;border:2px solid #EADFCB;border-radius:99px;font-weight:800;color:var(--ver);display:flex;align-items:center;gap:12px}
+.blob{position:absolute;border-radius:48% 52% 44% 56%/56% 44% 56% 44%;background:var(--ama)}
+.dot{position:absolute;border-radius:50%}
+.list{position:absolute;list-style:none;display:grid;font-weight:700;color:var(--ver)}
+.price{position:absolute;background:var(--ver);color:var(--crema);border-radius:40px;box-shadow:0 30px 50px -28px rgba(31,77,46,.9)}
+.price small{display:block;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.price b{font-family:Fraunces,serif;font-weight:600;line-height:1;letter-spacing:-.01em}
+.ft{position:absolute;left:0;right:0;bottom:0;background:var(--sal);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:700;color:var(--ver);text-align:center}
+.ft b{font-weight:800}
+.photo{position:absolute;overflow:hidden;box-shadow:0 40px 60px -40px rgba(31,77,46,.6)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.hr{position:absolute;display:flex;gap:24px}
+.hr div{flex:1;background:#fff;border:2px solid #EFE6D4;border-radius:36px;text-align:center}
+.hr small{display:block;font-weight:800;color:var(--nar);letter-spacing:.06em}
+.hr b{display:block;font-family:Fraunces,serif;font-weight:600;color:var(--ver);letter-spacing:-.01em;line-height:1.1}
+.live{width:22px;height:22px;border-radius:50%;background:#4CAF50;box-shadow:0 0 0 7px #4CAF5033}
+</style>
+</head>
+<body>
+
+<!-- COMBO FRUTERO · FEED -->
+<div class="p feed" id="v2-combo-frutero-feed">
+  <div class="blob" style="width:860px;height:860px;right:-260px;bottom:-140px"></div>
+  <div class="dot" style="width:190px;height:190px;right:120px;top:470px;background:var(--sal)"></div>
+  <div class="dot" style="width:70px;height:70px;left:640px;top:200px;background:var(--dur)"></div>
+  <img class="logo" src="src/logo.png" style="top:56px;left:60px;width:150px">
+  <div class="pill" style="top:84px;right:60px;font-size:30px;padding:16px 30px">✨ Oferta de la semana</div>
+  <p class="C ab" style="top:250px;left:66px;font-size:70px">fruta para toda la semana</p>
+  <p class="F ab" style="top:330px;left:62px;font-size:150px">Combo <em>frutero</em></p>
+  <ul class="list" style="top:540px;left:68px;gap:14px;font-size:38px">
+    <li>🍌 1 kg de banana</li><li>🍎 1 kg de manzana</li><li>🍊 1 kg de naranja</li><li>🍐 1 kg de pera</li><li>🥝 3 kiwis</li><li>🍓 1/4 kg de frutillas</li><li>🥭 1 mango</li>
+  </ul>
+  <img class="ab" src="src/combo-canasta-limpia.png" style="width:640px;right:-40px;bottom:150px;filter:drop-shadow(0 40px 40px rgba(31,77,46,.28))">
+  <div class="price" style="left:62px;bottom:170px;padding:22px 40px 26px"><small style="font-size:22px">Todo por</small><b style="font-size:96px">$23.900</b></div>
+  <p class="ab" style="left:66px;bottom:126px;font-size:20px;font-weight:600;opacity:.6">Precio por combo · Válido hasta agotar stock · Imagen ilustrativa</p>
+  <div class="ft" style="height:104px;font-size:27px"><span><b>💬 351 819-7542</b> · 📍 Saúl Moyano 133 · 🛵 Envíos · 💳 Todos los medios de pago</span></div>
+</div>
+
+<!-- COMBO FRUTERO · ESTADO -->
+<div class="p story" id="v2-combo-frutero-estado">
+  <div class="blob" style="width:1100px;height:1100px;left:80px;bottom:60px"></div>
+  <div class="dot" style="width:220px;height:220px;left:-60px;top:980px;background:var(--sal)"></div>
+  <div class="dot" style="width:90px;height:90px;right:120px;top:300px;background:var(--dur)"></div>
+  <img class="logo" src="src/logo.png" style="top:110px;left:70px;width:170px">
+  <div class="pill" style="top:140px;right:70px;font-size:34px;padding:18px 34px">✨ Oferta de la semana</div>
+  <p class="C ab" style="top:350px;left:76px;font-size:84px">fruta para toda la semana</p>
+  <p class="F ab" style="top:440px;left:70px;font-size:190px">Combo<br><em>frutero</em></p>
+  <ul class="list" style="top:850px;left:78px;gap:16px;font-size:44px">
+    <li>🍌 1 kg de banana</li><li>🍎 1 kg de manzana</li><li>🍊 1 kg de naranja</li><li>🍐 1 kg de pera</li><li>🥝 3 kiwis</li><li>🍓 1/4 kg de frutillas</li><li>🥭 1 mango</li>
+  </ul>
+  <img class="ab" src="src/combo-canasta-limpia.png" style="width:700px;right:-110px;bottom:200px;filter:drop-shadow(0 40px 40px rgba(31,77,46,.28))">
+  <div class="price" style="right:70px;top:820px;padding:26px 46px 30px;transform:rotate(-3deg)"><small style="font-size:24px">Todo por</small><b style="font-size:112px">$23.900</b></div>
+  <p class="ab" style="left:78px;top:1420px;width:400px;font-size:24px;line-height:1.4;font-weight:600;opacity:.6">Precio por combo.<br>Válido hasta agotar stock.<br>Imagen ilustrativa.</p>
+  <div class="ft" style="height:160px;font-size:32px"><b style="font-size:40px">💬 WhatsApp 351 819-7542</b><span>📍 Saúl Moyano 133 · 🛵 Envíos · 💳 Todos los medios de pago</span></div>
+</div>
+
+<!-- HOY SÁBADO · FEED -->
+<div class="p feed" id="v2-hoy-sabado-feed">
+  <div class="photo" style="left:50px;right:50px;top:50px;height:600px;border-radius:56px"><img src="src/fachada.jpg" style="object-position:50% 58%"></div>
+  <img class="logo" src="src/logo.png" style="top:84px;left:86px;width:130px">
+  <div class="pill" style="top:100px;right:86px;font-size:28px;padding:14px 28px"><i class="live"></i>Abierto hoy</div>
+  <div class="blob" style="width:300px;height:300px;right:-90px;top:610px"></div>
+  <p class="C ab" style="top:700px;left:66px;font-size:74px">estamos atendiendo</p>
+  <p class="F ab" style="top:780px;left:60px;font-size:190px">Hoy <em>sábado</em></p>
+  <div class="hr" style="left:60px;right:60px;top:1010px"><div style="padding:22px 10px 20px"><small style="font-size:24px">☀️ MAÑANA</small><b style="font-size:62px">8:30 a 13:30</b></div><div style="padding:22px 10px 20px"><small style="font-size:24px">🌙 TARDE</small><b style="font-size:62px">17:30 a 21:30</b></div></div>
+  <div class="ft" style="height:104px;font-size:27px"><span><b>💬 351 819-7542</b> · 📍 Saúl Moyano 133 · 🛵 Envíos · 💳 Todos los medios de pago</span></div>
+</div>
+
+<!-- HOY SÁBADO · ESTADO -->
+<div class="p story" id="v2-hoy-sabado-estado">
+  <div class="photo" style="left:60px;right:60px;top:60px;height:860px;border-radius:70px"><img src="src/fachada.jpg" style="object-position:50% 56%"></div>
+  <img class="logo" src="src/logo.png" style="top:110px;left:110px;width:160px">
+  <div class="pill" style="top:130px;right:110px;font-size:34px;padding:18px 34px"><i class="live"></i>Abierto hoy</div>
+  <div class="blob" style="width:420px;height:420px;left:-150px;top:1300px;background:var(--sal)"></div>
+  <div class="blob" style="width:360px;height:360px;right:-120px;top:880px"></div>
+  <p class="C ab" style="top:1000px;left:76px;font-size:92px">estamos atendiendo</p>
+  <p class="F ab" style="top:1090px;left:70px;font-size:200px;line-height:1">Hoy<br><em>sábado</em></p>
+  <div class="hr" style="left:70px;right:70px;top:1590px"><div style="padding:24px 10px 22px"><small style="font-size:28px">☀️ MAÑANA</small><b style="font-size:66px">8:30 a 13:30</b></div><div style="padding:24px 10px 22px"><small style="font-size:28px">🌙 TARDE</small><b style="font-size:66px">17:30 a 21:30</b></div></div>
+  <div class="ft" style="height:160px;font-size:32px"><b style="font-size:40px">💬 WhatsApp 351 819-7542</b><span>📍 Saúl Moyano 133 · 🛵 Envíos · 💳 Todos los medios de pago</span></div>
+</div>
+
+</body>
+</html>
