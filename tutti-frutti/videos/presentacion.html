@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540">
+<title>Tutti Frutti · Video de presentación</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ama:#FDD80A;--amas:#FFF1B8;--nar:#FE7E04;--ver:#1F4D17;--crema:#FFF9EE;--kiwi:#95AA08}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#111}
+#v{position:relative;width:540px;height:960px;overflow:hidden;background:var(--ama);font-family:Nunito,sans-serif;color:var(--ver)}
+.sc{position:absolute;inset:0;overflow:hidden}
+.a{animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-delay:calc((var(--s) + var(--o,0)) * 1s);animation-duration:calc(var(--d,.7) * 1s)}
+h1,h2,.ant{font-family:Anton,sans-serif;font-weight:400;line-height:.98;letter-spacing:.2px}
+.hand{font-family:"Caveat Brush",cursive}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* animaciones */
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.3) rotate(-12deg)}70%{opacity:1;transform:scale(1.08) rotate(3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes circ{from{clip-path:circle(0% at 50% 42%)}to{clip-path:circle(80% at 50% 42%)}}
+@keyframes wipeUp{from{clip-path:inset(100% 0 0 0 round 40px)}to{clip-path:inset(0 0 0 0 round 0)}}
+@keyframes wipeL{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes zoomIn{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes zoomOut{from{transform:scale(1.22)}to{transform:scale(1.06)}}
+@keyframes panUp{from{transform:scale(1.12) translateY(3%)}to{transform:scale(1.12) translateY(-3%)}}
+@keyframes drop{0%{opacity:0;transform:translateY(-120px) rotate(var(--r))}60%{opacity:1;transform:translateY(10px) rotate(var(--r))}100%{opacity:1;transform:translateY(0) rotate(var(--r))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes line{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes blob{0%{border-radius:48% 52% 44% 56%/56% 44% 56% 44%;transform:rotate(0)}100%{border-radius:56% 44% 52% 48%/44% 56% 44% 56%;transform:rotate(25deg)}}
+
+/* 1 intro */
+#s1{background:var(--ama)}
+#s1 .blob{position:absolute;width:520px;height:520px;left:10px;top:150px;background:#ffe45a;animation-name:blob;--d:3}
+#s1 .logo{position:absolute;width:250px;left:145px;top:250px;animation-name:pop;--o:.15;--d:.9;filter:drop-shadow(0 18px 24px #0003)}
+#s1 h1{position:absolute;left:0;right:0;top:540px;text-align:center;font-size:92px;color:var(--ver);animation-name:up;--o:.65}
+#s1 .hand{position:absolute;left:0;right:0;top:650px;text-align:center;font-size:40px;color:var(--nar);animation-name:up;--o:1}
+/* 2 fachada */
+#s2{animation-name:circ;--d:.9}
+#s2 .bg{animation-name:zoomOut;--d:4;animation-timing-function:linear;object-position:50% 70%}
+#s2 .sh{position:absolute;inset:0;background:linear-gradient(180deg,#0a233c88 0%,#0a233c22 40%,transparent 60%)}
+#s2 .t{position:absolute;left:38px;right:30px;top:96px;color:#fff;text-shadow:0 4px 24px #0a233c88}
+#s2 .hand{font-size:38px;color:var(--ama);animation-name:up;--o:.5}
+#s2 h2{font-size:68px;animation-name:up;--o:.7}
+#s2 h2 em{font-style:normal;color:var(--ama)}
+/* tarjeta inferior */
+.card{position:absolute;left:32px;right:32px;bottom:70px;background:#fffdf7f0;border-radius:30px;padding:26px 28px;box-shadow:0 30px 60px -30px #000a;animation-name:up;--o:.45}
+.card .hand{font-size:30px;color:var(--nar);display:block;margin-bottom:4px}
+.card h2{font-size:56px;color:var(--ver)}
+/* 3 interior */
+#s3{animation-name:wipeUp;--d:.8}
+#s3 .bg{animation-name:panUp;--d:3.6;animation-timing-function:linear;object-position:55% 60%}
+/* 4 duena */
+#s4{animation-name:wipeL;--d:.8;background:var(--crema)}
+#s4 .bg{animation-name:zoomIn;--d:3.6;animation-timing-function:linear;object-position:50% 0;height:68%;transform-origin:50% 0}
+#s4 .card{bottom:60px}
+/* 5 productos */
+#s5{animation-name:circ;--d:.9;background:var(--crema)}
+#s5 .hand{position:absolute;left:0;right:0;top:84px;text-align:center;font-size:36px;color:var(--nar);animation-name:up;--o:.4}
+#s5 h2{position:absolute;left:30px;right:30px;top:132px;text-align:center;font-size:72px;color:var(--ver);animation-name:up;--o:.55}
+.pol{position:absolute;width:212px;background:#fff;padding:12px 12px 0;border-radius:22px;box-shadow:0 26px 40px -24px #1F4D17aa;animation-name:drop;--d:.8}
+.pol img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.pol b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:32px;text-align:center;padding:8px 0 10px;color:var(--ver)}
+.p1{left:30px;top:300px;--r:-6deg;--o:.8}
+.p2{right:30px;top:340px;--r:5deg;--o:1.1}
+.p3{left:164px;top:628px;--r:-2deg;--o:1.4}
+/* 6 envios */
+#s6{animation-name:wipeUp;--d:.8;background:var(--ver);color:#fff}
+#s6 .ring{position:absolute;width:640px;height:640px;left:-50px;top:-180px;border-radius:50%;border:2px dashed #ffffff22;animation:spin 20s linear infinite;animation-delay:0s}
+#s6 .hand{position:absolute;left:40px;top:130px;font-size:40px;color:var(--ama);animation-name:up;--o:.4}
+#s6 h2{position:absolute;left:40px;right:30px;top:180px;font-size:104px;color:var(--ama);animation-name:up;--o:.55}
+#s6 svg{position:absolute;left:0;top:470px;width:540px;height:200px;overflow:visible}
+#s6 path.rt{fill:none;stroke:#ffffff55;stroke-width:4;stroke-dasharray:12 12}
+#s6 path.mk{fill:none;stroke:var(--nar);stroke-width:5;stroke-linecap:round;stroke-dasharray:600;animation-name:line;--o:.8;--d:1.6}
+#s6 .pin{position:absolute;width:64px;height:64px;border-radius:50%;background:var(--ama);display:grid;place-items:center;font-size:30px;animation-name:pop;--d:.6;box-shadow:0 10px 20px -10px #000}
+#s6 .chips{position:absolute;left:40px;right:40px;top:720px;display:flex;flex-direction:column;gap:14px}
+#s6 .chip{align-self:flex-start;background:#fff;color:var(--ver);font-weight:900;font-size:28px;padding:14px 26px;border-radius:99px;animation-name:up}
+#s6 .chip.n{background:var(--nar);color:#fff}
+#s6 small{font-size:22px;font-weight:700;color:#ffffffbb;animation-name:up;--o:2.1}
+/* 7 recetas */
+#s7{animation-name:circ;--d:.9;background:var(--amas)}
+#s7 .hand{position:absolute;left:0;right:0;top:86px;text-align:center;font-size:38px;color:var(--nar);animation-name:up;--o:.4}
+#s7 h2{position:absolute;left:30px;right:30px;top:134px;text-align:center;font-size:70px;color:var(--ver);animation-name:up;--o:.55}
+#s7 .fr{position:absolute;left:60px;right:60px;top:320px;border-radius:200px 200px 34px 34px;overflow:hidden;border:8px solid #fff;box-shadow:0 30px 60px -30px #1F4D17aa;animation-name:pop;--o:.7;--d:.9}
+#s7 .fr img{display:block;width:100%;aspect-ratio:4/4.6;object-fit:cover}
+#s7 .tag{position:absolute;left:0;right:0;bottom:70px;text-align:center;animation-name:up;--o:1.3}
+#s7 .tag span{display:inline-block;background:var(--ver);color:#fff;font-weight:900;font-size:28px;padding:14px 30px;border-radius:99px}
+/* 8 cierre */
+#s8{animation-name:wipeUp;--d:.8;background:var(--ama)}
+#s8 .blob{position:absolute;width:460px;height:460px;left:40px;top:40px;background:#ffe45a;animation-name:blob;--d:5}
+#s8 .logo{position:absolute;width:170px;left:185px;top:90px;animation-name:pop;--o:.3;--d:.9;filter:drop-shadow(0 14px 20px #0003)}
+#s8 h2{position:absolute;left:36px;right:36px;top:290px;text-align:center;font-size:54px;color:var(--ver);animation-name:up;--o:.6}
+#s8 h2 em{font-style:normal;color:var(--nar)}
+#s8 .info{position:absolute;left:44px;right:44px;top:470px;display:flex;flex-direction:column;gap:12px}
+#s8 .row{background:#fff;border-radius:22px;padding:14px 20px;font-weight:800;font-size:23px;line-height:1.25;display:flex;gap:14px;align-items:center;animation-name:up;box-shadow:0 16px 30px -22px #1F4D1799}
+#s8 .row i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--amas);display:grid;place-items:center;font-style:normal;font-size:22px}
+#s8 .row small{display:block;font-size:16px;color:var(--nar);font-weight:900;letter-spacing:.5px;text-transform:uppercase}
+#s8 .wa{position:absolute;left:44px;right:44px;bottom:66px;background:var(--ver);color:#fff;border-radius:99px;padding:20px;text-align:center;font-weight:900;font-size:30px;animation-name:up;--o:1.9}
+#s8 .wa span{display:inline-block;animation:pulse 1.4s ease-in-out infinite;animation-delay:0s}
+#s8 .web{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-weight:800;font-size:18px;color:var(--ver);animation-name:fade;--o:2.2}
+</style>
+</head>
+<body>
+<div id="v">
+  <!-- 1 -->
+  <section class="sc" id="s1" style="--s:0">
+    <div class="blob a"></div>
+    <img class="logo a" src="img/logo.webp" alt="">
+    <h1 class="a">Tutti Frutti</h1>
+    <div class="hand a">frutas y verduras</div>
+  </section>
+  <!-- 2 -->
+  <section class="sc a" id="s2" style="--s:2.6">
+    <img class="bg a" src="img/fachada.webp" alt="">
+    <div class="sh"></div>
+    <div class="t">
+      <div class="hand a">te esperamos en</div>
+      <h2 class="a">Saúl Moyano 133<br><em>La Calera</em></h2>
+    </div>
+  </section>
+  <!-- 3 -->
+  <section class="sc a" id="s3" style="--s:5.9">
+    <img class="bg a" src="img/local-centro.webp" alt="">
+    <div class="card a"><span class="hand">en pleno centro</span><h2>Todo fresco<br>y a la vista</h2></div>
+  </section>
+  <!-- 4 -->
+  <section class="sc a" id="s4" style="--s:9.1">
+    <img class="bg a" src="img/duena.webp" alt="">
+    <div class="card a"><span class="hand">atención cercana, como en casa</span><h2>Atendido<br>por su dueña</h2></div>
+  </section>
+  <!-- 5 -->
+  <section class="sc a" id="s5" style="--s:12.3">
+    <div class="hand a">lo de estación, a tu mesa</div>
+    <h2 class="a">Todo para tu semana</h2>
+    <div class="pol p1 a"><img src="img/frutillas.webp" alt=""><b>Frutas</b></div>
+    <div class="pol p2 a"><img src="img/tomates.webp" alt=""><b>Verduras</b></div>
+    <div class="pol p3 a"><img src="img/huevos.webp" alt=""><b>Huevos</b></div>
+  </section>
+  <!-- 6 -->
+  <section class="sc a" id="s6" style="--s:15.7">
+    <div class="ring"></div>
+    <div class="hand a">¿no podés venir?</div>
+    <h2 class="a">Te lo<br>llevamos</h2>
+    <svg viewBox="0 0 540 200"><path class="rt" d="M70,150 C170,20 300,190 470,50"/><path class="mk a" style="--s:15.7" d="M70,150 C170,20 300,190 470,50"/></svg>
+    <div class="pin a" style="left:38px;top:588px;--o:.7">🏪</div>
+    <div class="pin a" style="left:438px;top:488px;--o:2.2">🏠</div>
+    <div class="chips">
+      <div class="chip a" style="--s:15.7;--o:1.2">Envíos a domicilio</div>
+      <div class="chip n a" style="--s:15.7;--o:1.5">Todos los medios de pago</div>
+      <small class="a" style="--s:15.7">Costo del envío a consultar</small>
+    </div>
+  </section>
+  <!-- 7 -->
+  <section class="sc a" id="s7" style="--s:19.3">
+    <div class="hand a">ideas ricas y sanas</div>
+    <h2 class="a">Recetas para hacer en casa</h2>
+    <div class="fr a"><img src="img/receta-portada.webp" alt=""></div>
+    <div class="tag a"><span>Pedí los ingredientes</span></div>
+  </section>
+  <!-- 8 -->
+  <section class="sc a" id="s8" style="--s:22.5">
+    <div class="blob a"></div>
+    <img class="logo a" src="img/logo.webp" alt="">
+    <h2 class="a">Ayudamos a las familias a <em>alimentarse mejor</em></h2>
+    <div class="info">
+      <div class="row a" style="--o:1"><i>📍</i><div><small>Dirección</small>Saúl Moyano 133, La Calera</div></div>
+      <div class="row a" style="--o:1.2"><i>🕣</i><div><small>Horario</small>8:30 a 13:30 · 17:30 a 21:30</div></div>
+      <div class="row a" style="--o:1.4"><i>🛵</i><div><small>Pedidos</small>Envíos a domicilio</div></div>
+    </div>
+    <div class="wa a"><span>WhatsApp 351 819-7542</span></div>
+    <div class="web a">tutti-frutti-la-calera.netlify.app</div>
+  </section>
+</div>
+<script>
+// Duración total y control de tiempo para renderizar cuadro a cuadro.
+window.DUR=27;
+const anims=()=>document.getAnimations();
+window.seek=t=>{anims().forEach(a=>{a.pause();a.currentTime=t*1000})};
+if(!/render/.test(location.hash)){ // vista previa en el navegador: reproducir en bucle
+  let t0=performance.now();const loop=()=>{const t=((performance.now()-t0)/1000)%DUR;seek(t);requestAnimationFrame(loop)};
+  document.fonts.ready.then(()=>{t0=performance.now();loop()});
+}
+</script>
+</body>
+</html>
