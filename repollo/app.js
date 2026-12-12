@@ -476,8 +476,8 @@ function iniciarRepollo() {
 
   /* ---------- Catálogo (categorías plegables + cantidad) ---------- */
   var FOTO_CAT = {
-    verduras: 'assets/productos/verduras', hojas: 'assets/productos/hojas', frutas: 'assets/productos/frutas', pollo: 'assets/productos/pollo',
-    rebozados: 'assets/productos/rebozados', pastas: 'assets/productos/pastas', huevos: 'assets/productos/huevos'
+    verduras: 'assets/productos/verduras', hojas: 'assets/productos/hojas', frutas: 'assets/productos/frutas',
+    huevos: 'assets/productos/huevos'
   };
   function catDe(id) { return categorias.filter(function (c) { return c.id === id; })[0] || {}; }
   function prodDe(key) { return productos.filter(function (p) { return claveProd(p) === key; })[0] || {}; }

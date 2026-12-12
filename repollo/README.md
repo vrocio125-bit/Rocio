@@ -1,6 +1,6 @@
 # Repollo · Landing de pedidos por WhatsApp
 
-Página de una sola pantalla para **Repollo** (verdulería, frutería y pollería, La Calera, Córdoba).
+Página de una sola pantalla para **Repollo** (verdulería y frutería, La Calera, Córdoba).
 El cliente ve los bolsones y ofertas, arma su pedido y lo manda ya listo por WhatsApp.
 
 HTML, CSS y JS sin frameworks ni build: se sube la carpeta tal cual a cualquier hosting estático

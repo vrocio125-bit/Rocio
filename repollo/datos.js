@@ -13,7 +13,7 @@ window.REPOLLO = {
   /* ---------- Datos del negocio ---------- */
   negocio: {
     nombre: "Repollo",
-    bajada: "Verdulería, frutería y pollería",
+    bajada: "Verdulería y frutería",
     lema: "Calidad y frescura siempre",
     lemaCierre: "Precios y calidad aseguradas",
     direccion: "Saúl Moyano esquina General Cabrera",
@@ -202,45 +202,14 @@ window.REPOLLO = {
        foto: "assets/menus/milanesas-pure.jpg",
        contenido: [ { emoji: "🥩", texto: "Milanesas 1 kg" }, { emoji: "🥔", texto: "Papa 1 kg" } ] },  */
   menuDelDia: [
-    { id: "pollo-pasta", foto: "assets/menus/pollo-pasta.jpg", nombre: "Pollo con ravioles", precio: 8500,
-      contenido: ["1 kg de pollo trozado", "1 paquete de ravioles"], resumen: "+ ravioles" },
-    { id: "albondigas-papas", foto: "assets/menus/albondigas-papas.jpg", nombre: "Albóndigas con papas", precio: 8500,
-      contenido: ["1 kg de albóndigas", "1 kg de papas"] },
-    { id: "milanesas-ensalada", foto: "assets/menus/milanesas-ensalada.jpg", nombre: "Milanesas con ensalada", precio: 13500,
-      contenido: ["1 kg de milanesas", "1 ensalada"] },
     { id: "tortilla", foto: "assets/menus/tortilla.jpg", nombre: "Tortilla de papas", precio: 5600,
-      contenido: ["6 huevos", "1 kg de papas", "½ cebolla"] },
-    { id: "medallones-espinaca", foto: "assets/menus/medallones-espinaca.jpg", nombre: "Medallones de espinaca", precio: 8000,
-      contenido: ["½ kg de medallones de espinaca", "1 ensalada"] },
-    { id: "filet-merluza", foto: "assets/menus/filet-merluza.jpg", nombre: "Filet de merluza", precio: 10500,
-      contenido: ["½ kg de filet de merluza", "1 ensalada"] },
-    { id: "patitas-pollo", foto: "assets/menus/patitas-pollo.jpg", nombre: "Patitas de pollo", precio: 7500,
-      contenido: ["½ kg de patitas de pollo", "1 ensalada"] }
+      contenido: ["6 huevos", "1 kg de papas", "½ cebolla"] }
   ],
 
   /* ---------- OFERTAS ----------
      Si la lista queda vacía ( ofertas: [] ), la sección no se muestra.
      foto: opcional. Si no se pone, se busca assets/promos/<id>.jpg      */
-  ofertas: [
-    {
-      id: "pollo-al-disco",
-      nombre: "Pollo al disco",
-      emoji: "🔥",
-      precio: 29900,
-      etiqueta: "Pack del finde",
-      bajada: "Todo lo que necesitás para un disco de campeonato",
-      fondo: "#FDE4DF",
-      contenido: [
-        { emoji: "🍗", texto: "3 kg pata muslo" },
-        { emoji: "🍅", texto: "1 kg tomates" },
-        { emoji: "🧅", texto: "1 kg cebollas" },
-        { emoji: "🥕", texto: "1 kg zanahorias" },
-        { emoji: "🌶️", texto: "1 pimiento rojo" },
-        { emoji: "🫑", texto: "1 pimiento amarillo" },
-        { emoji: "🫑", texto: "1 pimiento verde" }
-      ]
-    }
-  ],
+  ofertas: [],
 
   /* ---------- CATÁLOGO (sin precios) ----------
      Categorías en el orden en que se muestran.
@@ -250,9 +219,6 @@ window.REPOLLO = {
     { id: "verduras",  nombre: "Verduras",  emoji: "🥕", icono: "carrot",      unidades: ["kg", "unidad"] },
     { id: "hojas",     nombre: "Hojas y hortalizas", emoji: "🥬", icono: "leafy-green", unidades: ["kg", "unidad"] },
     { id: "frutas",    nombre: "Frutas",    emoji: "🍎", icono: "apple",       unidades: ["kg", "unidad"] },
-    { id: "pollo",     nombre: "Pollo",     emoji: "🍗", icono: "drumstick",   unidades: ["kg", "unidad"] },
-    { id: "rebozados", nombre: "Rebozados", emoji: "🍤", icono: "chef-hat",    unidades: ["kg", "unidad"] },
-    { id: "pastas",    nombre: "Pastas",    emoji: "🍝", icono: "wheat",       unidades: ["paquete"] },
     { id: "huevos",    nombre: "Huevos",    emoji: "🥚", icono: "egg",         unidades: ["x"] },
     { id: "condimentos", nombre: "Condimentos", emoji: "🧂", icono: "salad",   unidades: ["g100"] },
     { id: "lena",      nombre: "Leña y carbón", emoji: "🔥", icono: "flame",   unidades: ["bolsa"] }
@@ -376,41 +342,6 @@ window.REPOLLO = {
     { nombre: "cereza", emoji: "🍒", categoria: "frutas" },
     { nombre: "kaki", emoji: "🟠", categoria: "frutas" },
     { nombre: "ananá", emoji: "🍍", categoria: "frutas" },
-
-    // 🍗 Pollo (precios por kg)
-    { nombre: "pollo entero",         emoji: "🐔", categoria: "pollo", precio: 6000, por: "kg", pesoUnidad: 3000 },
-    { nombre: "brochetas de pollo",   emoji: "🍢", categoria: "pollo", precio: 15000, por: "kg", pesoUnidad: 200 },
-    { nombre: "pechuga",              emoji: "🍗", categoria: "pollo", precio: 12600, por: "kg" },
-    { nombre: "patamuslo",            emoji: "🍗", categoria: "pollo", precio: 5500, por: "kg", promos: { 2: 10000, 3: 14000 }, oferta: true },
-    { nombre: "alitas sin rancho",    emoji: "🍗", categoria: "pollo", precio: 5000, por: "kg", promos: { 2: 8000 }, oferta: true },
-    { nombre: "alitas con rancho",    emoji: "🍗", categoria: "pollo", precio: 3900, por: "kg", promos: { 2: 7000 }, oferta: true },
-    { nombre: "alitas rebozadas",     emoji: "🍗", categoria: "pollo", precio: 8000, por: "kg", promos: { 2: 15000 }, oferta: true },
-    { nombre: "milanesas",            emoji: "🥩", categoria: "pollo", precio: 11500, por: "kg", promos: { 2: 19900 }, oferta: true },
-    { nombre: "milanesas rellenas",   emoji: "🧀", categoria: "pollo", precio: 13000, por: "kg" },
-    { nombre: "trozado",              emoji: "🔪", categoria: "pollo", precio: 5500, por: "kg", promos: { 2: 10000 }, oferta: true },
-    { nombre: "bife de pollo",        emoji: "🥩", categoria: "pollo", precio: 13000, por: "kg" },
-    { nombre: "menudos",              emoji: "🍲", categoria: "pollo", precio: 1000, por: "kg" },
-    { nombre: "canino (huesos y carcasa)", emoji: "🦴", categoria: "pollo", precio: 500, por: "kg" },
-    { nombre: "albóndigas",           emoji: "🧆", categoria: "pollo", precio: 5000, por: "kg", promos: { 2: 9000 }, oferta: true },
-    { nombre: "hamburguesas caseras", emoji: "🍔", categoria: "pollo", precio: 5000, por: "kg", promos: { 2: 9000 }, oferta: true },
-
-    // 🍤 Rebozados (precios por kg)
-    { nombre: "medallón de pollo",                 emoji: "🐔", categoria: "rebozados", precio: 9600, por: "kg" },
-    { nombre: "medallón de pollo jamón y queso",   emoji: "🧀", categoria: "rebozados", precio: 11200, por: "kg" },
-    { nombre: "medallón de espinaca y queso",      emoji: "🥬", categoria: "rebozados", precio: 8300, por: "kg" },
-    { nombre: "patitas de pollo",                  emoji: "🍗", categoria: "rebozados", precio: 9600, por: "kg" },
-    { nombre: "patitas de jamón y queso",          emoji: "🧀", categoria: "rebozados", precio: 11200, por: "kg" },
-    { nombre: "filet de merluza rebozada",         emoji: "🐠", categoria: "rebozados", precio: 12800, por: "kg" },
-    { nombre: "barritas de muzza",                 emoji: "🧀", categoria: "rebozados", precio: 18900, por: "kg" },
-    { nombre: "nuggets",                           emoji: "🍤", categoria: "rebozados", precio: 12600, por: "kg" },
-
-    // 🍝 Pastas (precio por paquete)
-    { nombre: "ravioles 1 kg",      emoji: "🥟", categoria: "pastas", precio: 4700, por: "paquete" },
-    { nombre: "ravioles 500 g",     emoji: "🥟", categoria: "pastas", precio: 2900, por: "paquete" },
-    { nombre: "ñoquis 500 g",       emoji: "🥔", categoria: "pastas", precio: 2900, por: "paquete" },
-    { nombre: "capelettis 500 g",   emoji: "🥟", categoria: "pastas", precio: 3000, por: "paquete" },
-    { nombre: "fideos frescos",     emoji: "🍝", categoria: "pastas", precio: 2700, por: "paquete" },
-    { nombre: "sorrentinos",        emoji: "🥟", categoria: "pastas" },
 
     // 🥚 Huevos
     { nombre: "maple de 30",  emoji: "🥚", categoria: "huevos", precio: 5500, por: "x", promos: { 2: 10000 }, oferta: true },
