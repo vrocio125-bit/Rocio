@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cartel video Tutti Frutti</title>
+<style>
+@font-face{font-family:Fredoka;font-weight:500;src:url(/tutti/assets/fredoka-latin-500-normal-B0JifZgm.woff2)}
+@font-face{font-family:Fredoka;font-weight:600;src:url(/tutti/assets/fredoka-latin-600-normal-C4zohCW5.woff2)}
+@font-face{font-family:Fredoka;font-weight:700;src:url(/tutti/assets/fredoka-latin-700-normal-BOIZVyIN.woff2)}
+@font-face{font-family:Dancing;font-weight:700;src:url(/tutti/assets/dancing-script-latin-700-normal-CX8AaSVl.woff2)}
+:root{--verde:#173F2B;--crema:#F7F5EF;--ama:#F2C94C;--nar:#ff8a1f}
+*{box-sizing:border-box;margin:0}
+html,body{width:360px;height:640px;overflow:hidden;background:var(--verde);color:var(--crema);font-family:Fredoka,sans-serif}
+.esc{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;text-align:center}
+.on{display:flex}
+.foto{position:absolute;left:0;right:0;top:0;height:380px;background:url(/tutti/images/hero-poster.jpg) center/cover;animation:zoom 6s linear both}
+.velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,63,43,0) 0%,rgba(23,63,43,.15) 22%,rgba(23,63,43,.9) 44%,var(--verde) 58%)}
+.cont{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 26px;width:100%}
+.logo{width:104px;height:104px;border-radius:50%;background:var(--crema);display:grid;place-items:center;box-shadow:0 14px 30px -10px #000a}
+.logo img{width:76px}
+.pill{display:inline-block;background:var(--ama);color:var(--verde);font-weight:700;font-size:14px;letter-spacing:.12em;padding:6px 16px;border-radius:99px}
+h1{text-wrap:balance;font-weight:700;font-size:39px;line-height:1.05;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--ama)}
+.script{text-wrap:balance;font-family:Dancing,cursive;font-weight:700;color:var(--nar);font-size:31px;line-height:1.15}
+.txt{font-weight:500;font-size:18px;line-height:1.4;color:#e4ecdf}
+.flecha{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ama);display:grid;place-items:center;color:var(--ama);font-size:22px;font-weight:700}
+.url{background:var(--ama);color:var(--verde);font-weight:700;font-size:16.5px;padding:15px 14px;border-radius:18px;width:100%;box-shadow:0 12px 26px -10px #000a}
+.url small{display:block;font-weight:600;font-size:13px;letter-spacing:.04em;margin-bottom:4px;opacity:.85}
+.wa{border:2px solid rgba(247,245,239,.35);border-radius:18px;padding:13px 14px;width:100%}
+.wa b{display:block;font-size:30px;color:var(--ama);line-height:1.1}
+.a{animation:sube .6s cubic-bezier(.2,.8,.2,1) both}
+.p{animation:pop .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes sube{from{opacity:0;transform:translateY(22px)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes zoom{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+@keyframes rebote{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+</style>
+</head>
+<body>
+<section class="esc" id="intro">
+  <div class="foto"></div><div class="velo"></div>
+  <div class="cont" style="margin-top:172px;gap:12px">
+    <div class="logo p" style="animation-delay:.15s"><img src="/tutti/images/logo.webp" alt=""></div>
+    <span class="pill a" style="animation-delay:.55s">NOVEDAD</span>
+    <h1 class="a" style="animation-delay:.8s">Tutti Frutti ya tiene su <em>página web</em></h1>
+    <p class="script a" style="animation-delay:1.35s">Pedí más fácil, desde tu celular</p>
+    <p class="txt a" style="animation-delay:2.1s;margin-top:10px">Te mostramos cómo funciona</p>
+    <div class="flecha a" style="animation-delay:2.4s"><span style="display:block;animation:rebote 1s ease-in-out 2.9s infinite">↓</span></div>
+  </div>
+</section>
+<section class="esc" id="outro">
+  <div class="cont" style="margin:auto 0;gap:16px">
+    <div class="logo p" style="animation-delay:.1s"><img src="/tutti/images/logo.webp" alt=""></div>
+    <h1 class="a" style="animation-delay:.4s;font-size:35px">Guardá el link y pedí <em>cuando quieras</em></h1>
+    <div class="url a" style="animation-delay:.9s;margin-top:8px"><small>ENTRÁ A</small>tutti-frutti-la-calera.netlify.app</div>
+    <div class="wa a" style="animation-delay:1.3s"><span class="txt" style="font-size:16px">Pedidos por WhatsApp</span><b>351-8197542</b></div>
+    <p class="txt a" style="animation-delay:1.7s;font-size:16px">Saúl Moyano 133, B° Centro</p>
+    <p class="script a" style="animation-delay:2.1s;font-size:27px">Frescura que se elige.</p>
+  </div>
+</section>
+<script>
+const s = new URLSearchParams(location.search).get('s') || 'intro';
+document.getElementById(s).classList.add('on');
+document.getAnimations().forEach(a => a.pause());
+window.irA = t => document.getAnimations().forEach(a => { a.pause(); a.currentTime = t * 1000; });
+</script>
+</body>
+</html>
