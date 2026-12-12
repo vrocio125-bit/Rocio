@@ -99,15 +99,19 @@ nav a:hover::after,nav a.cur::after{transform:scaleX(1)}
 .today{margin-top:30px;background:var(--vers);border-radius:28px;padding:22px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .today p{margin:0;font-size:19px;font-weight:700;color:var(--ver);max-width:none}
 /* historia */
-.story{background:#fff}
-.story .in{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,6vw,80px);align-items:center}
-.pics{position:relative;padding:0 9% 11% 0}
-.pics .main{border-radius:32px;overflow:hidden;transform:rotate(-2deg);box-shadow:0 40px 70px -44px #1F4D17aa}
+.story{background:var(--ver);overflow:hidden;isolation:isolate;padding-block:clamp(110px,13vw,180px)}
+.sbg{position:absolute;inset:0;z-index:-2}
+.sbg img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;object-position:50% 55%;transform:translateY(var(--py,0px));will-change:transform}
+.story::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(31,77,23,.10) 0%,rgba(31,77,23,.05) 45%,rgba(255,249,238,.25) 100%)}
+.story .wave{position:absolute;left:0;right:0;margin:0;z-index:1}
+.story .wt{top:-1px}.story .wb{bottom:-1px}
+.story .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.pics{position:relative}
+.pics .main{border-radius:32px;overflow:hidden;transform:rotate(-2deg);border:6px solid #fff;box-shadow:0 40px 70px -30px #0d2609cc}
 .pics .main img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
-.pics .mini{position:absolute;right:0;bottom:0;width:44%;border-radius:24px;overflow:hidden;border:6px solid #fff;transform:rotate(4deg);box-shadow:0 30px 50px -30px #1F4D17aa}
-.pics .mini img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.copy{background:rgba(255,253,247,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:32px;padding:clamp(26px,4vw,48px);box-shadow:0 40px 80px -40px #0d2609aa}
 .story .hand{font-size:clamp(28px,3.4vw,38px);margin-bottom:8px}
-@media(max-width:860px){.story .in{grid-template-columns:1fr}.pics{max-width:480px}}
+@media(max-width:860px){.story .in{grid-template-columns:1fr}.pics{max-width:330px;margin-inline:auto}.sbg img{object-position:60% 50%}}
 /* como pedir */
 .how{background:var(--amas)}
 .how .center{text-align:center}
@@ -223,14 +227,14 @@ footer a{color:var(--ama);font-weight:700}
   </div>
 </section>
 
-<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0,48 C240,90 480,10 720,34 C960,58 1200,86 1440,40 L1440,80 L0,80 Z"/></svg>
 <section class="band story" id="historia">
+  <div class="sbg" aria-hidden="true"><img src="img/local-centro.webp" alt="" loading="lazy"></div>
+  <svg class="wave wt" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFF9EE" d="M0,48 C240,90 480,10 720,34 C960,58 1200,86 1440,40 L1440,0 L0,0 Z"/></svg>
   <div class="in">
     <div class="pics rv l">
       <div class="main"><img src="img/duena.webp" alt="La dueña de Tutti Frutti con una taza, frente a la góndola de verduras" loading="lazy"></div>
-      <div class="mini"><img src="img/local-centro.webp" alt="Interior del local: góndolas llenas de frutas y verduras" loading="lazy" style="object-position:55% 60%"></div>
     </div>
-    <div>
+    <div class="copy">
       <span class="hand rv">detrás de cada compra hay una historia</span>
       <h2 class="rv" style="--d:.1s">En pleno centro de La&nbsp;Calera, atendido por su dueña</h2>
       <p class="lead rv" style="--d:.2s">En Tutti Frutti la mercadería está a la vista, ordenada y con color. Venís, elegís, y si tenés dudas te recomendamos qué está mejor hoy.</p>
@@ -238,8 +242,8 @@ footer a{color:var(--ama);font-weight:700}
       <div class="cta rv" style="--d:.36s;margin-bottom:0"><a class="btn ghost" href="https://www.instagram.com/tuttifruttilacalera/" target="_blank" rel="noopener">Seguinos en Instagram</a></div>
     </div>
   </div>
+  <svg class="wave wb" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFF1B8" d="M0,40 C260,80 520,0 760,30 C1000,60 1220,74 1440,30 L1440,80 L0,80 Z"/></svg>
 </section>
-<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="background:#fff"><path fill="#FFF1B8" d="M0,40 C260,80 520,0 760,30 C1000,60 1220,74 1440,30 L1440,80 L0,80 Z"/></svg>
 
 <section class="band how" id="pedir">
   <div class="in">
@@ -353,7 +357,7 @@ if('IntersectionObserver' in window&&!reduce){
 const steps=document.getElementById('steps');
 if(!reduce&&'IntersectionObserver' in window){steps.style.setProperty('--p',0);const so=new IntersectionObserver(es=>{if(es[0].isIntersecting){steps.style.setProperty('--p',1);so.disconnect()}},{threshold:.4});so.observe(steps)}
 
-const head=document.getElementById('top'),prog=document.getElementById('prog'),par=document.getElementById('par');
+const head=document.getElementById('top'),prog=document.getElementById('prog'),par=document.getElementById('par'),hist=document.getElementById('historia'),sbg=hist.querySelector('.sbg img');
 const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 let tick=false;
 const onScroll=()=>{
@@ -361,6 +365,7 @@ const onScroll=()=>{
   head.classList.toggle('on',y>10);
   prog.style.transform=`scaleX(${h>0?y/h:0})`;
   if(!reduce&&y<innerHeight*1.2)par.style.transform=`translateY(${-y*0.1}px)`;
+  if(!reduce){const r=hist.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(innerHeight-r.top)/(innerHeight+r.height);sbg.style.setProperty('--py',((.5-p)*r.height*.16).toFixed(1)+'px')}}
   let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
   links.forEach((a,i)=>a.classList.toggle('cur',i===cur));
   tick=false;
