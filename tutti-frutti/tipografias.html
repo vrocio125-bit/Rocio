@@ -114,8 +114,8 @@ p{margin:0 0 1em;max-width:68ch}
 </div></section>
 
 <section class="band rec"><div class="in">
-  <h2>Mi recomendación: opción B, «Fachada alegre»</h2>
-  <p>Lilita One es gruesa y redondeada, como las letras del cartel de la fachada, y se lee perfecto en un estado chiquito. Nunito acompaña con un tono cálido que va con «ayudamos a las familias a alimentarse mejor». Si preferís seguir con el estilo de los posteos que ya tienen («UN JUGO»), la opción A es la alternativa más segura.</p>
+  <h2>Elegida: opción A, «Mercado»</h2>
+  <p>Anton para títulos y precios, Nunito para textos y Caveat Brush para toques escritos a mano. Sigue el estilo de los posteos que ya tienen («UN JUGO», «DETRÁS DE CADA COMPRA»), así que la cuenta mantiene su identidad. Las demás opciones quedan como referencia.</p>
   <p style="margin:0">Tip: usar siempre la misma combinación en todas las piezas pesa más que cuál se elija.</p>
 </div></section>
 
@@ -146,7 +146,7 @@ grid.innerHTML=O.map(o=>`<article class="card" id="card-${o.k}" style="--s:${o.h
  <p style="margin:0;font-size:15px"><b>A favor:</b> ${o.pro}<br><b>En contra:</b> ${o.con}<br><b>Ideal para:</b> ${o.ideal}</p>
  <button type="button" data-k="${o.k}">Ver en las piezas</button></article>`).join('');
 function set(k){
- const o=O.find(x=>x.k===k)||O[1];
+ const o=O.find(x=>x.k===k)||O[0];
  root.setProperty('--h',o.hf);root.setProperty('--hw',o.hw);root.setProperty('--ht',o.ht);root.setProperty('--hs',o.hs);root.setProperty('--hl',o.hl);root.setProperty('--b',o.bf);root.setProperty('--a',o.af);
  pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===o.k));
  grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.id==='card-'+o.k));
@@ -154,7 +154,7 @@ function set(k){
  try{localStorage.setItem('tf-font',o.k)}catch(e){}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;set(b.dataset.k);if(b.closest('.card'))window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
-let saved='B';try{saved=localStorage.getItem('tf-font')||'B'}catch(e){}
+let saved='A';try{saved=localStorage.getItem('tf-font')||'A'}catch(e){}
 set(saved);
 }
 </script>

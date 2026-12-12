@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---nar:#FE7E04;--hoja:#2E5D0B;--prof:#1F4D17;--lim:#F3BE0A;--kiwi:#95AA08;--crema:#FFF6E5;
+--nar:#FE7E04;--hoja:#2E5D0B;--prof:#1F4D17;--lim:#FDD80A;--kiwi:#95AA08;--crema:#FFF6E5;
 --bg:light-dark(#FFFBF3,#13200F);--ink:light-dark(#1B2414,#F6F1E4);--sub:light-dark(#4D5A42,#C3CCB4);--card:light-dark(#fff,#1C2C17);--line:light-dark(#EADFC9,#2E4326)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -28,13 +28,13 @@ nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(
 nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:99px;font-weight:600;white-space:nowrap;font-size:15px}
 nav a:hover,nav a:focus-visible{background:#ffffff22;outline:2px solid var(--lim)}
 /* hero */
-.hero{background:var(--nar);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
+.hero{background:var(--lim);color:var(--prof);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
 .hero h1{font-size:clamp(52px,9vw,112px);margin:0}
-.hero .hand{font-size:clamp(30px,4vw,44px);color:var(--crema);margin:4px 0 18px;display:block}
-.hero p{font-size:18px;color:#fff}
+.hero .hand{font-size:clamp(30px,4vw,44px);color:var(--nar);margin:4px 0 18px;display:block}
+.hero p{font-size:18px;color:var(--prof)}
 .hero .logo{width:min(100%,440px);margin-inline:auto;border-radius:50%;background:#fff;padding:8px;box-shadow:0 30px 0 -10px #00000022}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chips span{background:#ffffff26;border:1px solid #ffffff55;padding:6px 12px;border-radius:99px;font-weight:600;font-size:15px}
+.chips span{background:#ffffff8c;border:1px solid #1F4D1726;padding:6px 12px;border-radius:99px;font-weight:600;font-size:15px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero .logo{width:260px;order:-1}}
 /* grids */
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
@@ -89,7 +89,7 @@ figcaption b{display:block;font-size:16px}
 .mk{position:absolute;width:52px;height:52px;border-radius:50%;background:#fff;padding:2px}
 .big{font-family:Anton,sans-serif;line-height:.95;margin:0}
 .price{font-family:Anton,sans-serif;background:var(--lim);color:var(--prof);display:inline-block;padding:4px 12px 2px;border-radius:10px;transform:rotate(-3deg)}
-.foot{position:absolute;left:0;right:0;bottom:0;background:var(--prof);padding:9px 14px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.foot{position:absolute;left:0;right:0;bottom:0;background:var(--prof);padding:9px 14px;font-size:13px;white-space:nowrap;font-weight:700;display:flex;justify-content:space-between;gap:8px}
 .bar-top{position:absolute;top:8px;left:10px;right:10px;display:flex;gap:4px}
 .bar-top i{flex:1;height:3px;border-radius:3px;background:#ffffff66}.bar-top i:first-child{background:#fff}
 .note{font-size:14px;color:var(--sub);margin-top:4px}
@@ -142,21 +142,21 @@ footer{background:#10260C;color:#cfe0bd;padding:22px max(5vw,16px);font-size:14p
 </div></section>
 
 <section class="band" id="colores" style="padding-top:0"><div class="in">
-  <h2>Colores sacados del logo</h2>
-  <p class="lead">El naranja manda, el verde ordena y el amarillo marca lo urgente (precios y ofertas). Kiwi y crema acompañan.</p>
+  <h2>Colores del logo y la fachada</h2>
+  <p class="lead">Amarillo y naranja comparten el protagonismo: el amarillo es el de la fachada, lo que la gente ya reconoce desde la calle, y el naranja es el del logo. El verde ordena y firma; kiwi y crema acompañan.</p>
   <div class="g3" id="pal"></div>
   <div class="mix" aria-label="Proporción de uso de colores">
-    <span style="flex:40;background:var(--nar)">Naranja 40%</span>
-    <span style="flex:25;background:var(--prof)">Verde 25%</span>
-    <span style="flex:20;background:var(--crema);color:#1F4D17">Crema 20%</span>
-    <span style="flex:10;background:var(--lim);color:#1F4D17">Amarillo</span>
+    <span style="flex:35;background:var(--lim);color:#1F4D17">Amarillo 35%</span>
+    <span style="flex:30;background:var(--nar)">Naranja 30%</span>
+    <span style="flex:20;background:var(--prof)">Verde 20%</span>
+    <span style="flex:10;background:var(--crema);color:#1F4D17">Crema</span>
     <span style="flex:5;background:var(--kiwi)"></span>
   </div>
-  <p class="note">Proporción sugerida en cada pieza. Texto siempre en blanco sobre naranja o verde, y en verde profundo sobre crema o amarillo.</p>
+  <p class="note">Proporción sugerida en cada pieza. Texto en blanco sobre naranja o verde, y en verde profundo sobre amarillo o crema (nunca blanco sobre amarillo). Precios: etiqueta amarilla sobre fondos naranja o verde; sobre fondo amarillo, etiqueta verde.</p>
 </div></section>
 
 <section class="band type" id="tipografia"><div class="in">
-  <h2>Tres letras, cada una con su trabajo</h2>
+  <h2>Tipografía elegida: opción A, «Mercado»</h2>
   <p class="lead">Siguen el estilo que ya aparece en sus posteos («UN JUGO», «DETRÁS DE CADA COMPRA»). Todas son gratuitas en Google Fonts y están en Canva.</p>
   <div class="spec"><small>Títulos y precios<br>Anton</small><div style="font-family:Anton,sans-serif;font-size:clamp(40px,7vw,72px);line-height:1">LLEGÓ LA FRUTILLA</div></div>
   <div class="spec"><small>Textos y datos<br>Nunito</small><div style="font-size:20px">Pedí por WhatsApp y te lo preparamos. Abrimos de lunes a sábado.</div></div>
@@ -199,7 +199,7 @@ footer{background:#10260C;color:#cfe0bd;padding:22px max(5vw,16px);font-size:14p
 
 <section class="band pieces" id="piezas"><div class="in">
   <h2>Plantillas de flyers y estados</h2>
-  <p class="lead" style="color:inherit;opacity:.8">Todas con la misma estructura: foto real arriba, mensaje en Anton, precio en la etiqueta amarilla y franja verde con el contacto abajo.</p>
+  <p class="lead" style="color:inherit;opacity:.8">Todas con la misma estructura: foto real arriba, mensaje en Anton sobre amarillo, naranja o verde, precio en etiqueta y franja verde con el contacto abajo.</p>
 
   <h3 style="margin-top:26px">Flyers 4:5 (Instagram y para imprimir en A5)</h3>
   <div class="row" id="flyers" tabindex="0" aria-label="Flyers, desplazable"></div>
@@ -234,7 +234,6 @@ footer{background:#10260C;color:#cfe0bd;padding:22px max(5vw,16px);font-size:14p
 <section class="band end" id="pasos"><div class="in">
   <h2>Para cerrar el branding necesito</h2>
   <ol>
-    <li>Elegir la tipografía (hay una página aparte con seis opciones aplicadas).</li>
     <li>Dirección exacta y horarios de atención.</li>
     <li>Zona y horarios de envío, costo y medios de pago.</li>
     <li>Nombres de quienes aparecen en los videos y si están de acuerdo en salir.</li>
@@ -248,10 +247,10 @@ footer{background:#10260C;color:#cfe0bd;padding:22px max(5vw,16px);font-size:14p
 <script>
 {
 const pal=[
- ['Naranja Tutti','#FE7E04','#fff','Color principal. Fondos, botones y titulares.'],
+ ['Amarillo fachada','#FDD80A','#1F4D17','Protagonista, como la fachada. Fondos de estados, flyers y la landing.'],
+ ['Naranja Tutti','#FE7E04','#fff','Protagonista junto al amarillo. Bandas, botones y titulares.'],
  ['Verde profundo','#1F4D17','#fff','Textos sobre claro, franja de contacto, firma.'],
  ['Verde hoja','#2E5D0B','#fff','Detalles, íconos y segundo fondo.'],
- ['Amarillo limón','#F3BE0A','#1F4D17','Solo precios, ofertas y lo urgente.'],
  ['Verde kiwi','#95AA08','#1F4D17','Toque fresco: jugos verdes y saludable.'],
  ['Crema pulpa','#FFF6E5','#1F4D17','Fondo claro en lugar del blanco puro.']];
 document.getElementById('pal').innerHTML=pal.map(([n,h,t,u])=>`<div class="sw"><div style="background:${h};color:${t}">${h}</div><p><b>${n}</b><br>${u}</p></div>`).join('');
@@ -260,9 +259,9 @@ const pil=[['Frescura del día','Lo que llegó hoy, cajones, góndola armada',30
 document.getElementById('pil').innerHTML=pil.map(([n,d,p])=>`<div><span><b>${n}</b><br><em>${d}</em></span><span class="bar"><i style="width:${p/30*100}%"></i></span><b>${p}%</b></div>`).join('');
 
 const logo='<img class="mk" src="brand/logo.webp" alt="">';
-const foot='<div class="foot"><span>WhatsApp 351 819-7542</span><span>Envíos a domicilio</span></div>';
+const foot='<div class="foot"><span>Envíos a domicilio</span><span>WA 351 819-7542</span></div>';
 const fl=[
- ['Oferta de la semana','Un producto, un precio y hasta cuándo vale.',`<img class="ph" src="img/frutillas.jpg" alt="Cajón de frutillas" style="height:56%"><div style="position:absolute;inset:auto 0 0;height:48%;background:var(--nar);padding:12px 16px 44px"><p class="hand" style="margin:0;font-size:21px">¡recién llegadas!</p><p class="big" style="font-size:40px">FRUTILLAS</p><span class="price" style="font-size:24px;margin-top:6px">$0000 el kg</span></div>${logo.replace('class="mk"','class="mk" style="top:12px;right:12px"')}${foot}`],
+ ['Oferta de la semana','Un producto, un precio y hasta cuándo vale.',`<img class="ph" src="img/frutillas.jpg" alt="Cajón de frutillas" style="height:56%"><div style="position:absolute;inset:auto 0 0;height:48%;background:var(--lim);color:var(--prof);padding:12px 16px 44px"><p class="hand" style="margin:0;font-size:21px;color:var(--nar)">¡recién llegadas!</p><p class="big" style="font-size:40px">FRUTILLAS</p><span class="price" style="font-size:24px;margin-top:6px;background:var(--prof);color:var(--lim)">$0000 el kg</span></div>${logo.replace('class="mk"','class="mk" style="top:12px;right:12px"')}${foot}`],
  ['Combo','Varios productos juntos para un uso concreto.',`<div style="position:absolute;inset:0;background:var(--prof)"></div><img class="ph" src="img/tomates.jpg" alt="Tomates en rama" style="height:48%;top:auto;bottom:34px"><div style="position:absolute;top:0;left:0;right:0;padding:18px 16px"><p class="big" style="font-size:40px">COMBO<br>ENSALADA</p><p style="margin:6px 0 8px;font-weight:700;font-size:14px">Tomate · lechuga · cebolla · zanahoria</p><span class="price" style="font-size:26px">$0000</span></div>${logo.replace('class="mk"','class="mk" style="top:14px;right:14px"')}${foot}`],
  ['Jugos','Para la línea de jugos naturales.',`<img class="ph" src="img/jugos.jpg" alt="Vasos de jugos naturales" style="height:58%"><div style="position:absolute;inset:auto 0 0;height:46%;background:var(--kiwi);padding:14px 16px 44px;color:var(--prof)"><p class="big" style="font-size:42px">UN JUGO</p><p class="hand" style="margin:0;font-size:24px">y a seguir con tu día</p><span class="price" style="font-size:22px;background:#fff">Hechos en el momento</span></div>${logo.replace('class="mk"','class="mk" style="top:12px;left:12px"')}${foot}`]];
 document.getElementById('flyers').innerHTML=fl.map(([t,d,h])=>`<figure><div class="fly">${h}</div><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('');
@@ -270,7 +269,7 @@ document.getElementById('flyers').innerHTML=fl.map(([t,d,h])=>`<figure><div clas
 const bt='<div class="bar-top"><i></i><i></i><i></i></div>';
 const st=[
  ['Llegó hoy','Foto de la mercadería apenas llega, a la mañana.',`<img class="ph" src="img/interior.jpg" alt="Góndola de frutas y verduras">${bt}<div style="position:absolute;top:40px;left:14px;right:14px"><span class="hand" style="background:var(--nar);padding:2px 10px;border-radius:8px;font-size:24px">llegó hoy</span></div><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#000a 30%);padding:60px 14px 16px"><p class="big" style="font-size:36px">TODO FRESCO<br>PARA TU SEMANA</p><p style="margin:8px 0 0;font-weight:700;font-size:13px">Respondé este estado y te lo llevamos</p></div>`],
- ['Oferta flash','Solo por hoy. Fondo naranja liso, sin foto.',`<div style="position:absolute;inset:0;background:var(--nar)"></div>${bt}${logo.replace('class="mk"','class="mk" style="top:28px;left:50%;margin-left:-26px"')}<div style="position:absolute;top:96px;left:14px;right:14px;text-align:center"><p class="hand" style="margin:0;font-size:26px">solo por hoy</p><p class="big" style="font-size:46px">HUEVOS<br>DE CAMPO</p><p style="font-weight:800;margin:6px 0 10px">Maple x 30</p><span class="price" style="font-size:34px">$0000</span></div><div class="foot" style="justify-content:center">Respondé y te lo guardamos</div>`],
+ ['Oferta flash','Solo por hoy. Fondo amarillo fachada, sin foto.',`<div style="position:absolute;inset:0;background:var(--lim)"></div>${bt}${logo.replace('class="mk"','class="mk" style="top:28px;left:50%;margin-left:-26px"')}<div style="position:absolute;top:96px;left:14px;right:14px;text-align:center;color:var(--prof)"><p class="hand" style="margin:0;font-size:26px;color:var(--nar)">solo por hoy</p><p class="big" style="font-size:46px">HUEVOS<br>DE CAMPO</p><p style="font-weight:800;margin:6px 0 10px">Maple x 30</p><span class="price" style="font-size:34px;background:var(--prof);color:var(--lim)">$0000</span></div><div class="foot" style="justify-content:center">Respondé y te lo guardamos</div>`],
  ['Jugo del día','Una foto, el nombre del jugo y qué tiene.',`<div style="position:absolute;inset:0;background:var(--crema)"></div><img class="ph" src="img/jugos.jpg" alt="Jugos naturales" style="height:55%;object-position:80% 50%">${bt}<div style="position:absolute;bottom:0;left:0;right:0;height:47%;background:var(--prof);padding:16px 14px"><p class="hand" style="margin:0;font-size:22px;color:var(--lim)">jugo del día</p><p class="big" style="font-size:38px">VERDE<br>DETOX</p><p style="margin:6px 0 0;font-size:13px;font-weight:700">Espinaca · manzana · pepino · jengibre</p></div>`],
  ['Envíos a domicilio','Recordatorio fijo, con el número.',`<img class="ph" src="img/fachada.jpg" alt="Fachada amarilla del local">${bt}<div style="position:absolute;inset:0;background:#1F4D17d9"></div>${logo.replace('class="mk"','class="mk" style="top:30px;left:14px;width:60px;height:60px"')}<div style="position:absolute;top:110px;left:14px;right:14px"><p class="big" style="font-size:40px">HACÉ TU<br>PEDIDO,<br>TE LO<br>LLEVAMOS</p><p style="margin:12px 0 0;font-weight:700;font-size:14px">WhatsApp<br>351 819-7542</p></div><div class="foot" style="background:var(--nar)">Respondé este estado</div>`]];
 document.getElementById('states').innerHTML=st.map(([t,d,h])=>`<figure><div class="st">${h}</div><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('');
