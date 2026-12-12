@@ -76,8 +76,8 @@ nav a:hover::after,nav a.cur::after{transform:scaleX(1)}
 .float{opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .4s,transform .4s}
 .float.show{opacity:1;transform:none;pointer-events:auto}
 /* cinta */
-.tape{background:var(--sal);color:var(--ver);overflow:hidden;padding:9px 0}
-.tape div{display:flex;gap:26px;width:max-content;animation:tape 48s linear infinite;font-weight:600;font-size:14.5px;white-space:nowrap;line-height:1.3}
+.tape{background:var(--sal);color:var(--ver);overflow:hidden;padding:7px 0}
+.tape div{display:flex;gap:26px;width:max-content;animation:tape 48s linear infinite;font-weight:600;font-size:13.5px;white-space:nowrap;line-height:1.3}
 .tape span{display:inline-flex;align-items:center;gap:26px}
 .tape span::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--nar);opacity:.6}
 @keyframes tape{to{transform:translateX(-50%)}}
@@ -188,6 +188,7 @@ footer a{color:var(--ama);font-weight:700}
 </header>
 
 <main id="inicio">
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
 <section class="band hero">
   <div class="in">
     <div>
@@ -206,7 +207,6 @@ footer a{color:var(--ama);font-weight:700}
   </div>
 </section>
 
-<div class="tape" aria-hidden="true"><div id="tape"></div></div>
 
 <section class="band" id="productos">
   <div class="in">
