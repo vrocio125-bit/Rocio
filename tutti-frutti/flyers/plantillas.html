@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tutti Frutti · Plantillas de flyers</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ama:#FDD80A;--nar:#FE7E04;--ver:#1F4D17;--hoja:#2E5D0B;--crema:#FFF6E5}
+*{box-sizing:border-box}
+body{margin:0;background:#888;display:flex;flex-direction:column;gap:40px;padding:40px;align-items:flex-start}
+.p{position:relative;overflow:hidden;width:1080px;font-family:Nunito,sans-serif;color:var(--ver);flex:none}
+.feed{height:1350px}.story{height:1920px}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.H{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.95;margin:0;text-transform:uppercase}
+.A{font-family:"Caveat Brush",cursive;line-height:1;margin:0}
+.T{margin:0;font-weight:800}
+.logo{position:absolute;width:200px}
+.logo.sh{filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.ft{position:absolute;left:0;right:0;bottom:0;height:116px;background:var(--ver);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 54px;font-weight:900;font-size:34px}
+.story .ft{height:150px;font-size:40px}
+.ft small{font-size:28px;font-weight:700;opacity:.9}
+.story .ft small{font-size:32px}
+.tag{display:inline-block;background:var(--ama);color:var(--ver);font-family:Anton,sans-serif;padding:14px 30px 10px;border-radius:22px;transform:rotate(-2.5deg);text-transform:uppercase}
+.tag.v{background:var(--ver);color:var(--ama)}
+.row{display:flex;align-items:center;gap:22px;font-weight:800}
+.dot{width:20px;height:20px;border-radius:50%;background:var(--nar);flex:none}
+.jg{position:absolute;display:grid;gap:22px}
+.jg figure{margin:0;display:flex;flex-direction:column;gap:14px}
+.jg img{width:100%;object-fit:cover;border-radius:26px;display:block}
+.jg figcaption{font-weight:900;line-height:1.1}
+.jg figcaption span{display:block;font-weight:700;opacity:.8}
+</style>
+</head>
+<body>
+
+<!-- 1 · TE ESPERAMOS (fachada) -->
+<div class="p feed" id="01-te-esperamos-feed" style="background:var(--ama)">
+  <img class="ph" src="src/fachada.jpg" style="height:760px;object-position:50% 62%">
+  <img class="logo sh" src="src/logo.png" style="top:40px;left:44px;width:190px">
+  <div style="position:absolute;top:700px;left:0;right:0;bottom:116px;background:var(--ama);border-radius:60px 60px 0 0;padding:56px 60px 0">
+    <p class="A" style="font-size:66px;color:var(--nar)">te esperamos</p>
+    <p class="H" style="font-size:118px;margin-top:6px">Saúl Moyano 133</p>
+    <p class="T" style="font-size:40px;margin:6px 0 30px">La Calera, Córdoba</p>
+    <div class="row" style="font-size:36px;margin-bottom:16px"><i class="dot"></i>8:30 a 13:30 y 17:30 a 21:30</div>
+    <div class="row" style="font-size:36px"><i class="dot"></i>Todos los medios de pago</div>
+  </div>
+  <div class="ft"><span>WhatsApp 351 819-7542</span><small>Envíos a domicilio</small></div>
+</div>
+
+<div class="p story" id="01-te-esperamos-estado" style="background:#3c7fd6">
+  <img class="ph" src="src/fachada.jpg" style="object-position:50% 40%">
+  <img class="logo sh" src="src/logo.png" style="top:110px;left:50%;margin-left:-125px;width:250px">
+  <div style="position:absolute;top:400px;left:0;right:0;text-align:center;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.35)">
+    <p class="A" style="font-size:84px">te esperamos</p>
+    <p class="H" style="font-size:150px;margin-top:10px">Tutti Frutti</p>
+    <p class="T" style="font-size:44px;margin-top:10px">Frutas y verduras</p>
+  </div>
+  <div style="position:absolute;left:50px;right:50px;bottom:200px;background:var(--ama);border-radius:44px;padding:50px 56px;box-shadow:0 20px 50px rgba(0,0,0,.3)">
+    <p class="H" style="font-size:104px">Saúl Moyano 133</p>
+    <p class="T" style="font-size:42px;margin:8px 0 28px">La Calera, Córdoba</p>
+    <div class="row" style="font-size:40px;margin-bottom:16px"><i class="dot"></i>8:30 a 13:30 y 17:30 a 21:30</div>
+    <div class="row" style="font-size:40px"><i class="dot"></i>Todos los medios de pago</div>
+  </div>
+  <div class="ft"><span>WhatsApp 351 819-7542</span><small>Envíos a domicilio</small></div>
+</div>
+
+<!-- 2 · ENVÍOS A DOMICILIO (interior) -->
+<div class="p feed" id="02-envios-feed" style="background:var(--ver);color:#fff">
+  <img class="logo" src="src/logo.png" style="top:56px;right:56px;width:170px">
+  <div style="position:absolute;top:70px;left:60px;right:250px">
+    <p class="A" style="font-size:64px;color:var(--ama)">envíos a domicilio</p>
+    <p class="H" style="font-size:132px;margin-top:14px">Te lo<br>llevamos<br>a casa</p>
+  </div>
+  <img src="src/interior.jpg" style="position:absolute;left:60px;right:60px;top:640px;width:960px;height:500px;object-fit:cover;object-position:50% 55%;border-radius:40px">
+  <div style="position:absolute;left:90px;top:1060px"><span class="tag" style="font-size:52px">Pedí por WhatsApp</span></div>
+  <div class="ft" style="background:var(--ama);color:var(--ver)"><span>351 819-7542</span><small>Costo de envío a consultar</small></div>
+</div>
+
+<div class="p story" id="02-envios-estado" style="background:var(--ver);color:#fff">
+  <img class="ph" src="src/interior.jpg" style="height:1150px;object-position:50% 50%">
+  <div style="position:absolute;left:0;right:0;top:850px;height:320px;background:linear-gradient(transparent,var(--ver))"></div>
+  <img class="logo sh" src="src/logo.png" style="top:80px;left:60px;width:210px">
+  <div style="position:absolute;top:1080px;left:64px;right:64px">
+    <p class="A" style="font-size:76px;color:var(--ama)">envíos a domicilio</p>
+    <p class="H" style="font-size:156px;margin-top:12px">Te lo llevamos<br>a casa</p>
+    <p class="T" style="font-size:42px;margin-top:26px;opacity:.9">Costo de envío a consultar</p>
+  </div>
+  <div class="ft" style="background:var(--ama);color:var(--ver)"><span>Respondé este estado</span><small>351 819-7542</small></div>
+</div>
+
+<!-- 3 · JUGOS -->
+<div class="p feed" id="03-jugos-feed" style="background:var(--crema)">
+  <img class="logo" src="src/logo.png" style="top:48px;right:56px;width:150px">
+  <div style="position:absolute;top:60px;left:60px">
+    <p class="H" style="font-size:150px">Un jugo</p>
+    <p class="A" style="font-size:66px;color:var(--nar);margin-top:4px">y a seguir con tu día</p>
+  </div>
+  <div class="jg" style="top:340px;left:60px;right:60px;grid-template-columns:repeat(4,1fr)">
+    <figure><img src="src/jugo-naranja.jpg" style="height:560px"><figcaption style="font-size:30px">Naranja<span>zanahoria y jengibre</span></figcaption></figure>
+    <figure><img src="src/jugo-remolacha.jpg" style="height:560px;object-position:40% 50%"><figcaption style="font-size:30px">Remolacha<span>manzana y limón</span></figcaption></figure>
+    <figure><img src="src/jugo-verde.jpg" style="height:560px"><figcaption style="font-size:30px">Verde<span>espinaca, apio y pepino</span></figcaption></figure>
+    <figure><img src="src/jugo-frutilla.jpg" style="height:560px"><figcaption style="font-size:30px">Frutilla<span>naranja y limón</span></figcaption></figure>
+  </div>
+  <div style="position:absolute;left:60px;top:1090px"><span class="tag" style="font-size:50px">Hechos en el momento</span></div>
+  <div class="ft"><span>WhatsApp 351 819-7542</span><small>Saúl Moyano 133</small></div>
+</div>
+
+<div class="p story" id="03-jugos-estado" style="background:var(--crema)">
+  <img class="logo" src="src/logo.png" style="top:80px;right:60px;width:180px">
+  <div style="position:absolute;top:100px;left:64px">
+    <p class="H" style="font-size:180px">Un jugo</p>
+    <p class="A" style="font-size:78px;color:var(--nar);margin-top:6px">y a seguir con tu día</p>
+  </div>
+  <div class="jg" style="top:430px;left:64px;right:64px;grid-template-columns:1fr 1fr;row-gap:34px">
+    <figure><img src="src/jugo-naranja.jpg" style="height:520px"><figcaption style="font-size:40px">Naranja<span>zanahoria y jengibre</span></figcaption></figure>
+    <figure><img src="src/jugo-remolacha.jpg" style="height:520px;object-position:40% 50%"><figcaption style="font-size:40px">Remolacha<span>manzana y limón</span></figcaption></figure>
+    <figure><img src="src/jugo-verde.jpg" style="height:520px"><figcaption style="font-size:40px">Verde<span>espinaca, apio y pepino</span></figcaption></figure>
+    <figure><img src="src/jugo-frutilla.jpg" style="height:520px"><figcaption style="font-size:40px">Frutilla<span>naranja y limón</span></figcaption></figure>
+  </div>
+  <div class="ft"><span>Pedí el tuyo</span><small>WhatsApp 351 819-7542</small></div>
+</div>
+
+<!-- 4 · FRESCURA (entrada) -->
+<div class="p feed" id="04-frescura-feed">
+  <img class="ph" src="src/entrada.jpg" style="width:122%;left:-6%;height:110%;top:-4%;object-position:50% 60%">
+  <div style="position:absolute;top:0;left:0;right:0;height:560px;background:linear-gradient(rgba(0,0,0,.55),transparent)"></div>
+  <img class="logo sh" src="src/logo.png" style="top:48px;right:52px;width:170px">
+  <div style="position:absolute;top:70px;left:60px;color:#fff">
+    <p class="A" style="font-size:64px;color:var(--ama)">todo en un solo lugar</p>
+    <p class="H" style="font-size:136px;margin-top:10px">Frutas y<br>verduras<br>frescas</p>
+  </div>
+  <div style="position:absolute;left:60px;bottom:160px"><span class="tag" style="font-size:50px">Envíos a domicilio</span></div>
+  <div class="ft"><span>WhatsApp 351 819-7542</span><small>Saúl Moyano 133 · La Calera</small></div>
+</div>
+
+<div class="p story" id="04-frescura-estado">
+  <img class="ph" src="src/entrada.jpg" style="width:130%;height:130%;left:-10%;top:-16%">
+  <div style="position:absolute;top:0;left:0;right:0;height:900px;background:linear-gradient(rgba(0,0,0,.6),transparent)"></div>
+  <img class="logo sh" src="src/logo.png" style="top:90px;left:64px;width:200px">
+  <div style="position:absolute;top:340px;left:64px;color:#fff">
+    <p class="A" style="font-size:80px;color:var(--ama)">todo en un solo lugar</p>
+    <p class="H" style="font-size:176px;margin-top:12px">Frutas y<br>verduras<br>frescas</p>
+  </div>
+  <div style="position:absolute;left:64px;bottom:210px"><span class="tag" style="font-size:60px">Te lo llevamos a casa</span></div>
+  <div class="ft"><span>Respondé este estado</span><small>351 819-7542</small></div>
+</div>
+
+<!-- 5 · MARCA -->
+<div class="p feed" id="05-marca-feed" style="background:var(--ama);text-align:center">
+  <img class="logo" src="src/logo.png" style="top:90px;left:50%;margin-left:-230px;width:460px">
+  <div style="position:absolute;top:600px;left:60px;right:60px">
+    <p class="H" style="font-size:150px">Tutti Frutti</p>
+    <p class="A" style="font-size:64px;color:var(--nar);margin-top:6px">frutas y verduras</p>
+    <p class="T" style="font-size:54px;line-height:1.15;margin:44px auto 0;max-width:860px;font-weight:900">Ayudamos a las familias<br>a alimentarse mejor</p>
+    <p class="T" style="font-size:32px;margin-top:40px">Saúl Moyano 133 · 8:30 a 13:30 y 17:30 a 21:30</p>
+  </div>
+  <div class="ft"><span>WhatsApp 351 819-7542</span><small>@tuttifruttilacalera</small></div>
+</div>
+
+<div class="p story" id="05-marca-estado" style="background:var(--ama);text-align:center">
+  <img class="logo" src="src/logo.png" style="top:220px;left:50%;margin-left:-290px;width:580px">
+  <div style="position:absolute;top:880px;left:60px;right:60px">
+    <p class="H" style="font-size:176px">Tutti Frutti</p>
+    <p class="A" style="font-size:78px;color:var(--nar);margin-top:8px">frutas y verduras</p>
+    <p class="T" style="font-size:64px;line-height:1.15;margin-top:70px;font-weight:900">Ayudamos a las familias<br>a alimentarse mejor</p>
+    <p class="T" style="font-size:38px;margin-top:70px">Saúl Moyano 133 · La Calera</p>
+    <p class="T" style="font-size:38px;margin-top:8px">8:30 a 13:30 y 17:30 a 21:30</p>
+  </div>
+  <div class="ft"><span>WhatsApp 351 819-7542</span><small>Envíos a domicilio</small></div>
+</div>
+
+</body>
+</html>

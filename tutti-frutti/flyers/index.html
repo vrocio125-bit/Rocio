@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutti Frutti · Flyers</title>
+<meta name="claude:search" content="Galería de flyers terminados para una frutería y verdulería: cinco diseños en formato publicación 4:5 y estado de WhatsApp 9:16, con dirección, horario, envíos a domicilio, jugos naturales y frase de marca. Fondo amarillo y verde con las piezas en fila, como un portfolio o muestrario de piezas para redes.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ama:#FDD80A;--nar:#FE7E04;--ver:#1F4D17;
+--bg:light-dark(#FFFBF3,#13200F);--ink:light-dark(#1B2414,#F6F1E4);--sub:light-dark(#4D5A42,#C3CCB4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .35em}
+h2{font-size:clamp(30px,4.5vw,44px)}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--ama);color:var(--ver)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.top h1{font-size:clamp(42px,7vw,80px)}
+.top .hand{font-family:"Caveat Brush",cursive;color:var(--nar);font-size:clamp(26px,3.5vw,38px);display:block;margin-bottom:10px}
+.top img{width:clamp(110px,16vw,190px);filter:drop-shadow(0 12px 14px #0003)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.facts span{background:#ffffff99;border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px}
+.rowwrap{position:relative}
+.row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px}
+.row figure{flex:0 0 auto;margin:0;scroll-snap-align:start}
+.row img{border-radius:14px;box-shadow:0 16px 30px -18px #0009;height:auto}
+.feed img{width:min(300px,78vw)}
+.st img{width:min(250px,64vw)}
+figcaption{margin-top:10px;max-width:300px;font-size:15px;color:var(--sub)}
+figcaption b{display:block;color:var(--ink);font-size:16px}
+.nav{display:flex;gap:8px;margin:0 0 12px}
+.nav button{min-width:44px;min-height:44px;border-radius:99px;border:2px solid var(--nar);background:transparent;color:inherit;font:800 18px Nunito,sans-serif;cursor:pointer}
+.nav button:focus-visible{outline:3px solid var(--ama)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.use{background:var(--ver);color:#fff}
+.use .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px}
+.use b{color:var(--ama);font-size:18px;display:block;margin-bottom:4px}
+.use p{margin:0;color:#e3eed6}
+.note{font-size:14px;color:var(--sub)}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="in wrap">
+  <div>
+    <span class="hand">flyers listos para publicar</span>
+    <h1>Tutti Frutti</h1>
+    <div class="facts"><span>Saúl Moyano 133, La Calera</span><span>8:30 a 13:30 y 17:30 a 21:30</span><span>WhatsApp 351 819-7542</span><span>Envíos a domicilio</span><span>Todos los medios de pago</span></div>
+  </div>
+  <img src="logo.png" alt="Logo Tutti Frutti">
+</div></header>
+
+<section class="band"><div class="in">
+  <div class="head"><h2>Publicaciones 4:5</h2><div class="nav"><button type="button" data-r="feed" data-d="-1" aria-label="Anterior">‹</button><button type="button" data-r="feed" data-d="1" aria-label="Siguiente">›</button></div></div>
+  <div class="row feed" id="feed" tabindex="0" aria-label="Publicaciones"></div>
+  <p class="note">1080 × 1350 px · para el feed de Instagram y Facebook, y para imprimir en A5.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <div class="head"><h2>Estados de WhatsApp 9:16</h2><div class="nav"><button type="button" data-r="st" data-d="-1" aria-label="Anterior">‹</button><button type="button" data-r="st" data-d="1" aria-label="Siguiente">›</button></div></div>
+  <div class="row st" id="st" tabindex="0" aria-label="Estados"></div>
+  <p class="note">1080 × 1920 px · para estados de WhatsApp e historias de Instagram.</p>
+</div></section>
+
+<section class="band use"><div class="in">
+  <h2>Cuándo usar cada uno</h2>
+  <div class="g" id="use"></div>
+</div></section>
+
+<script>
+{
+const D=[
+ ['01-te-esperamos','Te esperamos','Dirección, horario y medios de pago con la fachada.','Fijado en el perfil y una vez por semana en estados.'],
+ ['02-envios','Envíos a domicilio','Te lo llevamos a casa, con el WhatsApp bien grande.','Viernes y sábados, cuando más se arma el pedido de la semana.'],
+ ['03-jugos','Jugos','Las cuatro combinaciones que ya publicaron.','A media mañana y a la tarde, los días de calor.'],
+ ['04-frescura','Frutas y verduras frescas','La entrada del local llena de color.','Cuando entra mercadería nueva, a primera hora.'],
+ ['05-marca','Marca','Logo y «Ayudamos a las familias a alimentarse mejor».','Para presentar el local y como cierre de una serie.']];
+const fig=(f,t,d)=>`<figure><img src="prev/${f}.webp" alt="${t}" loading="lazy"><figcaption><b>${t}</b>${d}</figcaption></figure>`;
+document.getElementById('feed').innerHTML=D.map(([f,t,d])=>fig(f+'-feed',t,d)).join('');
+document.getElementById('st').innerHTML=D.map(([f,t,d])=>fig(f+'-estado',t,d)).join('');
+document.getElementById('use').innerHTML=D.map(([,t,,u])=>`<div><b>${t}</b><p>${u}</p></div>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;const r=document.getElementById(b.dataset.r);r.scrollBy({left:b.dataset.d*(r.firstElementChild.offsetWidth+20),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+document.querySelectorAll('.row').forEach(r=>r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();r.scrollBy({left:(e.key==='ArrowRight'?1:-1)*(r.firstElementChild.offsetWidth+20)})}}));
+}
+</script>
+</body>
+</html>
