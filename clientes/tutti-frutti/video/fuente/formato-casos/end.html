@@ -1,0 +1,36 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Cierre Tutti Frutti</title>
+<style>
+@font-face{font-family:Fredoka;font-weight:500;src:url(/tutti/assets/fredoka-latin-500-normal-B0JifZgm.woff2)}
+@font-face{font-family:Fredoka;font-weight:600;src:url(/tutti/assets/fredoka-latin-600-normal-C4zohCW5.woff2)}
+@font-face{font-family:Fredoka;font-weight:700;src:url(/tutti/assets/fredoka-latin-700-normal-BOIZVyIN.woff2)}
+@font-face{font-family:Dancing;font-weight:700;src:url(/tutti/assets/dancing-script-latin-700-normal-CX8AaSVl.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#173F2B;color:#F7F5EF;font-family:Fredoka,sans-serif}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 55%}
+#end{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ background:radial-gradient(70% 50% at 50% 45%,rgba(31,77,51,.96),rgba(16,48,31,.9))}
+.c{display:flex;flex-direction:column;align-items:center;padding:0 90px}
+.el{opacity:0}
+.sym{width:190px;height:190px;border-radius:50%;background:#F7F5EF;display:grid;place-items:center;box-shadow:0 30px 60px -24px #000a}
+.sym img{width:140px}
+.tag{margin-top:56px;font-weight:700;font-size:84px;line-height:1.02;text-transform:uppercase}
+.tag em{display:block;font-family:Dancing,cursive;font-style:normal;font-weight:700;text-transform:none;color:#F2C94C;font-size:100px;line-height:1.15}
+.line{width:90px;height:3px;border-radius:2px;background:#ff8a1f;margin:50px 0}
+.url{background:#F2C94C;color:#173F2B;border-radius:34px;padding:30px 40px;font-weight:700;font-size:44px;box-shadow:0 24px 50px -20px #000a}
+.url small{display:block;font-weight:600;font-size:26px;letter-spacing:.3em;margin-bottom:8px;opacity:.8}
+.wa{margin-top:34px;border:2.5px solid rgba(247,245,239,.4);border-radius:34px;padding:24px 40px}
+.wa span{font-weight:500;font-size:30px;color:#D7E3D1}
+.wa b{display:block;font-weight:700;font-size:62px;color:#F2C94C;line-height:1.15}
+.sub{margin-top:36px;font-weight:500;font-size:30px;letter-spacing:.2em;text-transform:uppercase;color:#C9D8C2}
+</style></head><body>
+<img id="bg" alt="">
+<div id="end"><div class="c">
+ <div class="sym el"><img src="/tutti/images/logo.webp" alt=""></div>
+ <div class="tag el">Pedí desde<em>tu celular.</em></div>
+ <div class="line el"></div>
+ <div class="url el"><small>ENTRÁ A</small>tutti-frutti-la-calera.netlify.app</div>
+ <div class="wa el"><span>Pedidos por WhatsApp</span><b>351-8197542</b></div>
+ <div class="sub el">Saúl Moyano 133 · B° Centro</div>
+</div></div>
+<script>document.getElementById('bg').src = new URLSearchParams(location.search).get('bg') || '';</script>
+</body></html>
