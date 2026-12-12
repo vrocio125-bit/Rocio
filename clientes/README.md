@@ -9,6 +9,7 @@ Para trabajar en un cliente, abrí una conversación nueva y pedí: *"Leé la fi
 | [repollo](repollo/) | Repollo · Verdulería y Pollería, La Calera | Cliente real | Página publicada |
 | [pastu](pastu/) | Pastú · Pastelería de autor | Cliente real | Página publicada |
 | [estudio-funes](estudio-funes/) | Estudio Funes · Contadora | Cliente real | Página publicada |
+| [tutti-frutti](tutti-frutti/) | Tutti Frutti · Frutas y verduras | — | Landing publicada (12/12/2026) |
 | [terranova](terranova/) | Inmobiliaria Terranova | Propuesta | Presupuesto enviado (4/12/2026) |
 | [el-19-pescaderia](el-19-pescaderia/) | Pescadería El 19 | Propuesta | Propuesta armada |
 | [epico-consultora](epico-consultora/) | Épico Consultora | Propuesta de colaboración | Enviada ~1/12, recordatorio pendiente |
