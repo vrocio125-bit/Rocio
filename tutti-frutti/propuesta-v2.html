@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutti Frutti · Propuesta de branding 2.0</title>
+<meta name="claude:search" content="Propuesta para renovar el branding de una frutería: diagnóstico de por qué se ve tosco y dos direcciones visuales, con paleta, tipografías, uso de emojis y ejemplos de flyer y portada web para comparar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600;700&family=Anton&family=Nunito:wght@700;800&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#F6F3EC;color:#24302A;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.top{padding:56px 0 30px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8A7F6A}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(38px,5vw,60px);line-height:1.05;letter-spacing:-.01em;margin:10px 0 14px;color:#1F3B2A}
+h1 em{font-style:italic;color:#E0742B}
+.lead{font-size:18px;max-width:720px;color:#4A554E}
+section{padding:40px 0}
+h2{font-family:Fraunces,serif;font-weight:600;font-size:32px;line-height:1.15;color:#1F3B2A;margin-bottom:8px}
+.sub{color:#5E675F;max-width:760px;margin-bottom:26px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.box{background:#fff;border-radius:22px;padding:22px 24px;border:1px solid #ECE6D9}
+.box b{display:block;font-size:16px;margin-bottom:6px;color:#1F3B2A}
+.box p{font-size:15px;color:#5E675F}
+.box .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#FFE7C7;color:#C25A12;font-weight:800;font-size:14px;margin-bottom:12px}
+/* antes */
+.before{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.before img{width:220px;border-radius:14px;box-shadow:0 14px 30px -18px #0006}
+.before ul{list-style:none;display:grid;gap:8px;font-size:15px;color:#4A554E;max-width:520px}
+.before li::before{content:"✕";color:#D2553A;font-weight:800;margin-right:10px}
+/* opciones */
+.opt{border-radius:34px;padding:38px 36px 40px;margin-top:22px}
+.opt-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.opt-h .tag{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;border-radius:99px}
+.opt-h h3{font-size:40px;line-height:1.05;margin-top:12px}
+.opt-h p{max-width:520px;font-size:16px}
+.pal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.sw{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 0 #0000000d}
+.sw i{display:block;height:84px}
+.sw div{padding:10px 12px 12px;font-size:13px;line-height:1.3}
+.sw b{display:block;font-size:14px}
+.sw span{color:#7A817B}
+.row2{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+.type{background:#ffffffcc;border-radius:26px;padding:26px 28px}
+.type .l{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin-bottom:6px}
+.type .t1{font-size:54px;line-height:1.02;margin-bottom:6px}
+.type .t2{font-size:30px;margin-bottom:16px}
+.type .t3{font-size:17px;max-width:460px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;font-weight:700;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:99px;font-weight:800;font-size:16px}
+.mocks{display:flex;gap:22px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.cap{text-align:center;font-size:13px;font-weight:700;opacity:.6;margin-top:10px}
+/* flyer mock 360x450 */
+.fly{position:relative;width:360px;height:450px;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -34px #0007}
+.phone{width:250px;height:520px;border-radius:38px;padding:10px;background:#111;box-shadow:0 30px 60px -30px #0008}
+.scr{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden}
+
+/* ===== OPCIÓN 1 · FRESCO Y SUAVE ===== */
+.o1{background:#FFF8EE;color:#1F4D2E}
+.o1 .tag{background:#DCEBD5;color:#1F4D2E}
+.o1 h3,.o1 .t1,.o1 .t2{font-family:Fraunces,serif;font-weight:600;color:#1F4D2E;letter-spacing:-.01em}
+.o1 .t2{font-style:italic;font-weight:500;color:#E07A3A}
+.o1 .hand{font-family:Caveat,cursive;font-weight:700;color:#E07A3A}
+.o1 .chip{background:#fff;border:1px solid #E9E1D0;color:#1F4D2E}
+.o1 .btn{background:#1F4D2E;color:#FFF8EE}
+.o1 .btn.alt{background:#FFE07A;color:#1F4D2E}
+/* flyer o1 */
+.f1{background:#FFF8EE}
+.f1 .blob{position:absolute;right:-70px;bottom:-30px;width:290px;height:290px;border-radius:48% 52% 44% 56%/56% 44% 56% 44%;background:#FFE07A}
+.f1 .blob2{position:absolute;right:30px;bottom:250px;width:70px;height:70px;border-radius:50%;background:#DCEBD5}
+.f1 .lg{position:absolute;top:20px;left:22px;width:52px}
+.f1 .pill{position:absolute;top:28px;right:20px;background:#fff;border:1px solid #EADFCB;border-radius:99px;padding:5px 12px;font-size:11px;font-weight:800;color:#1F4D2E}
+.f1 .hd{position:absolute;top:84px;left:24px;right:24px}
+.f1 .hd .hand{font-size:24px;line-height:1}
+.f1 .hd h4{font-family:Fraunces,serif;font-weight:600;font-size:44px;line-height:.98;color:#1F4D2E;letter-spacing:-.02em}
+.f1 .hd h4 em{font-style:italic;font-weight:500;color:#E07A3A}
+.f1 ul{position:absolute;top:172px;left:24px;list-style:none;display:grid;gap:2px;font-size:12px;font-weight:700;color:#1F4D2E}
+.f1 .bask{position:absolute;right:-16px;bottom:46px;width:205px;filter:drop-shadow(0 16px 16px #1F4D2E40)}
+.f1 .price{position:absolute;left:24px;bottom:46px;padding:8px 14px 9px!important;background:#1F4D2E;color:#FFF8EE;border-radius:18px;padding:10px 16px 12px;box-shadow:0 14px 24px -14px #1F4D2E}
+.f1 .price small{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.f1 .price b{font-family:Fraunces,serif;font-weight:600;font-size:26px;line-height:1}
+.f1 .ft{position:absolute;left:0;right:0;bottom:0;height:36px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;font-weight:700;color:#1F4D2E;background:#DCEBD5}
+/* hero o1 */
+.h1m img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 60%}
+.h1m .veil{position:absolute;inset:0;background:linear-gradient(180deg,#FFF8EE 0%,#FFF8EE 46%,#FFF8EE00 70%)}
+.h1m .nav{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}
+.h1m .nav img{width:34px}
+.h1m .nav span{width:34px;height:34px;border-radius:50%;background:#1F4D2E;display:grid;place-items:center;font-size:16px}
+.h1m .tx{position:absolute;top:70px;left:18px;right:18px}
+.h1m .tx .hand{font-size:20px}
+.h1m .tx h4{font-family:Fraunces,serif;font-weight:600;font-size:31px;line-height:1.02;color:#1F4D2E;letter-spacing:-.01em}
+.h1m .tx h4 em{font-style:italic;font-weight:500;color:#E07A3A}
+.h1m .card{position:absolute;left:14px;right:14px;bottom:16px;background:#FFF8EEf2;border-radius:20px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#1F4D2E;backdrop-filter:blur(6px)}
+.h1m .card .b{background:#1F4D2E;color:#FFF8EE;border-radius:99px;padding:8px 12px}
+
+/* ===== OPCIÓN 2 · MODERNO VIBRANTE ===== */
+.o2{background:#FFFDF7;color:#1B2A1A}
+.o2 .tag{background:#FDD80A;color:#1B2A1A}
+.o2 h3,.o2 .t1,.o2 .t2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:#1B2A1A;letter-spacing:-.03em}
+.o2 .t2{font-weight:700;color:#2E6B1F}
+.o2 .type{font-family:"DM Sans",sans-serif}
+.o2 .chip{background:#F1F6DC;color:#2E6B1F}
+.o2 .btn{background:#1B2A1A;color:#FDD80A}
+.o2 .btn.alt{background:#FE7E04;color:#fff}
+.f2{background:#FDD80A;font-family:"DM Sans",sans-serif}
+.f2 .card{position:absolute;left:16px;right:16px;top:16px;bottom:16px;background:#FFFDF7;border-radius:26px}
+.f2 .lg{position:absolute;top:30px;left:30px;width:46px}
+.f2 .badge{position:absolute;top:36px;right:30px;background:#1B2A1A;color:#FDD80A;border-radius:99px;padding:5px 12px;font-size:11px;font-weight:700}
+.f2 .hd{position:absolute;top:88px;left:32px;right:32px}
+.f2 .hd small{font-size:12px;font-weight:700;color:#2E6B1F;letter-spacing:.06em;text-transform:uppercase}
+.f2 .hd h4{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:42px;line-height:.95;letter-spacing:-.04em;color:#1B2A1A}
+.f2 ul{position:absolute;top:172px;left:32px;list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.f2 li{background:#F1F6DC;border-radius:99px;padding:1px 9px;font-size:10.5px;font-weight:700;color:#2E6B1F}
+.f2 .circ{position:absolute;right:-20px;bottom:40px;width:200px;height:200px;border-radius:50%;background:#C8E06B}
+.f2 .bask{position:absolute;right:2px;bottom:62px;width:190px;filter:drop-shadow(0 14px 14px #0003)}
+.f2 .price{position:absolute;left:30px;bottom:28px;padding:6px 12px 8px!important;background:#FE7E04;color:#fff;border-radius:16px;padding:8px 14px 10px;transform:rotate(-4deg)}
+.f2 .price small{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.f2 .price b{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:26px;line-height:1;letter-spacing:-.02em}
+.h2m{background:#FDD80A}
+.h2m .nav{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}
+.h2m .nav img{width:34px}
+.h2m .nav span{background:#1B2A1A;color:#FDD80A;border-radius:99px;padding:6px 10px;font-size:10px;font-weight:700;font-family:"DM Sans"}
+.h2m .tx{position:absolute;top:66px;left:18px;right:18px}
+.h2m .tx small{font-family:"DM Sans";font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2E6B1F}
+.h2m .tx h4{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:33px;line-height:.95;letter-spacing:-.04em;color:#1B2A1A}
+.h2m .ph{position:absolute;left:14px;right:14px;bottom:14px;height:270px;border-radius:24px;overflow:hidden}
+.h2m .ph img{width:100%;height:100%;object-fit:cover;object-position:58% 62%}
+.h2m .em{position:absolute;background:#FFFDF7;border-radius:99px;padding:6px 10px;font-size:11px;font-weight:700;font-family:"DM Sans";box-shadow:0 8px 16px -8px #0006}
+
+/* emojis */
+.emo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.emo .box{font-size:15px}
+.emo .ok li,.emo .no li{list-style:none;padding:6px 0;border-bottom:1px dashed #E7E0D2}
+.big-e{font-size:30px;letter-spacing:6px}
+.next{background:#1F3B2A;color:#FFF8EE;border-radius:28px;padding:30px 32px;margin:10px 0 70px}
+.next h2{color:#FFF8EE}
+.next ol{padding-left:20px;display:grid;gap:8px;margin-top:10px}
+@media(max-width:900px){.grid3,.row2,.emo{grid-template-columns:1fr}.pal{grid-template-columns:repeat(3,minmax(0,1fr))}.opt{padding:28px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Tutti Frutti · propuesta para revisar</div>
+  <h1>Branding 2.0: de <em>tosco</em> a lindo y prolijo</h1>
+  <p class="lead">Dos direcciones para que elijas. Nada de esto está publicado: cuando me confirmes una, la aplico a la landing, los flyers y los videos.</p>
+</header>
+
+<section>
+  <h2>Por qué hoy se ve tosco</h2>
+  <p class="sub">No es un solo detalle: es la suma de varias decisiones “fuertes” que juntas gritan.</p>
+  <div class="before">
+    <img src="flyers/prev/07-hoy-sabado-estado.webp" alt="Flyer actual de Hoy sábado">
+    <ul>
+      <li>Anton en mayúsculas en todos los títulos: condensada y pesada, parece cartel de oferta.</li>
+      <li>Colores puros y saturados en bloques grandes: amarillo, verde oscuro y naranja compitiendo al mismo tiempo.</li>
+      <li>Caveat Brush (pincel grueso) suma más peso en vez de suavizar.</li>
+      <li>Poco aire: textos grandes pegados a los bordes, sombras duras.</li>
+      <li>Sin detalles chicos que den calidez: emojis, íconos, etiquetas finas.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Qué cambia en las dos opciones</h2>
+  <div class="grid3">
+    <div class="box"><span class="n">1</span><b>Paleta con aire</b><p>Fondo claro (crema o blanco hueso) como base, y el amarillo de la fachada como acento, no como pared entera.</p></div>
+    <div class="box"><span class="n">2</span><b>Tipografía moderna</b><p>Títulos en minúscula, con más personalidad y menos grito. Mayúsculas solo en etiquetas chiquitas.</p></div>
+    <div class="box"><span class="n">3</span><b>Emojis con criterio</b><p>Un emoji por producto y en etiquetas: dan color y simpatía sin ensuciar.</p></div>
+  </div>
+</section>
+
+<!-- OPCIÓN 1 -->
+<section>
+  <div class="opt o1">
+    <div class="opt-h">
+      <div><span class="tag">Opción 1</span><h3>Fresco y suave</h3></div>
+      <p>Cálido, estético, tipo almacén moderno. Fondos crema, verde bosque elegante y amarillo manteca. Títulos en serif suave con cursiva. Ideal para transmitir calidad y cuidado.</p>
+    </div>
+    <div class="pal">
+      <div class="sw"><i style="background:#FFF8EE;border-bottom:1px solid #eee"></i><div><b>Crema</b><span>#FFF8EE · fondo</span></div></div>
+      <div class="sw"><i style="background:#1F4D2E"></i><div><b>Verde bosque</b><span>#1F4D2E · textos</span></div></div>
+      <div class="sw"><i style="background:#FFE07A"></i><div><b>Amarillo manteca</b><span>#FFE07A · acento</span></div></div>
+      <div class="sw"><i style="background:#E07A3A"></i><div><b>Mandarina</b><span>#E07A3A · detalles</span></div></div>
+      <div class="sw"><i style="background:#DCEBD5"></i><div><b>Salvia</b><span>#DCEBD5 · fondos suaves</span></div></div>
+      <div class="sw"><i style="background:#FFD9BD"></i><div><b>Durazno</b><span>#FFD9BD · fondos suaves</span></div></div>
+    </div>
+    <div class="row2">
+      <div class="type">
+        <div class="l">Títulos · Fraunces</div>
+        <div class="t1">Fruta fresca, todos los días</div>
+        <div class="t2">alimentarse mejor</div>
+        <div class="l">Texto · Plus Jakarta Sans</div>
+        <p class="t3">En pleno centro de La Calera. Elegís, te recomendamos y si no podés venir, te lo llevamos.</p>
+        <div class="chips" style="margin-bottom:16px"><span class="chip">🛵 Envíos a domicilio</span><span class="chip">💳 Todos los medios de pago</span><span class="chip">📍 Saúl Moyano 133</span></div>
+        <div class="chips"><span class="btn">💬 Pedir por WhatsApp</span><span class="btn alt">¿Qué llegó hoy? 🍓</span></div>
+      </div>
+      <div>
+        <div class="mocks">
+          <div>
+            <div class="fly f1">
+              <div class="blob"></div><div class="blob2"></div>
+              <img class="lg" src="brand/logo.png" alt="">
+              <div class="pill">✨ Oferta de la semana</div>
+              <div class="hd"><div class="hand">fruta para toda la semana</div><h4>Combo <em>frutero</em></h4></div>
+              <ul><li>🍌 1 kg de banana</li><li>🍎 1 kg de manzana</li><li>🍊 1 kg de naranja</li><li>🍐 1 kg de pera</li><li>🥝 3 kiwis</li><li>🍓 1/4 kg de frutillas</li><li>🥭 1 mango</li></ul>
+              <img class="bask" src="flyers/src/combo-canasta.png" alt="">
+              <div class="price"><small>Todo por</small><b>$23.900</b></div>
+              <div class="ft">💬 351 819-7542 · 🛵 Envíos · 📍 Saúl Moyano 133</div>
+            </div>
+            <div class="cap">Flyer (feed)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mocks" style="margin-top:26px">
+      <div><div class="phone"><div class="scr h1m">
+        <img class="bg" src="landing/img/local-centro.webp" alt="">
+        <div class="veil"></div>
+        <div class="nav"><img src="brand/logo.png" alt=""><span>💬</span></div>
+        <div class="tx"><div class="hand">frutas y verduras en La Calera 🍋</div><h4>Ayudamos a las familias a <em>alimentarse mejor</em></h4></div>
+        <div class="card"><span>🕣 8:30–13:30 · 17:30–21:30</span><span class="b">Pedir 💬</span></div>
+      </div></div><div class="cap">Portada web (celular)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OPCIÓN 2 -->
+<section>
+  <div class="opt o2">
+    <div class="opt-h">
+      <div><span class="tag">Opción 2</span><h3>Moderno y vibrante</h3></div>
+      <p>Joven, alegre, tipo marca de delivery. Mantiene el amarillo de la fachada como protagonista, pero enmarcado en blanco y con un verde lima fresco. Títulos grotescos redondeados.</p>
+    </div>
+    <div class="pal">
+      <div class="sw"><i style="background:#FFFDF7;border-bottom:1px solid #eee"></i><div><b>Blanco hueso</b><span>#FFFDF7 · fondo</span></div></div>
+      <div class="sw"><i style="background:#FDD80A"></i><div><b>Amarillo fachada</b><span>#FDD80A · protagonista</span></div></div>
+      <div class="sw"><i style="background:#1B2A1A"></i><div><b>Tinta</b><span>#1B2A1A · textos</span></div></div>
+      <div class="sw"><i style="background:#2E6B1F"></i><div><b>Verde hoja</b><span>#2E6B1F · detalles</span></div></div>
+      <div class="sw"><i style="background:#C8E06B"></i><div><b>Lima</b><span>#C8E06B · acento</span></div></div>
+      <div class="sw"><i style="background:#FE7E04"></i><div><b>Naranja</b><span>#FE7E04 · precios</span></div></div>
+    </div>
+    <div class="row2">
+      <div class="type">
+        <div class="l">Títulos · Bricolage Grotesque</div>
+        <div class="t1">Fruta fresca, todos los días</div>
+        <div class="t2">alimentarse mejor</div>
+        <div class="l">Texto · DM Sans</div>
+        <p class="t3">En pleno centro de La Calera. Elegís, te recomendamos y si no podés venir, te lo llevamos.</p>
+        <div class="chips" style="margin-bottom:16px"><span class="chip">🛵 Envíos a domicilio</span><span class="chip">💳 Todos los medios de pago</span><span class="chip">📍 Saúl Moyano 133</span></div>
+        <div class="chips"><span class="btn">💬 Pedir por WhatsApp</span><span class="btn alt">¿Qué llegó hoy? 🍓</span></div>
+      </div>
+      <div class="mocks">
+        <div>
+          <div class="fly f2">
+            <div class="card"></div>
+            <img class="lg" src="brand/logo.png" alt="">
+            <div class="badge">🔥 Oferta de la semana</div>
+            <div class="hd"><small>Fruta para toda la semana</small><h4>Combo frutero</h4></div>
+            <ul><li>🍌 1 kg banana</li><li>🍎 1 kg manzana</li><li>🍊 1 kg naranja</li><li>🍐 1 kg pera</li><li>🥝 3 kiwis</li><li>🍓 1/4 frutillas</li><li>🥭 1 mango</li></ul>
+            <div class="circ"></div>
+            <img class="bask" src="flyers/src/combo-canasta.png" alt="">
+            <div class="price"><small>Todo por</small><b>$23.900</b></div>
+          </div>
+          <div class="cap">Flyer (feed)</div>
+        </div>
+      </div>
+    </div>
+    <div class="mocks" style="margin-top:26px">
+      <div><div class="phone"><div class="scr h2m">
+        <div class="nav"><img src="brand/logo.png" alt=""><span>💬 Pedir</span></div>
+        <div class="tx"><small>Frutas y verduras · La Calera</small><h4>Ayudamos a las familias a alimentarse mejor</h4></div>
+        <div class="ph"><img src="landing/img/local-centro.webp" alt=""></div>
+        <span class="em" style="left:24px;bottom:250px">🛵 Envíos</span>
+        <span class="em" style="right:24px;bottom:30px">🕣 Abierto hoy</span>
+      </div></div><div class="cap">Portada web (celular)</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Cómo usar los emojis (en las dos opciones)</h2>
+  <div class="emo">
+    <div class="box ok"><b>✅ Sí</b><ul><li>Uno por producto en listas: 🍌 🍎 🍊 🍐 🥝 🍓 🥭 🥑 🥕 🥬</li><li>En etiquetas cortas: 🛵 Envíos · 💳 Pagos · 📍 Dirección · 🕣 Horario</li><li>Uno al final de un título chico: “¿Qué llegó hoy? 🍓”</li></ul></div>
+    <div class="box no"><b>🚫 No</b><ul><li>Más de dos emojis seguidos.</li><li>Emojis dentro del título grande o del precio.</li><li>Emojis de caritas o fuego en todo: queda infantil.</li></ul></div>
+  </div>
+</section>
+
+<div class="next">
+  <h2>¿Cómo seguimos?</h2>
+  <ol>
+    <li>Elegís una opción (o una mezcla: por ejemplo, la paleta de la 1 con la tipografía de la 2).</li>
+    <li>Te muestro acá la landing y 2 flyers con el estilo elegido.</li>
+    <li>Cuando me confirmes, actualizo el manual, los flyers y el video, y publico en Netlify.</li>
+  </ol>
+</div>
+</div>
+</body>
+</html>
