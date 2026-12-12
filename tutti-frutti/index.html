@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutti Frutti · Manual de marca</title>
+<meta name="claude:search" content="Manual de marca de una frutería y verdulería de barrio: logo, paleta de colores, tipografías, tono de voz, pilares de contenido y plantillas de flyers y estados de WhatsApp. Página vertical con bandas de color naranja y verde, maquetas de piezas y guiones de video cortos. También funciona como brand book o guía de identidad visual.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--nar:#FE7E04;--hoja:#2E5D0B;--prof:#1F4D17;--lim:#F3BE0A;--kiwi:#95AA08;--crema:#FFF6E5;
+--bg:light-dark(#FFFBF3,#13200F);--ink:light-dark(#1B2414,#F6F1E4);--sub:light-dark(#4D5A42,#C3CCB4);--card:light-dark(#fff,#1C2C17);--line:light-dark(#EADFC9,#2E4326)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .4em;letter-spacing:.2px}
+h2{font-size:clamp(32px,5vw,50px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--sub)}
+.hand{font-family:"Caveat Brush",cursive}
+nav{position:sticky;top:0;z-index:5;background:var(--prof);color:#fff}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px);overflow-x:auto}
+nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:99px;font-weight:600;white-space:nowrap;font-size:15px}
+nav a:hover,nav a:focus-visible{background:#ffffff22;outline:2px solid var(--lim)}
+/* hero */
+.hero{background:var(--nar);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(52px,9vw,112px);margin:0}
+.hero .hand{font-size:clamp(30px,4vw,44px);color:var(--crema);margin:4px 0 18px;display:block}
+.hero p{font-size:18px;color:#fff}
+.hero .logo{width:min(100%,440px);margin-inline:auto;border-radius:50%;background:#fff;padding:8px;box-shadow:0 30px 0 -10px #00000022}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips span{background:#ffffff26;border:1px solid #ffffff55;padding:6px 12px;border-radius:99px;font-weight:600;font-size:15px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .logo{width:260px;order:-1}}
+/* grids */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{color:var(--hoja)}
+:root[data-theme=dark] .card h3{color:var(--lim)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card h3{color:var(--lim)}}
+/* palette */
+.sw{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.sw div{height:120px;display:flex;align-items:flex-end;padding:12px;font-family:Anton,sans-serif;font-size:22px}
+.sw p{margin:0;padding:12px 14px;font-size:15px;color:var(--sub)}
+.sw b{color:var(--ink);font-size:16px}
+.mix{display:flex;height:56px;border-radius:14px;overflow:hidden;margin:26px 0 8px}
+.mix span{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff}
+/* type */
+.type{background:var(--prof);color:#fff}
+.type .lead{color:#d8e6c8}
+.spec{border-top:1px solid #ffffff33;padding:22px 0;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:baseline}
+.spec small{color:#cfe0bd;font-size:15px}
+@media(max-width:640px){.spec{grid-template-columns:1fr;gap:6px}}
+/* logo uses */
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.use{border-radius:18px;aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden}
+.use img{width:58%;border-radius:50%;background:#fff;padding:4px}
+.use span{position:absolute;bottom:10px;left:12px;right:12px;font-size:14px;font-weight:700}
+.bad img{filter:none}
+.x{color:#fff;background:#C0261B;border-radius:99px;padding:2px 8px;font-size:13px}
+.ok{color:#fff;background:var(--hoja);border-radius:99px;padding:2px 8px;font-size:13px}
+/* voice */
+.say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.say div{padding:14px 18px;border-top:1px solid var(--line);background:var(--card)}
+.say .h{font-weight:800;border-top:0}
+.say .y{border-left:4px solid var(--hoja)}.say .n{color:var(--sub);text-decoration:line-through;text-decoration-color:#C0261B88}
+/* pillars */
+.pil{display:grid;gap:10px}
+.pil div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 54px;gap:14px;align-items:center}
+.pil i{display:block;height:18px;border-radius:99px;background:var(--nar)}
+.pil b{font-weight:800}.pil em{font-style:normal;color:var(--sub);font-size:15px}
+@media(max-width:640px){.pil div{grid-template-columns:minmax(0,1fr) 48px}.pil .bar{grid-column:1/-1;order:3}}
+/* pieces */
+.pieces{background:var(--crema);color:#1B2414}
+:root[data-theme=dark] .pieces{background:#1A2914;color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pieces{background:#1A2914;color:var(--ink)}}
+.row{display:flex;gap:22px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory}
+.row>figure{flex:0 0 auto;margin:0;scroll-snap-align:start}
+figcaption{font-size:15px;margin-top:10px;max-width:260px}
+figcaption b{display:block;font-size:16px}
+.fly{width:300px;aspect-ratio:4/5;border-radius:12px;overflow:hidden;position:relative;color:#fff;box-shadow:0 14px 30px -14px #0006;font-family:Nunito,sans-serif}
+.st{width:230px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;position:relative;color:#fff;box-shadow:0 14px 30px -14px #0006;border:6px solid #111}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mk{position:absolute;width:52px;height:52px;border-radius:50%;background:#fff;padding:2px}
+.big{font-family:Anton,sans-serif;line-height:.95;margin:0}
+.price{font-family:Anton,sans-serif;background:var(--lim);color:var(--prof);display:inline-block;padding:4px 12px 2px;border-radius:10px;transform:rotate(-3deg)}
+.foot{position:absolute;left:0;right:0;bottom:0;background:var(--prof);padding:9px 14px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.bar-top{position:absolute;top:8px;left:10px;right:10px;display:flex;gap:4px}
+.bar-top i{flex:1;height:3px;border-radius:3px;background:#ffffff66}.bar-top i:first-child{background:#fff}
+.note{font-size:14px;color:var(--sub);margin-top:4px}
+.pieces .note{color:inherit;opacity:.75}
+/* video */
+.vid{counter-reset:s}
+.vid ol{margin:0;padding-left:20px}.vid li{margin-bottom:6px}
+.vid .t{display:inline-block;background:var(--nar);color:#fff;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;margin-bottom:10px}
+/* landing */
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.steps span{background:var(--card);border:2px solid var(--nar);border-radius:99px;padding:8px 16px;font-weight:700}
+.warn{background:var(--lim);color:#2a2400}
+.warn h2{color:var(--prof)}
+.warn p{max-width:80ch}
+.end{background:var(--prof);color:#fff}
+.end li{margin-bottom:6px}
+.end a{color:var(--lim)}
+footer{background:#10260C;color:#cfe0bd;padding:22px max(5vw,16px);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div>
+    <h1>Tutti Frutti</h1>
+    <span class="hand">frutería y verdulería · La Calera</span>
+    <p>Manual de marca para ordenar todo lo que comunica el local: flyers, estados de WhatsApp, Instagram y la landing. Partimos del logo y los colores que ya usan, y les damos reglas claras para que cada pieza se reconozca al instante.</p>
+    <div class="chips"><span>Frutas y verduras</span><span>Jugos naturales</span><span>Huevos de campo</span><span>Atención de barrio</span></div>
+  </div>
+  <img class="logo" src="brand/logo.webp" alt="Logo de Tutti Frutti: naranja con hoja y gajos de naranja, limón y kiwi">
+</header>
+
+<nav aria-label="Secciones"><div class="scroll">
+  <a href="#esencia">Esencia</a><a href="#colores">Colores</a><a href="#tipografia">Tipografía</a><a href="#logo">Logo</a><a href="#voz">Voz</a><a href="#contenido">Contenido</a><a href="#piezas">Flyers y estados</a><a href="#videos">Videos</a><a href="#landing">Landing</a><a href="#pasos">Próximos pasos</a>
+</div></nav>
+
+<section class="band" id="esencia"><div class="in">
+  <h2>Fresco, cercano y alegre</h2>
+  <p class="lead">Tutti Frutti es el local donde la gente del barrio compra lo de todos los días y la atienden por su nombre. La marca tiene que transmitir eso: producto fresco que se ve, precios claros y un equipo que pone la cara.</p>
+  <div class="g3" style="margin-top:22px">
+    <div class="card"><h3>Qué ofrecemos</h3><p>Frutas y verduras seleccionadas, jugos naturales hechos en el momento, huevos y lo necesario para comer rico y sano, en un solo lugar.</p></div>
+    <div class="card"><h3>Cómo somos</h3><p>Cercanos, con humor y sin vueltas. Hablamos como se habla en el mostrador: de vos, con calidez cordobesa.</p></div>
+    <div class="card"><h3>Por qué elegirnos</h3><p>Mercadería que llega seguido, color y orden en la góndola, y alguien que te recomienda qué está mejor hoy.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Frases de marca (propuestas para elegir una)</h3>
+    <p style="margin:0">«Fresco todos los días» · «Todo lo que necesitás para comer sano, en un solo lugar» (ya la usan, funciona muy bien) · «Detrás de cada compra hay una historia» (para el contenido del equipo) · «Un jugo y a seguir con tu día» (para la línea de jugos).</p>
+  </div>
+</div></section>
+
+<section class="band" id="colores" style="padding-top:0"><div class="in">
+  <h2>Colores sacados del logo</h2>
+  <p class="lead">El naranja manda, el verde ordena y el amarillo marca lo urgente (precios y ofertas). Kiwi y crema acompañan.</p>
+  <div class="g3" id="pal"></div>
+  <div class="mix" aria-label="Proporción de uso de colores">
+    <span style="flex:40;background:var(--nar)">Naranja 40%</span>
+    <span style="flex:25;background:var(--prof)">Verde 25%</span>
+    <span style="flex:20;background:var(--crema);color:#1F4D17">Crema 20%</span>
+    <span style="flex:10;background:var(--lim);color:#1F4D17">Amarillo</span>
+    <span style="flex:5;background:var(--kiwi)"></span>
+  </div>
+  <p class="note">Proporción sugerida en cada pieza. Texto siempre en blanco sobre naranja o verde, y en verde profundo sobre crema o amarillo.</p>
+</div></section>
+
+<section class="band type" id="tipografia"><div class="in">
+  <h2>Tres letras, cada una con su trabajo</h2>
+  <p class="lead">Siguen el estilo que ya aparece en sus posteos («UN JUGO», «DETRÁS DE CADA COMPRA»). Todas son gratuitas en Google Fonts y están en Canva.</p>
+  <div class="spec"><small>Títulos y precios<br>Anton</small><div style="font-family:Anton,sans-serif;font-size:clamp(40px,7vw,72px);line-height:1">LLEGÓ LA FRUTILLA</div></div>
+  <div class="spec"><small>Textos y datos<br>Nunito</small><div style="font-size:20px">Pedí por WhatsApp y te lo preparamos. Abrimos de lunes a sábado.</div></div>
+  <div class="spec"><small>Toque a mano (poco)<br>Caveat Brush</small><div class="hand" style="font-size:clamp(34px,5vw,48px);color:var(--lim)">¡recién llegado!</div></div>
+</div></section>
+
+<section class="band" id="logo"><div class="in">
+  <h2>El logo, siempre en su círculo blanco</h2>
+  <p class="lead">El dibujo tiene mucho detalle, así que vive dentro de un círculo blanco que lo separa del fondo. Así se lee igual sobre naranja, verde o una foto.</p>
+  <div class="uses">
+    <div class="use" style="background:var(--nar)"><img src="brand/logo.webp" alt=""><span style="color:#fff"><b class="ok">Sí</b> sobre naranja</span></div>
+    <div class="use" style="background:var(--prof)"><img src="brand/logo.webp" alt=""><span style="color:#fff"><b class="ok">Sí</b> sobre verde</span></div>
+    <div class="use" style="background:var(--crema);border:1px solid var(--line)"><img src="brand/logo.webp" alt=""><span style="color:#1F4D17"><b class="ok">Sí</b> sobre crema</span></div>
+    <div class="use"><img class="ph" src="img/tomates.jpg" alt=""><img src="brand/logo.webp" alt="" style="position:relative;width:40%"><span style="color:#fff;text-shadow:0 1px 3px #000"><b class="ok">Sí</b> sobre foto, con su placa</span></div>
+    <div class="use" style="background:var(--lim)"><img src="brand/logo.webp" alt="" style="transform:scaleX(1.35);border-radius:0;background:none"><span style="color:#2a2400"><b class="x">No</b> estirarlo ni recortarlo</span></div>
+    <div class="use" style="background:var(--nar)"><img src="brand/logo.webp" alt="" style="background:none;filter:grayscale(1) contrast(1.3)"><span style="color:#fff"><b class="x">No</b> cambiar sus colores</span></div>
+  </div>
+  <div class="g2" style="margin-top:22px">
+    <div class="card"><h3>Tamaño mínimo</h3><p style="margin:0">En estados y flyers, el círculo nunca por debajo del 12% del ancho de la pieza. En la remera y el cartel, acompañado del nombre «TUTTI FRUTTI» en Anton.</p></div>
+    <div class="card"><h3>Pendiente</h3><p style="margin:0">Pedir el archivo original del logo (PNG o vector). El de esta guía está recortado de la foto de perfil de Instagram: sirve para presentar, no para imprimir en grande.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="voz" style="padding-top:0"><div class="in">
+  <h2>Hablamos como en el mostrador</h2>
+  <p class="lead">De vos, corto, con un poco de humor. El producto y el precio primero; los adjetivos, después.</p>
+  <div class="say">
+    <div class="h y">Así sí</div><div class="h">Así no</div>
+    <div class="y">¡Llegaron las frutillas! Dulces de verdad. Te guardamos una caja?</div><div class="n">Informamos a nuestra distinguida clientela el arribo de frutillas.</div>
+    <div class="y">Combo sopa: zapallo, puerro, zanahoria y apio. Todo listo para el frío.</div><div class="n">SUPER OFERTA INCREÍBLE!!! NO TE LA PIERDAS!!!</div>
+    <div class="y">Escribinos y te armamos el pedido para que pases a buscar.</div><div class="n">Contáctenos a través de nuestros canales oficiales.</div>
+  </div>
+</div></section>
+
+<section class="band" id="contenido" style="padding-top:0"><div class="in">
+  <h2>Cinco temas que se repiten</h2>
+  <p class="lead">Mezcla semanal sugerida para estados e Instagram. Las ofertas venden, pero lo que hace volver es ver a la gente y la frescura.</p>
+  <div class="pil" id="pil"></div>
+</div></section>
+
+<section class="band pieces" id="piezas"><div class="in">
+  <h2>Plantillas de flyers y estados</h2>
+  <p class="lead" style="color:inherit;opacity:.8">Todas con la misma estructura: foto real arriba, mensaje en Anton, precio en la etiqueta amarilla y franja verde con el contacto abajo.</p>
+
+  <h3 style="margin-top:26px">Flyers 4:5 (Instagram y para imprimir en A5)</h3>
+  <div class="row" id="flyers" tabindex="0" aria-label="Flyers, desplazable"></div>
+
+  <h3 style="margin-top:18px">Estados de WhatsApp 9:16</h3>
+  <div class="row" id="states" tabindex="0" aria-label="Estados de WhatsApp, desplazable"></div>
+  <p class="note">Precios y textos de ejemplo. Las fotos son recortes de su Instagram; para las piezas finales, sacar fotos verticales en el local.</p>
+</div></section>
+
+<section class="band vid" id="videos"><div class="in">
+  <h2>Videos de 15 segundos para estados</h2>
+  <p class="lead">Grabados en vertical con el celular, en el local, con luz de la vidriera. Texto grande en pantalla (muchos los miran sin sonido) y logo en el último segundo.</p>
+  <div class="g3" id="vids"></div>
+</div></section>
+
+<section class="band" id="landing" style="padding-top:0"><div class="in">
+  <h2>Landing sin catálogo: una página que lleva al WhatsApp</h2>
+  <p class="lead">No muestra productos ni precios (cambian todos los días). Su trabajo es presentar el local, generar confianza y que la persona escriba o venga.</p>
+  <div class="steps"><span>Portada con foto del local y botón WhatsApp</span><span>Qué encontrás</span><span>Jugos naturales</span><span>El equipo</span><span>Cómo pedir</span><span>Dónde estamos y horarios</span><span>Instagram</span></div>
+  <div class="g3">
+    <div class="card"><h3>Un solo objetivo</h3><p style="margin:0">Botón fijo «Pedí por WhatsApp» en toda la página, con un mensaje ya escrito: «Hola Tutti Frutti, quiero hacer un pedido».</p></div>
+    <div class="card"><h3>Liviana y rápida</h3><p style="margin:0">Pensada para abrirse desde el link del estado o de la bio, en el celular y con datos móviles.</p></div>
+    <div class="card"><h3>Misma base técnica</h3><p style="margin:0">Se arma con la estructura de la landing de Hiper Limpio (React, Vite y Tailwind), con los colores y letras de este manual.</p></div>
+  </div>
+</div></section>
+
+<section class="band warn"><div class="in">
+  <h2>Ojo con un posteo actual</h2>
+  <p>El reel con una imagen de Messi «comprando» en el local usa la cara de una persona famosa sin autorización. Aunque sea en broma, puede traer un reclamo legal o que Instagram lo baje, y le resta credibilidad a lo que sí es real (las reseñas y el equipo). Recomiendo archivarlo y no usar caras de famosos en las piezas nuevas. Lo mismo vale para «reseñas» armadas: solo mensajes reales de clientes, con su permiso.</p>
+</div></section>
+
+<section class="band end" id="pasos"><div class="in">
+  <h2>Para cerrar el branding necesito</h2>
+  <ol>
+    <li>Logo original en buena calidad (o confirmar que lo redibujamos).</li>
+    <li>Número de WhatsApp del local, dirección exacta y horarios.</li>
+    <li>Si hacen envíos o solo retiro, y medios de pago.</li>
+    <li>Elegir una frase de marca de la lista.</li>
+    <li>Nombres de quienes aparecen en los videos y si están de acuerdo en salir.</li>
+    <li>Fotos verticales nuevas del local, la góndola y los jugos.</li>
+  </ol>
+  <p style="margin-top:14px">Con eso armo las plantillas editables de flyers y estados y la landing.</p>
+</div></section>
+
+<footer>Tutti Frutti · La Calera, Córdoba · Instagram @tuttifruttilacalera · Manual de marca, versión 1 (propuesta)</footer>
+
+<script>
+{
+const pal=[
+ ['Naranja Tutti','#FE7E04','#fff','Color principal. Fondos, botones y titulares.'],
+ ['Verde profundo','#1F4D17','#fff','Textos sobre claro, franja de contacto, firma.'],
+ ['Verde hoja','#2E5D0B','#fff','Detalles, íconos y segundo fondo.'],
+ ['Amarillo limón','#F3BE0A','#1F4D17','Solo precios, ofertas y lo urgente.'],
+ ['Verde kiwi','#95AA08','#1F4D17','Toque fresco: jugos verdes y saludable.'],
+ ['Crema pulpa','#FFF6E5','#1F4D17','Fondo claro en lugar del blanco puro.']];
+document.getElementById('pal').innerHTML=pal.map(([n,h,t,u])=>`<div class="sw"><div style="background:${h};color:${t}">${h}</div><p><b>${n}</b><br>${u}</p></div>`).join('');
+
+const pil=[['Frescura del día','Lo que llegó hoy, cajones, góndola armada',30],['Ofertas y combos','Precio claro, válido hasta tal día',25],['Jugos','El jugo del día, combinaciones, beneficios simples',20],['Equipo e historias','Caras del local, clientes reales, el día a día',15],['Tips y recetas','Cómo elegir una palta, qué hacer con lo de estación',10]];
+document.getElementById('pil').innerHTML=pil.map(([n,d,p])=>`<div><span><b>${n}</b><br><em>${d}</em></span><span class="bar"><i style="width:${p/30*100}%"></i></span><b>${p}%</b></div>`).join('');
+
+const logo='<img class="mk" src="brand/logo.webp" alt="">';
+const foot='<div class="foot"><span>Pedí por WhatsApp</span><span>@tuttifruttilacalera</span></div>';
+const fl=[
+ ['Oferta de la semana','Un producto, un precio y hasta cuándo vale.',`<img class="ph" src="img/frutillas.jpg" alt="Cajón de frutillas" style="height:56%"><div style="position:absolute;inset:auto 0 0;height:48%;background:var(--nar);padding:12px 16px 44px"><p class="hand" style="margin:0;font-size:21px">¡recién llegadas!</p><p class="big" style="font-size:40px">FRUTILLAS</p><span class="price" style="font-size:24px;margin-top:6px">$0000 el kg</span></div>${logo.replace('class="mk"','class="mk" style="top:12px;right:12px"')}${foot}`],
+ ['Combo','Varios productos juntos para un uso concreto.',`<div style="position:absolute;inset:0;background:var(--prof)"></div><img class="ph" src="img/tomates.jpg" alt="Tomates en rama" style="height:48%;top:auto;bottom:34px"><div style="position:absolute;top:0;left:0;right:0;padding:18px 16px"><p class="big" style="font-size:40px">COMBO<br>ENSALADA</p><p style="margin:6px 0 8px;font-weight:700;font-size:14px">Tomate · lechuga · cebolla · zanahoria</p><span class="price" style="font-size:26px">$0000</span></div>${logo.replace('class="mk"','class="mk" style="top:14px;right:14px"')}${foot}`],
+ ['Jugos','Para la línea de jugos naturales.',`<img class="ph" src="img/jugos.jpg" alt="Vasos de jugos naturales" style="height:58%"><div style="position:absolute;inset:auto 0 0;height:46%;background:var(--kiwi);padding:14px 16px 44px;color:var(--prof)"><p class="big" style="font-size:42px">UN JUGO</p><p class="hand" style="margin:0;font-size:24px">y a seguir con tu día</p><span class="price" style="font-size:22px;background:#fff">Hechos en el momento</span></div>${logo.replace('class="mk"','class="mk" style="top:12px;left:12px"')}${foot}`]];
+document.getElementById('flyers').innerHTML=fl.map(([t,d,h])=>`<figure><div class="fly">${h}</div><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('');
+
+const bt='<div class="bar-top"><i></i><i></i><i></i></div>';
+const st=[
+ ['Llegó hoy','Foto de la mercadería apenas llega, a la mañana.',`<img class="ph" src="img/local.jpg" alt="Góndola de frutas y verduras">${bt}<div style="position:absolute;top:40px;left:14px;right:14px"><span class="hand" style="background:var(--nar);padding:2px 10px;border-radius:8px;font-size:24px">llegó hoy</span></div><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#000a 30%);padding:60px 14px 16px"><p class="big" style="font-size:36px">TODO FRESCO<br>PARA TU SEMANA</p><p style="margin:8px 0 0;font-weight:700;font-size:13px">Respondé este estado y te armamos el pedido</p></div>`],
+ ['Oferta flash','Solo por hoy. Fondo naranja liso, sin foto.',`<div style="position:absolute;inset:0;background:var(--nar)"></div>${bt}${logo.replace('class="mk"','class="mk" style="top:28px;left:50%;margin-left:-26px"')}<div style="position:absolute;top:96px;left:14px;right:14px;text-align:center"><p class="hand" style="margin:0;font-size:26px">solo por hoy</p><p class="big" style="font-size:46px">HUEVOS<br>DE CAMPO</p><p style="font-weight:800;margin:6px 0 10px">Maple x 30</p><span class="price" style="font-size:34px">$0000</span></div><div class="foot" style="justify-content:center">Respondé y te lo guardamos</div>`],
+ ['Jugo del día','Una foto, el nombre del jugo y qué tiene.',`<div style="position:absolute;inset:0;background:var(--crema)"></div><img class="ph" src="img/jugos.jpg" alt="Jugos naturales" style="height:55%;object-position:80% 50%">${bt}<div style="position:absolute;bottom:0;left:0;right:0;height:47%;background:var(--prof);padding:16px 14px"><p class="hand" style="margin:0;font-size:22px;color:var(--lim)">jugo del día</p><p class="big" style="font-size:38px">VERDE<br>DETOX</p><p style="margin:6px 0 0;font-size:13px;font-weight:700">Espinaca · manzana · pepino · jengibre</p></div>`],
+ ['Pedí por WhatsApp','Recordatorio fijo para el fin de semana.',`<img class="ph" src="img/huevos.jpg" alt="Cajones de huevos">${bt}<div style="position:absolute;inset:0;background:#1F4D17d9"></div>${logo.replace('class="mk"','class="mk" style="top:30px;left:14px;width:60px;height:60px"')}<div style="position:absolute;top:110px;left:14px;right:14px"><p class="big" style="font-size:40px">HACÉ TU<br>PEDIDO<br>Y PASÁ<br>A BUSCAR</p><p style="margin:12px 0 0;font-weight:700;font-size:14px">Te lo dejamos listo.<br>Lunes a sábado.</p></div><div class="foot" style="background:var(--nar)">Respondé este estado</div>`]];
+document.getElementById('states').innerHTML=st.map(([t,d,h])=>`<figure><div class="st">${h}</div><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('');
+
+const v=[
+ ['Llegó la mercadería','Frescura',['0–3 s: cajones bajando del camión o entrando al local. Texto: «Llegó hoy».','3–10 s: tres planos rápidos de lo mejor (frutillas, tomates, verdes) con la mano mostrando.','10–15 s: góndola armada + logo. Texto: «Respondé y te armamos el pedido».']],
+ ['Te lo preparo en 15 segundos','Jugos',['0–2 s: «¿Jugo verde o naranja?» con dos vasos vacíos.','2–11 s: frutas cortándose y licuadora, en cámara rápida.','11–15 s: vaso terminado frente a la cámara. Texto: «Un jugo y a seguir con tu día».']],
+ ['¿Cómo elegir una palta?','Tips',['0–3 s: palta en la mano. Texto: «¿Está lista o no?».','3–12 s: dos señales simples, mostradas con la palta (el cabito, la presión suave).','12–15 s: «Preguntanos en el local, te la elegimos nosotros» + logo.']],
+ ['Quién te atiende','Equipo',['0–4 s: una persona del equipo saluda a cámara con su nombre.','4–12 s: qué hace en el local y su fruta preferida, en una frase.','12–15 s: «Detrás de cada compra hay una historia» + logo.']]];
+document.getElementById('vids').innerHTML=v.map(([t,c,s])=>`<div class="card"><span class="t">${c}</span><h3>${t}</h3><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('');
+}
+</script>
+</body>
+</html>
