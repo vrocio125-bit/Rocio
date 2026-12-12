@@ -60,27 +60,21 @@ nav a:hover::after,nav a.cur::after{transform:scaleX(1)}
 @media(max-width:1120px){nav{display:none}}
 @media(max-width:480px){.bar .btn span{display:none}.bar .btn{padding:8px 12px;min-width:44px}}
 /* hero */
-.hero{position:relative;overflow:hidden;isolation:isolate;min-height:min(calc(100svh - 72px),860px);display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(36px,7vw,90px);padding-bottom:clamp(28px,4vw,48px);background:var(--crema)}
-.hbg{position:absolute;inset:0;z-index:-2}
-.hbg img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:50% 62%;will-change:transform;filter:saturate(1.1) contrast(1.03)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#FFF8EE 0%,#FFF8EEd9 24%,#FFF8EE00 44%)}
-.hero .in{width:100%}
-.hero .hand{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
-.hero h1{font-size:clamp(42px,6vw,80px);max-width:12ch;margin:0;line-height:1.02;text-shadow:0 0 30px #FFF8EE,0 0 12px #FFF8EEcc}
+.hero{padding-top:clamp(20px,4vw,56px);padding-bottom:clamp(36px,5vw,72px);background:var(--crema)}
+.hero .in{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,72px);align-items:center}
+.hero .hand{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px;display:block}
+.hero h1{font-size:clamp(40px,5.4vw,76px);max-width:12ch;margin:0;line-height:1.03;letter-spacing:-.01em}
 .hero h1 em{color:var(--nar)}
-.hero .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 26px}
-.hour{background:rgba(255,248,238,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:20px;padding:12px 18px;box-shadow:0 20px 40px -24px #0008;font-weight:700;color:var(--ver);line-height:1.35;font-size:15px;animation:float 6s ease-in-out infinite}
-.hour small{display:block;color:var(--nar);font-weight:700;font-size:12.5px}
-@keyframes float{50%{transform:translateY(-8px)}}
-.seal{position:relative;flex:none;width:clamp(112px,12vw,150px);aspect-ratio:1;display:grid;place-items:center}
-.seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 24s linear infinite}
-.seal text{font:700 10.5px "Plus Jakarta Sans",sans-serif;letter-spacing:2.1px;fill:var(--ver)}
-.seal::before{content:"";position:absolute;inset:4%;border-radius:50%;background:var(--ama);box-shadow:0 18px 30px -18px #0007}
-.seal img{position:relative;width:44%}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(min-width:861px){.hero::after{background:linear-gradient(180deg,#0000 70%,#1F4D2E33 100%)}.hcard{display:inline-block;background:rgba(255,248,238,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:36px;padding:34px 46px 40px;box-shadow:0 40px 80px -40px #1F4D2E80}.hero h1{text-shadow:none}}
-@media(max-width:860px){.hbg img{object-position:58% 72%}.hero .foot{justify-content:flex-start;align-items:center}.hero .foot .seal{order:-1}}
+.hero .sub{margin:18px 0 0;max-width:36ch;color:var(--sub);font-size:clamp(16px,1.4vw,18.5px);line-height:1.6}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.hpic{position:relative;margin:0;border-radius:32px;overflow:hidden;aspect-ratio:4/5;max-height:calc(100svh - 150px);width:100%;box-shadow:0 40px 70px -44px #1F4D2E99}
+.hpic img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;object-position:56% 70%;will-change:transform}
+.hpic .open{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:12px;background:rgba(255,248,238,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:18px;padding:11px 16px 11px 14px;color:var(--ver);font-weight:700;font-size:14.5px;line-height:1.3;box-shadow:0 18px 30px -20px #0007}
+.hpic .open .li{font-size:22px;color:var(--nar)}
+.hpic .open small{display:block;font-weight:600;color:var(--sub);font-size:13px}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr;gap:24px}.hero h1{font-size:clamp(36px,9.6vw,52px)}.hero .sub{margin-top:14px;font-size:16px}.hero .cta{margin-top:22px;gap:10px;flex-wrap:nowrap}.hero .cta .btn{padding:12px 18px;font-size:15px}.hero .cta .wa{flex:1}.hpic{aspect-ratio:5/4;max-height:none;border-radius:26px}}
+.float{opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .4s,transform .4s}
+.float.show{opacity:1;transform:none;pointer-events:auto}
 /* cinta */
 .tape{background:var(--sal);color:var(--ver);overflow:hidden;padding:9px 0}
 .tape div{display:flex;gap:26px;width:max-content;animation:tape 48s linear infinite;font-weight:600;font-size:14.5px;white-space:nowrap;line-height:1.3}
@@ -195,17 +189,20 @@ footer a{color:var(--ama);font-weight:700}
 
 <main id="inicio">
 <section class="band hero">
-  <div class="hbg"><img id="par" src="img/local-centro.webp" alt="Interior de Tutti Frutti: góndolas llenas de frutas y verduras"></div>
-  <div class="in"><div class="hcard">
-    <span class="hand rv">frutas y verduras en La Calera</span>
-    <h1 class="rv" style="--d:.1s">Ayudamos a las familias a <em>alimentarse mejor</em></h1>
-  </div></div>
-  <div class="in foot rv" style="--d:.25s">
-    <div class="hour"><small>Horario</small>8:30 a 13:30<br>17:30 a 21:30</div>
-    <div class="seal" aria-hidden="true">
-      <svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#c">ENVÍOS A DOMICILIO · TODOS LOS MEDIOS DE PAGO ·</textPath></text></svg>
-      <img src="img/logo.webp" alt="">
+  <div class="in">
+    <div>
+      <span class="hand rv">frutas y verduras en La Calera</span>
+      <h1 class="rv" style="--d:.1s">Ayudamos a las familias a <em>alimentarse mejor</em></h1>
+      <p class="sub rv" style="--d:.2s">Frutas, verduras y huevos frescos en pleno centro de La Calera. Y si no podés venir, te lo llevamos a tu casa.</p>
+      <div class="cta rv" style="--d:.3s">
+        <a class="btn wa" data-wa="pedido" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico"/></svg>Pedí por WhatsApp</a>
+        <a class="btn ghost" href="#productos">Ver qué hay</a>
+      </div>
     </div>
+    <figure class="hpic rv" style="--d:.15s">
+      <img id="par" src="img/local-centro.webp" alt="Interior de Tutti Frutti: góndolas llenas de frutas y verduras">
+      <figcaption class="open"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg><span>Horario<small>8:30 a 13:30 · 17:30 a 21:30</small></span></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -371,14 +368,15 @@ if('IntersectionObserver' in window&&!reduce){
 const steps=document.getElementById('steps');
 if(!reduce&&'IntersectionObserver' in window){steps.style.setProperty('--p',0);const so=new IntersectionObserver(es=>{if(es[0].isIntersecting){steps.style.setProperty('--p',1);so.disconnect()}},{threshold:.4});so.observe(steps)}
 
-const head=document.getElementById('top'),prog=document.getElementById('prog'),par=document.getElementById('par'),hist=document.getElementById('historia'),sbg=hist.querySelector('.pics .mini');
+const head=document.getElementById('top'),prog=document.getElementById('prog'),par=document.getElementById('par'),fl=document.querySelector('.float'),hist=document.getElementById('historia'),sbg=hist.querySelector('.pics .mini');
 const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 let tick=false;
 const onScroll=()=>{
   const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
   head.classList.toggle('on',y>10);
   prog.style.transform=`scaleX(${h>0?y/h:0})`;
-  if(!reduce&&y<innerHeight*1.2)par.style.transform=`translateY(${y*0.08}px)`;
+  if(!reduce&&y<innerHeight*1.2)par.style.transform=`translateY(${y*0.05}px)`;
+  fl.classList.toggle('show',y>innerHeight*.55);
   if(!reduce){const r=hist.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(innerHeight-r.top)/(innerHeight+r.height);sbg.style.setProperty('--py',((.5-p)*r.height*.08).toFixed(1)+'px')}}
   let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
   links.forEach((a,i)=>a.classList.toggle('cur',i===cur));
