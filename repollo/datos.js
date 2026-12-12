@@ -196,15 +196,12 @@ window.REPOLLO = {
 
   /* ---------- MENÚ DEL DÍA ----------
      Combos que se muestran arriba de todo, en la portada.
-     Mientras la lista esté vacía se ven espacios reservados.
+     Si la lista queda vacía ( menuDelDia: [] ), la sección no se muestra.
      Ejemplo:
      { id: "milanesas-pure", nombre: "Milanesas con puré", precio: 13400,
        foto: "assets/menus/milanesas-pure.jpg",
        contenido: [ { emoji: "🥩", texto: "Milanesas 1 kg" }, { emoji: "🥔", texto: "Papa 1 kg" } ] },  */
-  menuDelDia: [
-    { id: "tortilla", foto: "assets/menus/tortilla.jpg", nombre: "Tortilla de papas", precio: 5600,
-      contenido: ["6 huevos", "1 kg de papas", "½ cebolla"] }
-  ],
+  menuDelDia: [],
 
   /* ---------- OFERTAS ----------
      Si la lista queda vacía ( ofertas: [] ), la sección no se muestra.

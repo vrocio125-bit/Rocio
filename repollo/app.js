@@ -550,8 +550,9 @@ function iniciarRepollo() {
     var a = e.target.closest('[data-nav]');
     if (a) abrirCat(document.getElementById('cat-' + a.getAttribute('data-nav')), true);
   });
-  // Menú del día en la portada (espacios reservados si todavía no hay menús)
+  // Menú del día en la portada (si la lista está vacía, la sección no se muestra)
   var menus = D.menuDelDia || [];
+  if (!menus.length) $('#mini-bolsones').parentNode.hidden = true;
   $('#mini-bolsones').innerHTML = menus.length ? menus.map(function (m) {
     return '<a class="mini" href="#" data-menu="' + esc(m.id) + '">' +
       mediaHTML({ foto: m.foto || ('assets/menus/' + m.id), alt: m.nombre, icono: 'chef-hat', eager: true, sizes: '150px' }) +
