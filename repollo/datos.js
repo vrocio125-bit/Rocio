@@ -76,8 +76,8 @@ window.REPOLLO = {
      Copiá el video en assets/video/ con este nombre (.mp4).
      poster: imagen que se ve mientras carga (opcional).            */
   video: {
-    archivo: "assets/video/repollo.mp4",
-    poster: "assets/video/poster.jpg",
+    archivo: "",   // vacío = sin video (se oculta la sección)
+    poster: "",
     titulo: "Así trabajamos en Repollo"
   },
 
