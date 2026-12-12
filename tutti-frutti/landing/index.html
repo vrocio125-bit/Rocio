@@ -80,7 +80,7 @@ nav a:hover::after,nav a.cur::after{transform:scaleX(1)}
 .seal::before{content:"";position:absolute;inset:4%;border-radius:50%;background:var(--ama);box-shadow:0 18px 30px -18px #0007}
 .seal img{position:relative;width:44%}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:860px){.hero .in{grid-template-columns:1fr}.arch{width:min(86%,430px);margin-top:10px}.seal{left:-7%}.hour{right:-6%}}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr;gap:18px}.hero h1{margin-bottom:0}.arch{width:min(86%,430px);margin-top:0}.seal{left:-7%}.hour{right:-6%}}
 /* cinta */
 .tape{background:var(--ver);color:var(--amas);overflow:hidden;padding:14px 0;transform:rotate(-1.2deg);margin:12px -2% 0;width:104%}
 .tape div{display:flex;gap:40px;width:max-content;animation:tape 36s linear infinite;font-family:"Caveat Brush",cursive;font-size:27px;white-space:nowrap;line-height:1.2}
@@ -191,12 +191,6 @@ footer a{color:var(--ama);font-weight:700}
     <div>
       <span class="hand rv">frutas y verduras en La Calera</span>
       <h1 class="rv" style="--d:.1s">Ayudamos a las familias a <em>alimentarse mejor</em></h1>
-      <p class="lead rv" style="--d:.2s">Frutas, verduras y huevos frescos en Saúl Moyano 133. Pedí por WhatsApp y te lo llevamos a casa.</p>
-      <div class="cta rv" style="--d:.3s">
-        <a class="btn wa" data-wa="pedido" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico"/></svg>Pedir por WhatsApp</a>
-        <a class="btn ghost" href="#local">Dónde estamos</a>
-      </div>
-      <div class="chips rv" style="--d:.4s"><span>Envíos a domicilio</span><span>Todos los medios de pago</span></div>
     </div>
     <div class="arch rv z" style="--d:.15s">
       <div class="blob"></div>
