@@ -9,9 +9,16 @@
 Copia exacta de lo que está publicado (12/12/2026). Es una versión ya compilada (React): para cambiar textos hay que editar el artefacto y volver a publicar, no estos archivos.
 Para volver a subirla a Netlify: desplegar la carpeta `landing/` completa en el sitio de arriba.
 
+## Carpeta `flyers/`
+- **`diseño/`**: los 3 flyers del diseño "Flyers Tutti Frutti" (https://claude.ai/artifact/8RR3aR6gLSrZ6mfmLoKsYR), listos para usar en PNG:
+  - `estado-whatsapp.png`: 1080 × 1920, para estados e historias.
+  - `post-bolsones.png`: 1080 × 1350, para el feed.
+  - `volante-a4.png`: 794 × 1123, volante A4 para imprimir (para imprenta conviene exportarlo en alta desde el diseño).
+  - Cada uno tiene también su `.html` editable, que usa las fotos de `imagenes/`.
+- **`redes/`**: la galería "Tutti Frutti · Flyers" (https://claude.ai/artifact/4u9xdsYNFNinpCkgQEbnya): 5 flyers (te esperamos, envíos, jugos, frescura, marca), cada uno en publicación 4:5 y estado 9:16. Las imágenes de `prev/` son vistas previas en webp, no los originales en tamaño completo.
+
 ## Otros artefactos
 - Propuesta de branding 2.0: https://claude.ai/artifact/PsjpAdbXcuQ4skiTbceRxS
 - Manual de marca: https://claude.ai/artifact/Up22fUde5fGCPn1eCACfQE
 - Tipografías: https://claude.ai/artifact/6VP6CBzSiNC9FuzHzxrPkH
-- Flyers: https://claude.ai/artifact/8RR3aR6gLSrZ6mfmLoKsYR
 - Plano del local: https://claude.ai/artifact/N6vhWVkgghek9gWLqknz9f
