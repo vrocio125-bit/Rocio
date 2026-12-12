@@ -56,36 +56,32 @@ nav a:hover::after,nav a.cur::after{transform:scaleX(1)}
 @media(max-width:1120px){nav{display:none}}
 @media(max-width:480px){.bar .btn span{display:none}.bar .btn{padding:8px 12px;min-width:44px}}
 /* hero */
-.hero{padding-top:clamp(20px,4vw,48px);overflow:hidden}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
-.hero .hand{font-size:clamp(26px,3vw,34px);margin-bottom:12px}
-.hero h1{font-size:clamp(46px,6.4vw,82px)}
-.hero h1 em{font-style:normal;color:var(--nar)}
-.hero .lead{font-size:clamp(18px,1.6vw,20px)}
+.hero{position:relative;overflow:hidden;isolation:isolate;min-height:min(calc(100svh - 72px),860px);display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(36px,7vw,90px);padding-bottom:clamp(28px,4vw,48px);background:#3b78c9}
+.hbg{position:absolute;inset:0;z-index:-2}
+.hbg img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:50% 46%;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,35,60,.38) 0%,rgba(10,35,60,.12) 38%,rgba(0,0,0,0) 60%,rgba(20,45,15,.35) 100%)}
+.hero .in{width:100%}
+.hero .hand{font-size:clamp(26px,3vw,34px);margin-bottom:10px;color:var(--ama);text-shadow:0 2px 14px #0005}
+.hero h1{font-size:clamp(46px,6.4vw,86px);color:#fff;max-width:13ch;text-shadow:0 4px 30px #0a233c66;margin:0}
+.hero h1 em{font-style:normal;color:var(--ama)}
+.hero .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 26px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:99px;font-weight:700;font-size:14.5px;color:var(--ver)}
-.chips span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--nar)}
-.arch{position:relative;justify-self:center;width:min(100%,470px)}
-.blob{position:absolute;inset:8% -10% -6% 6%;background:var(--amas);border-radius:48% 52% 44% 56%/56% 44% 56% 44%;z-index:0;animation:morph 14s ease-in-out infinite}
-@keyframes morph{50%{border-radius:56% 44% 52% 48%/44% 56% 44% 56%}}
-.frame{position:relative;z-index:1;border-radius:999px 999px 36px 36px;overflow:hidden;aspect-ratio:4/5.2;box-shadow:0 40px 70px -40px #1F4D1799}
-.frame img{width:100%;height:116%;object-fit:cover;object-position:50% 60%;will-change:transform}
-.hour{position:absolute;z-index:2;right:-5%;top:18%;background:#fff;border-radius:20px;padding:12px 18px;box-shadow:0 20px 40px -24px #1F4D1799;font-weight:700;color:var(--ver);line-height:1.35;font-size:15px;animation:float 6s ease-in-out infinite}
+.hour{background:rgba(255,253,247,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:20px;padding:12px 18px;box-shadow:0 20px 40px -24px #0008;font-weight:700;color:var(--ver);line-height:1.35;font-size:15px;animation:float 6s ease-in-out infinite}
 .hour small{display:block;color:var(--nar);font-weight:800;font-size:12.5px}
-@keyframes float{50%{transform:translateY(-10px)}}
-.seal{position:absolute;z-index:2;left:-8%;bottom:-6%;width:clamp(128px,15vw,168px);aspect-ratio:1;display:grid;place-items:center}
+@keyframes float{50%{transform:translateY(-8px)}}
+.seal{position:relative;flex:none;width:clamp(112px,12vw,150px);aspect-ratio:1;display:grid;place-items:center}
 .seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 24s linear infinite}
 .seal text{font:800 10.5px Nunito,sans-serif;letter-spacing:2.1px;fill:var(--ver)}
 .seal::before{content:"";position:absolute;inset:4%;border-radius:50%;background:var(--ama);box-shadow:0 18px 30px -18px #0007}
 .seal img{position:relative;width:44%}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:860px){.hero .in{grid-template-columns:1fr;gap:18px}.hero h1{margin-bottom:0}.arch{width:min(86%,430px);margin-top:0}.seal{left:-7%}.hour{right:-6%}}
+@media(min-width:861px){.hero::after{background:linear-gradient(90deg,rgba(10,30,15,.7) 0%,rgba(10,30,15,.42) 42%,rgba(0,0,0,0) 68%),linear-gradient(180deg,rgba(0,0,0,0) 70%,rgba(20,45,15,.35) 100%)}}
+@media(max-width:860px){.hbg img{object-position:50% 72%}.hero .foot{justify-content:flex-start;align-items:center}.hero .foot .seal{order:-1}}
 /* cinta */
-.tape{background:var(--ver);color:var(--amas);overflow:hidden;padding:14px 0;transform:rotate(-1.2deg);margin:12px -2% 0;width:104%}
-.tape div{display:flex;gap:40px;width:max-content;animation:tape 36s linear infinite;font-family:"Caveat Brush",cursive;font-size:27px;white-space:nowrap;line-height:1.2}
-.tape span{display:inline-flex;align-items:center;gap:40px}
-.tape span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ama)}
+.tape{background:var(--ver);color:var(--amas);overflow:hidden;padding:5px 0}
+.tape div{display:flex;gap:26px;width:max-content;animation:tape 40s linear infinite;font-family:"Caveat Brush",cursive;font-size:19px;white-space:nowrap;line-height:1.3}
+.tape span{display:inline-flex;align-items:center;gap:26px}
+.tape span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--ama)}
 @keyframes tape{to{transform:translateX(-50%)}}
 /* productos */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px;margin-top:36px}
@@ -191,19 +187,16 @@ footer a{color:var(--ama);font-weight:700}
 
 <main id="inicio">
 <section class="band hero">
+  <div class="hbg"><img id="par" src="img/fachada.webp" alt="Fachada amarilla de Tutti Frutti en Saúl Moyano 133, con palmeras y cielo azul"></div>
   <div class="in">
-    <div>
-      <span class="hand rv">frutas y verduras en La Calera</span>
-      <h1 class="rv" style="--d:.1s">Ayudamos a las familias a <em>alimentarse mejor</em></h1>
-    </div>
-    <div class="arch rv z" style="--d:.15s">
-      <div class="blob"></div>
-      <div class="frame"><img id="par" src="img/fachada.webp" alt="Fachada amarilla de Tutti Frutti en Saúl Moyano 133, con palmeras y cielo azul"></div>
-      <div class="hour"><small>Horario</small>8:30 a 13:30<br>17:30 a 21:30</div>
-      <div class="seal" aria-hidden="true">
-        <svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#c">ENVÍOS A DOMICILIO · TODOS LOS MEDIOS DE PAGO ·</textPath></text></svg>
-        <img src="img/logo.webp" alt="">
-      </div>
+    <span class="hand rv">frutas y verduras en La Calera</span>
+    <h1 class="rv" style="--d:.1s">Ayudamos a las familias a <em>alimentarse mejor</em></h1>
+  </div>
+  <div class="in foot rv" style="--d:.25s">
+    <div class="hour"><small>Horario</small>8:30 a 13:30<br>17:30 a 21:30</div>
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#c">ENVÍOS A DOMICILIO · TODOS LOS MEDIOS DE PAGO ·</textPath></text></svg>
+      <img src="img/logo.webp" alt="">
     </div>
   </div>
 </section>
@@ -364,7 +357,7 @@ const onScroll=()=>{
   const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
   head.classList.toggle('on',y>10);
   prog.style.transform=`scaleX(${h>0?y/h:0})`;
-  if(!reduce&&y<innerHeight*1.2)par.style.transform=`translateY(${-y*0.1}px)`;
+  if(!reduce&&y<innerHeight*1.2)par.style.transform=`translateY(${y*0.08}px)`;
   if(!reduce){const r=hist.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(innerHeight-r.top)/(innerHeight+r.height);sbg.style.setProperty('--py',((.5-p)*r.height*.16).toFixed(1)+'px')}}
   let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
   links.forEach((a,i)=>a.classList.toggle('cur',i===cur));
