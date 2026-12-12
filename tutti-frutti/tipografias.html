@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutti Frutti · Tipografías</title>
+<meta name="claude:search" content="Comparador de combinaciones tipográficas para la marca de una frutería y verdulería. Se elige una de seis parejas de fuentes y se ve aplicada en vivo sobre un flyer, un estado de WhatsApp y el nombre con su frase. Fondo naranja con tarjetas de muestra, como un muestrario de fuentes o font pairing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@400;600&family=Baloo+2:wght@600;800&family=Bebas+Neue&family=Caveat+Brush&family=Caveat:wght@700&family=DM+Sans:wght@400;600&family=DM+Serif+Display&family=Kalam:wght@700&family=Lilita+One&family=Montserrat:wght@400;600;700&family=Nunito:wght@400;700;800&family=Patrick+Hand&family=Permanent+Marker&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--nar:#FE7E04;--prof:#1F4D17;--lim:#F3BE0A;--crema:#FFF6E5;
+--bg:light-dark(#FFFBF3,#13200F);--ink:light-dark(#1B2414,#F6F1E4);--sub:light-dark(#4D5A42,#C3CCB4);--card:light-dark(#fff,#1C2C17);--line:light-dark(#EADFC9,#2E4326);
+--h:Anton,Impact,sans-serif;--hw:400;--ht:uppercase;--hs:1;--hl:0px;--b:Nunito,system-ui,sans-serif;--a:"Caveat Brush",cursive}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .35em}
+h2{font-size:clamp(32px,5vw,48px)}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--nar);color:#fff}
+.top h1{font-size:clamp(38px,6vw,64px)}
+.top p{font-size:18px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.pick button{font:700 15px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.pick button[aria-pressed=true]{background:#fff;color:var(--prof)}
+.pick button:focus-visible{outline:3px solid var(--lim);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.7fr);gap:22px;align-items:end}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.spec{grid-column:1/-1;order:-1}}
+@media(max-width:560px){.stage{grid-template-columns:1fr}}
+.H{font-family:var(--h);font-weight:var(--hw);text-transform:var(--ht);letter-spacing:var(--hl);line-height:.98;margin:0}
+.B{font-family:var(--b)}
+.A{font-family:var(--a);line-height:1.1}
+.spec{background:var(--crema);color:var(--prof);border-radius:20px;padding:24px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.spec .row{display:flex;align-items:center;gap:14px}
+.spec img{width:72px;height:72px;border-radius:50%;background:#fff;flex:none}
+.spec .H{font-size:calc(46px*var(--hs))}
+.spec .B{font-size:18px;color:#3c4a33}
+.spec .A{font-size:30px;color:var(--nar)}
+.fly{aspect-ratio:4/5;border-radius:16px;overflow:hidden;position:relative;color:#fff;box-shadow:0 20px 40px -20px #0008}
+.st{aspect-ratio:9/16;border-radius:26px;overflow:hidden;position:relative;color:#fff;border:7px solid #111;box-shadow:0 20px 40px -20px #0008;max-width:300px;width:100%;justify-self:center}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mk{position:absolute;border-radius:50%;background:#fff}
+.price{display:inline-block;background:var(--lim);color:var(--prof);padding:5px 14px 3px;border-radius:12px;transform:rotate(-3deg)}
+.foot{position:absolute;left:0;right:0;bottom:0;background:var(--prof);padding:10px 14px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cap{font-size:14px;margin-top:8px;opacity:.9}
+.why{background:var(--prof);color:#fff;border-radius:16px;padding:16px 20px;margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.why b{color:var(--lim)}
+@media(max-width:640px){.why{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card.on{border:3px solid var(--nar)}
+.card .tag{font:800 14px Nunito,sans-serif;color:var(--nar)}
+.card .H{font-size:calc(40px*var(--s))}
+.card .fam{font-size:14px;color:var(--sub)}
+.card button{margin-top:auto;align-self:flex-start;font:700 15px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid var(--nar);background:transparent;color:inherit;cursor:pointer}
+.card button:focus-visible{outline:3px solid var(--lim)}
+.rec{background:var(--lim);color:#2a2400}
+.rec h2{color:var(--prof)}
+.note{font-size:14px;color:var(--sub)}
+</style>
+</head>
+<body>
+
+<section class="band top"><div class="in">
+  <h1>Elegí la tipografía de Tutti Frutti</h1>
+  <p>Seis combinaciones aplicadas a piezas reales: el nombre con la frase, un flyer y un estado de WhatsApp. Tocá cada opción y compará.</p>
+  <div class="pick" id="pick" role="group" aria-label="Opciones de tipografía"></div>
+
+  <div class="stage">
+    <div class="spec">
+      <div class="row"><img src="brand/logo.webp" alt="Logo Tutti Frutti"><p class="H">Tutti Frutti</p></div>
+      <p class="A" style="margin:0">frutas y verduras</p>
+      <p class="B" style="margin:0">Ayudamos a las familias a alimentarse mejor.</p>
+      <p class="B" style="margin:0;font-size:15px">Envíos a domicilio · WhatsApp 351 819-7542</p>
+    </div>
+
+    <div>
+      <div class="fly">
+        <img class="ph" src="img/interior.jpg" alt="Góndola del local con frutas y verduras" style="height:60%;object-position:50% 45%">
+        <img class="mk" src="brand/logo.webp" alt="" style="top:14px;right:14px;width:64px;height:64px">
+        <div style="position:absolute;left:0;right:0;bottom:0;height:46%;background:var(--nar);padding:16px 18px 50px">
+          <p class="A" style="margin:0;font-size:26px">te lo llevamos a casa</p>
+          <p class="H" style="font-size:calc(40px*var(--hs))">Frutas y verduras frescas</p>
+          <span class="price H" style="font-size:calc(22px*var(--hs));margin-top:8px">Envíos a domicilio</span>
+        </div>
+        <div class="foot B"><span>WhatsApp 351 819-7542</span><span>@tuttifruttilacalera</span></div>
+      </div>
+      <p class="cap">Flyer 4:5 · foto real del local</p>
+    </div>
+
+    <div style="display:grid;justify-items:center">
+      <div class="st">
+        <img class="ph" src="img/entrada.jpg" alt="Entrada del local con cajones de frutas">
+        <div style="position:absolute;top:22px;left:14px"><span class="A" style="background:var(--nar);padding:2px 12px;border-radius:10px;font-size:24px">llegó hoy</span></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#000c 35%);padding:70px 14px 18px">
+          <p class="H" style="font-size:calc(34px*var(--hs))">Todo fresco para tu semana</p>
+          <p class="B" style="margin:8px 0 0;font-weight:700;font-size:14px">Respondé este estado y te lo llevamos</p>
+        </div>
+      </div>
+      <p class="cap">Estado de WhatsApp 9:16</p>
+    </div>
+  </div>
+
+  <div class="why B" id="why"></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Las seis, lado a lado</h2>
+  <p class="note">Todas son gratis en Google Fonts y se pueden usar en Canva, en la web y para imprimir.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band rec"><div class="in">
+  <h2>Mi recomendación: opción B, «Fachada alegre»</h2>
+  <p>Lilita One es gruesa y redondeada, como las letras del cartel de la fachada, y se lee perfecto en un estado chiquito. Nunito acompaña con un tono cálido que va con «ayudamos a las familias a alimentarse mejor». Si preferís seguir con el estilo de los posteos que ya tienen («UN JUGO»), la opción A es la alternativa más segura.</p>
+  <p style="margin:0">Tip: usar siempre la misma combinación en todas las piezas pesa más que cuál se elija.</p>
+</div></section>
+
+<script>
+{
+const O=[
+ {k:'A',n:'Mercado',h:'Anton',hf:'Anton,Impact,sans-serif',hw:400,ht:'uppercase',hs:1,hl:'0px',b:'Nunito',bf:'Nunito,sans-serif',a:'Caveat Brush',af:'"Caveat Brush",cursive',
+  pro:'Alto impacto, ocupa poco ancho, entran títulos largos. Es la que ya usan en sus posteos.',con:'Algo seria y genérica: la usan muchas marcas.',ideal:'Ofertas y precios grandes.'},
+ {k:'B',n:'Fachada alegre',h:'Lilita One',hf:'"Lilita One",sans-serif',hw:400,ht:'none',hs:1,hl:'0px',b:'Nunito',bf:'Nunito,sans-serif',a:'Caveat Brush',af:'"Caveat Brush",cursive',
+  pro:'Redondeada y gruesa como el cartel de la fachada. Simpática, familiar y muy legible en el celular.',con:'Más ancha: títulos de pocas palabras.',ideal:'Estados, flyers y la landing.'},
+ {k:'C',n:'Familiar',h:'Baloo 2',hf:'"Baloo 2",sans-serif',hw:800,ht:'none',hs:1.02,hl:'0px',b:'Quicksand',bf:'Quicksand,sans-serif',a:'Patrick Hand',af:'"Patrick Hand",cursive',
+  pro:'Suave y cercana, transmite cuidado y hogar. Muy alineada con la frase de marca.',con:'Menos fuerza para gritar una oferta.',ideal:'Contenido de familia, tips y recetas.'},
+ {k:'D',n:'Góndola moderna',h:'Archivo Black',hf:'"Archivo Black",sans-serif',hw:400,ht:'uppercase',hs:.82,hl:'-0.5px',b:'Archivo',bf:'Archivo,sans-serif',a:'Permanent Marker',af:'"Permanent Marker",cursive',
+  pro:'Sólida y actual, aspecto de mercado moderno y ordenado.',con:'Más fría; necesita mucho color alrededor.',ideal:'Cartelería del local y precios.'},
+ {k:'E',n:'Saludable',h:'DM Serif Display',hf:'"DM Serif Display",serif',hw:400,ht:'none',hs:.98,hl:'0px',b:'DM Sans',bf:'"DM Sans",sans-serif',a:'Caveat',af:'Caveat,cursive',
+  pro:'Elegante y natural, sube la percepción de calidad. Ideal para jugos.',con:'Se aleja del perfil de barrio y de la fachada.',ideal:'Línea de jugos y productos premium.'},
+ {k:'F',n:'Pizarra de oferta',h:'Bebas Neue',hf:'"Bebas Neue",sans-serif',hw:400,ht:'uppercase',hs:1.12,hl:'1px',b:'Montserrat',bf:'Montserrat,sans-serif',a:'Kalam',af:'Kalam,cursive',
+  pro:'Limpia y directa, con letra de pizarra para el toque artesanal.',con:'Fina en tamaños chicos; pierde fuerza en estados.',ideal:'Precios del día y menús de jugos.'}];
+const root=document.documentElement.style,pick=document.getElementById('pick'),grid=document.getElementById('grid'),why=document.getElementById('why');
+pick.innerHTML=O.map(o=>`<button type="button" id="op-${o.k}" data-k="${o.k}">${o.k} · ${o.n}</button>`).join('');
+const q=x=>String(x).replace(/"/g,"'");
+grid.innerHTML=O.map(o=>`<article class="card" id="card-${o.k}" style="--s:${o.hs}">
+ <span class="tag">Opción ${o.k} · ${o.n}</span>
+ <p class="H" style="font-family:${q(o.hf)};font-weight:${o.hw};text-transform:${o.ht};letter-spacing:${o.hl}">Tutti Frutti</p>
+ <p style="margin:0;font-family:${q(o.af)};font-size:26px;color:var(--nar);line-height:1.1">llegó la frutilla</p>
+ <p style="margin:0;font-family:${q(o.bf)};font-size:17px">Ayudamos a las familias a alimentarse mejor. Envíos a domicilio.</p>
+ <p class="fam">Títulos: ${o.h} · Textos: ${o.b} · Acento: ${o.a}</p>
+ <p style="margin:0;font-size:15px"><b>A favor:</b> ${o.pro}<br><b>En contra:</b> ${o.con}<br><b>Ideal para:</b> ${o.ideal}</p>
+ <button type="button" data-k="${o.k}">Ver en las piezas</button></article>`).join('');
+function set(k){
+ const o=O.find(x=>x.k===k)||O[1];
+ root.setProperty('--h',o.hf);root.setProperty('--hw',o.hw);root.setProperty('--ht',o.ht);root.setProperty('--hs',o.hs);root.setProperty('--hl',o.hl);root.setProperty('--b',o.bf);root.setProperty('--a',o.af);
+ pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===o.k));
+ grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.id==='card-'+o.k));
+ why.innerHTML=`<div><b>Opción ${o.k} · ${o.n}</b><br>Títulos ${o.h} · Textos ${o.b} · Acento ${o.a}</div><div>${o.pro} <b>Ideal para:</b> ${o.ideal}</div>`;
+ try{localStorage.setItem('tf-font',o.k)}catch(e){}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;set(b.dataset.k);if(b.closest('.card'))window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+let saved='B';try{saved=localStorage.getItem('tf-font')||'B'}catch(e){}
+set(saved);
+}
+</script>
+</body>
+</html>
