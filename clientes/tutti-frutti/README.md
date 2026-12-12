@@ -19,6 +19,7 @@ Para volver a subirla a Netlify: desplegar la carpeta `landing/` completa en el 
 
 ## Carpeta `video/`
 - **`tutti-frutti-recorrido.mp4`**: video vertical 1080 × 1920 de 43 segundos, para estados de WhatsApp. Intro ("Tutti Frutti ya tiene su página web"), recorrido por la página con carteles y cierre con el link y el WhatsApp. Sin música.
+- **`tutti-frutti-grabacion-pantalla.mp4`**: misma intro y cierre, pero el recorrido parece una grabación de pantalla del celular (barra con la hora y el link, deslizamientos con el dedo, menú abierto, toque en «Hacé tu pedido»), sin carteles. 37 segundos.
 - `fuente/`: los scripts con los que se generó (Playwright + ffmpeg), por si hay que rehacerlo cuando cambie la página. Esperan la landing servida en localhost:8765 y la carpeta de trabajo en localhost:8766.
 
 ## Otros artefactos
