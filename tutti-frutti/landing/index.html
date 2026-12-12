@@ -99,19 +99,21 @@ nav a:hover::after,nav a.cur::after{transform:scaleX(1)}
 .today{margin-top:30px;background:var(--amas);border-radius:28px;padding:22px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .today p{margin:0;font-family:Fraunces,serif;font-size:22px;font-weight:600;color:var(--ver);max-width:none}
 /* historia */
-.story{background:var(--ver);overflow:hidden;isolation:isolate;padding-block:clamp(110px,13vw,180px)}
-.sbg{position:absolute;inset:0;z-index:-2}
-.sbg img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;object-position:50% 62%;transform:translateY(var(--py,0px));will-change:transform}
-.story::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,248,238,.55),rgba(255,248,238,.35))}
+.story{background:var(--vers);overflow:hidden;isolation:isolate;padding-block:clamp(110px,13vw,170px)}
 .story .wave{position:absolute;left:0;right:0;margin:0;z-index:1}
 .story .wt{top:-1px}.story .wb{bottom:-1px}
-.story .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:center}
-.pics{position:relative}
-.pics .main{border-radius:32px;overflow:hidden;transform:rotate(-2deg);border:6px solid #fff;box-shadow:0 40px 70px -30px #0d2609cc}
-.pics .main img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
-.copy{background:rgba(255,248,238,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:32px;padding:clamp(26px,4vw,48px);box-shadow:0 40px 80px -40px #0d2609aa}
-.story .hand{font-size:clamp(28px,3.4vw,38px);margin-bottom:8px}
-@media(max-width:860px){.story .in{grid-template-columns:1fr}.pics{max-width:330px;margin-inline:auto}.sbg img{object-position:50% 68%}}
+.story .deco{position:absolute;border-radius:48% 52% 44% 56%/56% 44% 56% 44%;z-index:-1}
+.story .in{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,7vw,96px);align-items:center}
+.pics{position:relative;padding:0 14% 16% 0}
+.pics .main{border-radius:40px;overflow:hidden;box-shadow:0 40px 70px -40px #1F4D2E80}
+.pics .main img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
+.pics .mini{position:absolute;right:0;bottom:0;width:46%;border-radius:28px;overflow:hidden;border:7px solid var(--crema);rotate:4deg;translate:0 var(--py,0px);box-shadow:0 30px 50px -28px #1F4D2E99}
+.pics .mini img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 64%}
+.pics .tag{position:absolute;left:-14px;bottom:24%;background:var(--crema);border-radius:99px;padding:10px 18px;font-weight:700;font-size:14.5px;color:var(--ver);box-shadow:0 16px 30px -18px #1F4D2E80;rotate:-4deg}
+.story .hand{font-size:clamp(28px,3.2vw,36px);margin-bottom:8px}
+.story .facts{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 28px}
+.story .facts span{background:#fff;border-radius:99px;padding:8px 16px;font-weight:600;font-size:15px;color:var(--ver)}
+@media(max-width:860px){.story .in{grid-template-columns:1fr}.pics{max-width:400px;margin-inline:auto;width:100%}}
 /* como pedir */
 .how{background:var(--amas)}
 .how .center{text-align:center}
@@ -213,8 +215,8 @@ footer a{color:var(--ama);font-weight:700}
     <h2 class="rv">Todo para tu semana, <em>en un solo lugar</em></h2>
     <p class="lead rv">Lo que hay cambia según la temporada. Si querés saber qué llegó hoy, preguntanos.</p>
     <div class="cards">
-      <article class="card rv"><div class="im"><img src="img/frutillas.webp" alt="Cajón de frutillas" loading="lazy"></div><div class="t"><h3>🍓 Frutas</h3><p>De estación y de todos los días: cítricos, manzanas, bananas, frutillas y más.</p></div></article>
-      <article class="card rv" style="--d:.12s"><div class="im"><img src="img/tomates.webp" alt="Tomates en rama" loading="lazy"></div><div class="t"><h3>🥬 Verduras</h3><p>Hojas verdes, tomates, papas, zapallos y todo lo que necesitás para cocinar.</p></div></article>
+      <article class="card rv"><div class="im"><img src="img/frutas.webp" alt="Góndola del local con naranjas, manzanas y bananas" loading="lazy"></div><div class="t"><h3>🍓 Frutas</h3><p>De estación y de todos los días: cítricos, manzanas, bananas, frutillas y más.</p></div></article>
+      <article class="card rv" style="--d:.12s"><div class="im"><img src="img/verduras.webp" alt="Góndola del local con batatas y zapallos" loading="lazy"></div><div class="t"><h3>🥬 Verduras</h3><p>Hojas verdes, tomates, papas, zapallos y todo lo que necesitás para cocinar.</p></div></article>
       <article class="card rv" style="--d:.24s"><div class="im"><img src="img/huevos.webp" alt="Cajones de huevos" loading="lazy"></div><div class="t"><h3>🥚 Huevos</h3><p>Frescos, para que nunca falten en casa.</p></div></article>
     </div>
     <div class="today rv">
@@ -225,18 +227,22 @@ footer a{color:var(--ama);font-weight:700}
 </section>
 
 <section class="band story" id="historia">
-  <div class="sbg" aria-hidden="true"><img src="img/fachada.webp" alt="" loading="lazy"></div>
   <svg class="wave wt" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFF8EE" d="M0,48 C240,90 480,10 720,34 C960,58 1200,86 1440,40 L1440,0 L0,0 Z"/></svg>
+  <div class="deco" aria-hidden="true" style="width:420px;height:420px;left:-140px;top:12%;background:var(--sal)"></div>
+  <div class="deco" aria-hidden="true" style="width:300px;height:300px;right:-90px;bottom:10%;background:#FFE07A66"></div>
   <div class="in">
     <div class="pics rv l">
       <div class="main"><img src="img/duena.webp" alt="La dueña de Tutti Frutti con una taza, frente a la góndola de verduras" loading="lazy"></div>
+      <div class="mini"><img src="img/fachada.webp" alt="Fachada amarilla del local en Saúl Moyano 133" loading="lazy"></div>
+      <span class="tag">👋 ¡Hola, vecino!</span>
     </div>
-    <div class="copy">
-      <span class="hand rv">detrás de cada compra hay una historia</span>
+    <div>
+      <span class="hand rv">conocé a quien te atiende</span>
       <h2 class="rv" style="--d:.1s">En pleno centro de La&nbsp;Calera, <em>atendido por su dueña</em></h2>
       <p class="lead rv" style="--d:.2s">En Tutti Frutti la mercadería está a la vista, ordenada y con color. Venís, elegís, y si tenés dudas te recomendamos qué está mejor hoy.</p>
       <p class="rv" style="--d:.28s;color:var(--sub)">Y si no podés venir, te lo llevamos. Porque comer rico y sano tiene que ser fácil para toda la familia.</p>
-      <div class="cta rv" style="--d:.36s;margin-bottom:0"><a class="btn ghost" href="https://www.instagram.com/tuttifruttilacalera/" target="_blank" rel="noopener">📸 Seguinos en Instagram</a></div>
+      <div class="facts rv" style="--d:.34s"><span>🧺 Atención personalizada</span><span>🌱 Fresco todos los días</span><span>🛵 Envíos a domicilio</span></div>
+      <div class="rv" style="--d:.4s"><a class="btn ghost" href="https://www.instagram.com/tuttifruttilacalera/" target="_blank" rel="noopener">📸 Seguinos en Instagram</a></div>
     </div>
   </div>
   <svg class="wave wb" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFEDE0" d="M0,40 C260,80 520,0 760,30 C1000,60 1220,74 1440,30 L1440,80 L0,80 Z"/></svg>
@@ -354,7 +360,7 @@ if('IntersectionObserver' in window&&!reduce){
 const steps=document.getElementById('steps');
 if(!reduce&&'IntersectionObserver' in window){steps.style.setProperty('--p',0);const so=new IntersectionObserver(es=>{if(es[0].isIntersecting){steps.style.setProperty('--p',1);so.disconnect()}},{threshold:.4});so.observe(steps)}
 
-const head=document.getElementById('top'),prog=document.getElementById('prog'),par=document.getElementById('par'),hist=document.getElementById('historia'),sbg=hist.querySelector('.sbg img');
+const head=document.getElementById('top'),prog=document.getElementById('prog'),par=document.getElementById('par'),hist=document.getElementById('historia'),sbg=hist.querySelector('.pics .mini');
 const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 let tick=false;
 const onScroll=()=>{
@@ -362,7 +368,7 @@ const onScroll=()=>{
   head.classList.toggle('on',y>10);
   prog.style.transform=`scaleX(${h>0?y/h:0})`;
   if(!reduce&&y<innerHeight*1.2)par.style.transform=`translateY(${y*0.08}px)`;
-  if(!reduce){const r=hist.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(innerHeight-r.top)/(innerHeight+r.height);sbg.style.setProperty('--py',((.5-p)*r.height*.16).toFixed(1)+'px')}}
+  if(!reduce){const r=hist.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(innerHeight-r.top)/(innerHeight+r.height);sbg.style.setProperty('--py',((.5-p)*r.height*.08).toFixed(1)+'px')}}
   let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
   links.forEach((a,i)=>a.classList.toggle('cur',i===cur));
   tick=false;
