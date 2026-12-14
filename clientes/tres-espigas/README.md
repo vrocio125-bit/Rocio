@@ -17,14 +17,23 @@
 - Sin dominio; email Gmail u otro. Plazo deseado: 2 o 3 meses.
 - Pendiente de su lado: historia del negocio, zonas de envío.
 
-## Presupuesto armado (14/12/2026) — ver `entregables/`
-- Impulso $750.000 + Mercado Pago $90.000 + Dominio $40.000 + 2 sesiones de fotos (20 fotos + 2 videos) $140.000 (antes $240.000) = **$1.020.000** · 40/30/30 ($408.000 / $306.000 / $306.000).
-- Beneficios: primer mes del abono sin cargo, video de la página, mensaje de bienvenida para WhatsApp, 30 días de ajustes, pago en 3 partes.
-- Abono Básico $150.000/mes: actualización de precios, 5 productos nuevos (extra $15.000), 20 fotos mejoradas (extra $3.000), promos del mes, soporte 24 h hábiles, hosting.
-- Instagram opcional (con redes el mantenimiento baja a $120.000): Esencial $180.000 (total $300.000/mes) · Crecimiento $330.000 con respuesta de mensajes (total $450.000/mes). Anuncios más adelante: $60.000/mes + inversión en Meta.
-- Entrega 2 a 4 semanas desde las fotos y la lista de precios · Factura C · válido 15 días.
+## Presupuestos (14/12/2026) — ver `entregables/`
+Quieren arrancar por las redes; la página con catálogo queda para una segunda etapa.
+
+**1. Redes (ahora):** Plan Crecimiento **$380.000/mes, contrato por 3 meses** (total $1.140.000), se paga al comienzo de cada mes.
+- 12 publicaciones, 4 reels y 16 historias por mes · 2 visitas al local (solo manos y productos) · plan de contenido · respuesta de mensajes · informe mensual.
+- Beneficios: puesta a punto del perfil, mensaje de bienvenida para WhatsApp, calendario de fechas especiales.
+- Opcional, aparte del contrato: gestión de campañas en Instagram y Facebook **$300.000/mes** + inversión en Meta aparte.
+- Arranque: primera semana. Necesito acceso a Instagram, logo y naranja exacto.
+
+**2. Página (segunda etapa):** Impulso $750.000 + Mercado Pago $90.000 + Dominio $40.000 + 2 sesiones de fotos $140.000 (antes $240.000) = **$1.020.000** · 40/30/30.
+- Beneficios: primer mes del abono sin cargo, video de la página, mensaje de bienvenida, 30 días de ajustes, pago en 3 partes.
+- Abono Básico $150.000/mes ($120.000 con redes activas). Entrega 2 a 4 semanas.
+
+Ambos: Factura C · válidos 15 días.
 
 ## Pendientes
 - [ ] Enviar el presupuesto y hacer seguimiento a los 2–3 días.
-- [ ] Al confirmar: 40%, logo, naranja exacto, lista de productos y precios, coordinar las sesiones de fotos.
+- [ ] Al confirmar redes: primer mes, acceso a Instagram, logo, naranja exacto, primera visita al local.
+- [ ] Más adelante, página: 40%, lista de productos y precios, sesiones de fotos.
 - [ ] Link de reseñas de Google (lo pasa Rocío).
