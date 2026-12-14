@@ -21,7 +21,9 @@
 Quieren arrancar por las redes; la página con catálogo queda para una segunda etapa.
 
 **1. Redes (ahora):** Plan Crecimiento **$380.000/mes, contrato por 3 meses** (total $1.140.000), se paga al comienzo de cada mes.
-- 12 publicaciones, 4 reels y 16 historias por mes · 2 visitas al local (solo manos y productos) · plan de contenido · respuesta de mensajes · informe mensual.
+- 12 publicaciones, 4 reels y 16 historias por mes · 2 visitas al local (solo manos y productos), hasta 15 fotos editadas y tomas para 2 reels por visita (30 fotos y 4 reels por mes) · plan de contenido · informe mensual.
+- Fotos extra: sesión de 10 fotos + 1 video $70.000. Las fotos no usadas no se acumulan.
+- **No incluye** responder mensajes, consultas, precios ni pedidos (lo maneja la panadería).
 - Beneficios: puesta a punto del perfil (con link directo y gratis a WhatsApp en la descripción), mensaje de bienvenida para WhatsApp, calendario de fechas especiales.
 - Opcional, aparte del contrato: gestión de campañas en Instagram y Facebook **$300.000/mes** + inversión en Meta aparte.
 - Arranque: primera semana. Necesito acceso a Instagram, logo y naranja exacto.
