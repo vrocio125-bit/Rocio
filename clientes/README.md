@@ -10,6 +10,7 @@ Para trabajar en un cliente, abrí una conversación nueva y pedí: *"Leé la fi
 | [pastu](pastu/) | Pastú · Pastelería de autor | Cliente real | Página publicada |
 | [estudio-funes](estudio-funes/) | Estudio Funes · Contadora | Cliente real | Página publicada |
 | [tutti-frutti](tutti-frutti/) | Tutti Frutti · Frutas y verduras | Cliente real | Landing publicada (12/12/2026) |
+| [tres-espigas](tres-espigas/) | Panadería Tres Espigas | Propuesta | Presupuesto armado (14/12/2026) |
 | [terranova](terranova/) | Inmobiliaria Terranova | Propuesta | Presupuesto enviado (4/12/2026) |
 | [el-19-pescaderia](el-19-pescaderia/) | Pescadería El 19 | Propuesta | Propuesta armada |
 | [epico-consultora](epico-consultora/) | Épico Consultora | Propuesta de colaboración | Enviada ~1/12, recordatorio pendiente |
@@ -17,4 +18,4 @@ Para trabajar en un cliente, abrí una conversación nueva y pedí: *"Leé la fi
 | [rovlok](rovlok/) | ROVLOK (mi tienda) | Propio | — |
 | [otros](otros/) | Muestras y trabajos anteriores | Varios | — |
 
-> Terranova y El 19 son **propuestas no confirmadas**: no mostrarlas como trabajos reales sin su autorización.
+> Terranova, El 19 y Tres Espigas son **propuestas no confirmadas**: no mostrarlas como trabajos reales sin su autorización.
