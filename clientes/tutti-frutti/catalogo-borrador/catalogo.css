@@ -237,3 +237,16 @@ main#contenido { display: flex; flex-direction: column; }
 .tfc-bol.ver-todo .tfc-bol-cont li.extra { animation: tfc-aparece .35s ease both; }
 @keyframes tfc-aparece { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .tfc-prod-btn { padding-left: 16px; }
+
+/* ---------- Portada y espacios (pedido de Rocío 15/12) ---------- */
+#inicio .hero-in > p.mt-2 { display: none !important; }
+#inicio a[href="#bolsones"] { display: none !important; }
+#inicio .hero-in { padding-bottom: 12px !important; }
+#bolsones { padding-top: 32px !important; }
+@media (min-width: 900px) { #bolsones { padding-top: 72px !important; } #inicio .hero-in { padding-bottom: 48px !important; } }
+/* Cómo comprar: sin la foto del interior y con menos aire */
+#como-comprar figure img[src*="local-interior"] { display: none !important; }
+#como-comprar figure { grid-template-columns: 1fr !important; margin-top: 32px !important; }
+#como-comprar { padding-top: 40px !important; padding-bottom: 24px !important; }
+.tfc-o-duena { padding-top: 16px !important; }
+.tfc { padding-bottom: 32px; }
