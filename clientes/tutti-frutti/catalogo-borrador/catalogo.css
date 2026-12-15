@@ -199,3 +199,41 @@ body.tfc-con-pedido .aparece.fixed { opacity: 0 !important; pointer-events: none
 .tfc-stepper button { width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: #173f2b; cursor: pointer; }
 .tfc-stepper .tfc-ico { width: 16px; height: 16px; }
 .tfc-stepper output { min-width: 18px; text-align: center; font-weight: 700; }
+
+/* ---------- Orden de la página ---------- */
+main#contenido { display: flex; flex-direction: column; }
+.tfc-o-portada { order: 1; } .tfc-o-bolsones { order: 2; } .tfc-o-catalogo { order: 3; }
+.tfc-o-como { order: 4; } .tfc-o-duena { order: 5; } .tfc-o-cierre { order: 6; }
+.tfc-o-fotos { display: none !important; }
+/* Subtítulo de la portada más chico */
+#inicio p.font-mano { font-size: 1.35rem !important; line-height: 1.25 !important; margin-top: .5rem !important; }
+@media (min-width: 640px) { #inicio p.font-mano { font-size: 1.6rem !important; } }
+
+/* ---------- Cinta en la esquina de los bolsones ---------- */
+.tfc-bol { position: relative; }
+.tfc-cinta {
+  position: absolute; z-index: 3; top: 26px; right: -52px; width: 200px; padding: 7px 0; transform: rotate(38deg);
+  text-align: center; font-weight: 700; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; line-height: 1.1;
+  background: #173f2b; color: #fff; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .5);
+}
+.tfc-cinta.is-ahorro { background: #f26b00; }
+.tfc-antes { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; }
+.tfc-antes s { color: rgba(32, 37, 32, .5); font-weight: 600; font-size: 1.05rem; }
+.tfc-antes span { padding: 3px 9px; border-radius: 999px; background: #4e8b50; color: #fff; font-weight: 700; font-size: .82rem; }
+
+/* ---------- "Ver los productos" más visible ---------- */
+.tfc-bol-vermas {
+  align-self: stretch; justify-content: center; gap: 8px; min-height: 46px; margin-top: 12px;
+  background: #fff4cc; color: #173f2b; box-shadow: inset 0 0 0 1.5px #f2c94c; font-size: .95rem;
+  transition: background-color .2s, transform .15s;
+}
+.tfc-bol-vermas:active { transform: scale(.97); }
+.tfc-bol-vermas:hover { background: #f2c94c; }
+.tfc-vm-n { min-width: 28px; height: 24px; padding: 0 7px; display: inline-grid; place-items: center; border-radius: 999px; background: #f26b00; color: #fff; font-size: .78rem; }
+.tfc-bol-vermas .tfc-ico { animation: tfc-rebote 1.6s ease-in-out infinite; }
+.tfc-bol-vermas[aria-expanded="true"] .tfc-vm-n { display: none; }
+.tfc-bol-vermas[aria-expanded="true"] .tfc-ico { animation: none; }
+@keyframes tfc-rebote { 0%, 100% { translate: 0 -1px; } 50% { translate: 0 3px; } }
+.tfc-bol.ver-todo .tfc-bol-cont li.extra { animation: tfc-aparece .35s ease both; }
+@keyframes tfc-aparece { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.tfc-prod-btn { padding-left: 16px; }

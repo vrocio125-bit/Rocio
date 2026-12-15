@@ -22,17 +22,20 @@
 
   /* ---------- BOLSONES ----------
      precio: sin precio → muestra "Consultar por WhatsApp".
+     cinta: texto de la cinta en la esquina.
+     porSeparado: lo que sale comprar lo mismo suelto (con los precios del catálogo).
+                  Si es mayor que el precio, muestra el tachado y el % de ahorro.
      destacado: true → borde naranja.                              */
   var BOLSONES = [
-    { id: 'express', nombre: 'Bolsón Express', etiqueta: 'Rápido y práctico', foto: 'images/bolson-express.webp', precio: 10900,
+    { id: 'express', nombre: 'Bolsón Express', etiqueta: 'Rápido y práctico', foto: 'images/bolson-express.webp', precio: 10900, porSeparado: 14300, cinta: 'Ahorrás 24%',
       contenido: ['1 kg de papa', '1 kg de cebolla', '1 kg de tomate', '1 kg de zanahoria', '1 lechuguín', '½ docena de huevos'] },
-    { id: 'frutas-1', nombre: 'Bolsón Frutas N° 1', etiqueta: 'De temporada', foto: 'images/bolson-frutas.webp', precio: 11900,
+    { id: 'frutas-1', nombre: 'Bolsón Frutas N° 1', etiqueta: 'De temporada', foto: 'images/bolson-frutas.webp', precio: 11900, porSeparado: 14300, cinta: 'Ahorrás 17%',
       contenido: ['1 kg de banana', '1 kg de naranja', '1 kg de manzana', '1 kg de pera'] },
-    { id: 'frutas-2', nombre: 'Bolsón Frutas N° 2', etiqueta: 'Con frutillas', foto: 'images/bolson-frutas.webp', precio: 17900,
+    { id: 'frutas-2', nombre: 'Bolsón Frutas N° 2', etiqueta: 'De temporada', foto: 'images/bolson-frutas.webp', precio: 17900, cinta: 'Con frutillas',
       contenido: ['1 kg de naranja', '1 kg de banana', '1 kg de manzana', '½ kg de frutilla'] },
-    { id: 'frutas-3', nombre: 'Bolsón Frutas N° 3', etiqueta: 'El más frutal', foto: 'images/bolson-frutas.webp', precio: 23900,
+    { id: 'frutas-3', nombre: 'Bolsón Frutas N° 3', etiqueta: 'El más frutal', foto: 'images/bolson-frutas.webp', precio: 23900, cinta: 'Más variedad',
       contenido: ['1 kg de banana', '1 kg de manzana', '1 kg de naranja', '1 kg de pera', '3 kiwis', '¼ kg de frutilla', '1 mango'] },
-    { id: 'completo', nombre: 'Bolsón Completo', etiqueta: 'El más completo', foto: 'images/bolson-completo.webp', precio: 41900, destacado: true,
+    { id: 'completo', nombre: 'Bolsón Completo', etiqueta: 'El más completo', foto: 'images/bolson-completo.webp', precio: 41900, porSeparado: 47700, cinta: 'Ahorrás 12%', destacado: true,
       contenido: ['1 kg de remolacha', '1 kg de zapallito', '1 kg de tomate', '2 kg de papa', '1 kg de cebolla', '1 kg de limón', '1 kg de zanahoria',
         '1 pimiento rojo', '1 pimiento verde', '1 ajo XXL', 'Perejil', '1 kg de naranja', '1 kg de banana', '1 kg de manzana', '1 melón'] }
   ];
@@ -261,7 +264,6 @@
     var det = detalleTxt(p);
     return '<li class="tfc-prod" data-key="' + esc(clave(p)) + '" data-busca="' + esc(norm(p.nombre + ' ' + (p.detalle || '') + ' ' + p.cat)) + '">' +
       '<button type="button" class="tfc-prod-btn" aria-expanded="false">' +
-        '<span class="tfc-emoji" aria-hidden="true">' + p.emoji + '</span>' +
         '<span class="tfc-prod-nom"><span class="tfc-prod-n">' + esc(cap(p.nombre)) + '</span>' +
           (p.oferta ? '<span class="tfc-tag">Oferta</span>' : '') +
           (det ? '<small class="tfc-det">' + esc(det) + '</small>' : '') +
@@ -328,16 +330,20 @@
     var cont = b.contenido || [];
     var h = '<li class="tfc-bol' + (b.destacado ? ' is-star' : '') + '" data-id="' + b.id + '">' +
       '<div class="tfc-bol-foto"><img src="' + b.foto + '" alt="' + esc(b.nombre) + '" loading="lazy">' +
-        (b.etiqueta ? '<span class="tfc-bol-tag">' + esc(b.etiqueta) + '</span>' : '') + '</div>' +
+        (b.etiqueta ? '<span class="tfc-bol-tag">' + esc(b.etiqueta) + '</span>' : '') +
+        (b.cinta ? '<span class="tfc-cinta' + (/ahorr/i.test(b.cinta) ? ' is-ahorro' : '') + '">' + esc(b.cinta) + '</span>' : '') + '</div>' +
       '<div class="tfc-bol-body"><h3>' + esc(b.nombre) + '</h3>';
     if (cont.length) {
       h += '<p class="tfc-bol-sub">Lo que trae</p><ul class="tfc-bol-cont">' + cont.map(function (c, i) {
         return '<li' + (i >= VISIBLES ? ' class="extra"' : '') + '>' + ico('check') + '<span>' + esc(c) + '</span></li>';
       }).join('') + '</ul>';
-      if (cont.length > VISIBLES) h += '<button type="button" class="tfc-bol-vermas" aria-expanded="false">Ver los ' + cont.length + ' productos ' + ico('abajo') + '</button>';
+      if (cont.length > VISIBLES) h += '<button type="button" class="tfc-bol-vermas" aria-expanded="false"><span>Ver los ' + cont.length + ' productos</span><b class="tfc-vm-n">+' + (cont.length - VISIBLES) + '</b>' + ico('abajo') + '</button>';
     } else if (b.descripcion) h += '<p class="tfc-bol-desc">' + esc(b.descripcion) + '</p>';
     if (b.precio) {
-      h += '<div class="tfc-bol-precio"><b>' + plata(b.precio) + '</b><small>Precio del día</small></div>' +
+      var ahorro = b.porSeparado > b.precio ? Math.round((1 - b.precio / b.porSeparado) * 100) : 0;
+      h += '<div class="tfc-bol-precio">' +
+          (ahorro ? '<p class="tfc-antes"><s>' + plata(b.porSeparado) + '</s><span>-' + ahorro + '%</span></p>' : '') +
+          '<b>' + plata(b.precio) + '</b><small>' + (ahorro ? 'Comprando todo suelto pagás ' + plata(b.porSeparado) : 'Precio del día') + '</small></div>' +
         '<div class="tfc-bol-acc">' +
           '<a class="tfc-btn tfc-btn-am tfc-bol-pedir" href="' + waLink(mensajeBolson(b)) + '" target="_blank" rel="noopener">Pedir ahora ' + ico('flecha') + '</a>' +
           '<button type="button" class="tfc-btn tfc-btn-claro tfc-bol-sumar">' + ico('mas') + '<span>Sumarle productos</span></button>' +
@@ -388,7 +394,7 @@
       if (!ps.length) return;
       h += '<div class="tfc-p-grupo"><h3>' + c.emoji + ' ' + esc(c.nombre) + '</h3>' + ps.map(function (p) {
         var pr = precioItem(p);
-        return '<div class="tfc-p-item"><span class="tfc-emoji">' + p.emoji + '</span><span class="tfc-p-txt"><b>' + esc(cap(p.nombre)) + '</b><small>' + esc(textoCant(p, pedido.items[clave(p)])) + '</small></span>' +
+        return '<div class="tfc-p-item"><span class="tfc-p-txt"><b>' + esc(cap(p.nombre)) + '</b><small>' + esc(textoCant(p, pedido.items[clave(p)])) + '</small></span>' +
           '<span class="tfc-p-pr">' + (pr !== null ? plata(pr) + (esAprox(p) ? '<small>aprox.</small>' : '') : 'a consultar') + '</span>' +
           '<button type="button" class="tfc-p-x" data-key="' + esc(clave(p)) + '" aria-label="Quitar ' + esc(p.nombre) + '">' + ico('x') + '</button></div>';
       }).join('') + '</div>';
@@ -471,7 +477,19 @@
     var antes = document.getElementById('como-comprar'), ul = lugarBolsones();
     return sec && sec.isConnected && antes && sec.nextSibling === antes && (!ul || ul.nextSibling === bol);
   }
+  function marcarSecciones() {
+    // Orden nuevo: portada, bolsones, catálogo, cómo comprar, la dueña y el cierre.
+    // Se ocultan las grillas de fotos de frutas y verduras (el catálogo las reemplaza).
+    $$('main > section').forEach(function (s) {
+      var t = norm(($('h2', s) || {}).textContent || '');
+      var c = s.id === 'inicio' ? 'tfc-o-portada' : s.id === 'bolsones' ? 'tfc-o-bolsones' : s.id === 'catalogo' ? 'tfc-o-catalogo' :
+        s.id === 'como-comprar' ? 'tfc-o-como' : t.indexOf('elegimos lo mejor') >= 0 ? 'tfc-o-duena' :
+        $('#frutas', s) ? 'tfc-o-fotos' : t.indexOf('proxima compra') >= 0 ? 'tfc-o-cierre' : '';
+      if (c && !s.classList.contains(c)) s.classList.add(c);
+    });
+  }
   function textos() {
+    marcarSecciones();
     // Textos de la página que ya no corresponden ahora que hay precios
     $$('#bolsones .wrap > p, #frutas p, #verduras p').forEach(function (p) {
       var t = p.textContent.trim();
@@ -595,7 +613,7 @@
       if (vm) {
         var ab = li.classList.toggle('ver-todo');
         vm.setAttribute('aria-expanded', String(ab));
-        vm.firstChild.textContent = ab ? 'Ver menos ' : 'Ver los ' + b.contenido.length + ' productos ';
+        vm.firstChild.textContent = ab ? 'Ver menos' : 'Ver los ' + b.contenido.length + ' productos';
         return;
       }
       if (e.target.closest('.tfc-bol-sumar')) {
@@ -641,6 +659,8 @@
 
     // Los botones "Hacé tu pedido" y las fotos de frutas y verduras llevan al catálogo
     document.addEventListener('click', function (e) {
+      var ancla = e.target.closest('a[href="#frutas"], a[href="#verduras"]');
+      if (ancla) { e.preventDefault(); irAlCatalogo('', ancla.getAttribute('href').slice(1)); return; }
       var a = e.target.closest('a[href*="wa.me"]');
       if (!a || a.closest('.tfc, .tfc-bolsones, .tfc-panel, footer')) return;
       var texto = decodeURIComponent(a.getAttribute('href').split('text=')[1] || '');
