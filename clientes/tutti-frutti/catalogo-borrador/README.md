@@ -4,7 +4,8 @@ Catálogo estilo Repollo para la landing de Tutti Frutti. Precios cargados de la
 
 **Qué hace**
 - **Bolsones con precio** (reemplazan las tarjetas de "Consultar"): Express $10.900, Frutas N° 1 $11.900, N° 2 $17.900, N° 3 $23.900, Completo $41.900. Cada uno con "Lo que trae", "Pedir ahora" (WhatsApp directo) y "Sumarle productos" (lo suma al pedido y lleva al catálogo). (El Bolsón Verduras no existe: se sacó.)
-- **Catálogo "Armá tu pedido"** (entre "Verduras frescas" y "Comprar fresco…"): buscador; Frutas, Verduras, Hojas y aromáticas, Huevos/miel/jugos; elegir **Kilos o Unidades** (½, 1, 2, 3 kg / 1, 2, 3, 6 / "Otra"). Productos por kilo con `peso` se pueden pedir por unidad a precio aproximado.
+- **Catálogo "Armá tu pedido"** (después de los bolsones): buscador y pestañas fijas arriba (Lo más pedido, Frutas, Verduras, Hojas, Huevos y más). Cada producto tiene **+ / −** en la misma fila: + suma 1 kg (o 1 unidad), − resta ½ kg (o 1 kg si el ½ kg no conviene). Chip **kg / unid.** cuando el producto se vende de las dos formas; por unidad a precio aproximado si tiene `peso`.
+- **Una sola barra abajo**: "Armá tu pedido" cuando está vacía, "Ver pedido · N productos · $X" + "Enviar" cuando hay productos. Se oculta el botón fijo original de la página.
 - **½ kg** = mitad del kilo + $1.000 (como Repollo). Si así cuesta igual que el kilo (papa, cebolla, zapallito, cuzza, naranja de jugo, sandía), no se ofrece ½ kg.
 - Promos (2 kg $3.000, 2 x $2.500…) y etiqueta OFERTA.
 - **Pedido**: barra "Ver pedido" + panel con bolsones (+/−), envío (costo a confirmar) o retiro, dirección, nombre, pago (Efectivo / Transferencia / Mercado Pago o tarjeta), aclaraciones. Mensaje armado al 351-8197542.

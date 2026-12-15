@@ -9,9 +9,7 @@
 
   var CONFIG = {
     whatsapp: '5493518197542',
-    // Opciones rápidas de cantidad
-    cantKg: [0.5, 1, 2, 3],
-    cantUnidad: [1, 2, 3, 6],
+    // Botón +: suma 1 kg (o 1 unidad). Botón −: resta ½ kg (o 1 unidad); si el ½ kg no conviene, resta 1 kg.
     // Precio del ½ kg = mitad del kilo + este recargo.
     // Si con el recargo el ½ kg cuesta lo mismo que el kilo, no se ofrece ½ kg.
     recargoMedioKilo: 1000,
@@ -40,12 +38,17 @@
         '1 pimiento rojo', '1 pimiento verde', '1 ajo XXL', 'Perejil', '1 kg de naranja', '1 kg de banana', '1 kg de manzana', '1 melón'] }
   ];
 
+  // pestaña: nombre corto que se ve en la pestaña
   var CATEGORIAS = [
-    { id: 'frutas',   nombre: 'Frutas',                 emoji: '🍎', foto: 'images/fruta-estacion.webp' },
-    { id: 'verduras', nombre: 'Verduras',               emoji: '🥕', foto: 'images/verdura-estacion.webp' },
-    { id: 'hojas',    nombre: 'Hojas y aromáticas',     emoji: '🥬', foto: 'images/verdura-lechugas.webp' },
-    { id: 'almacen',  nombre: 'Huevos, miel y jugos',   emoji: '🥚' }
+    { id: 'frutas',   nombre: 'Frutas',               pestana: 'Frutas',       emoji: '🍎' },
+    { id: 'verduras', nombre: 'Verduras',             pestana: 'Verduras',     emoji: '🥕' },
+    { id: 'hojas',    nombre: 'Hojas y aromáticas',   pestana: 'Hojas',        emoji: '🥬' },
+    { id: 'almacen',  nombre: 'Huevos, miel y jugos', pestana: 'Huevos y más', emoji: '🥚' }
   ];
+
+  // Primera pestaña "Lo más pedido": categoría|nombre de cada producto, en orden
+  var MAS_PEDIDOS = ['verduras|papa', 'verduras|cebolla', 'verduras|tomate redondo', 'verduras|zanahoria',
+    'frutas|banana boliviana', 'frutas|manzana roja deliciosa', 'frutas|naranja de jugo', 'hojas|lechuga criolla'];
 
   /* ---------- PRODUCTOS ----------
      kg: 2900          → precio por kilo
@@ -149,7 +152,7 @@
   /* ============================================================
      De acá para abajo no hace falta tocar nada.
      ============================================================ */
-  var KEY = 'tutti-frutti-pedido-v2';
+  var KEY = 'tutti-frutti-pedido-v3';
   var UNO = ['unidad', 'unidades'];
 
   function $(s, el) { return (el || document).querySelector(s); }
@@ -162,6 +165,7 @@
   function waLink(t) { return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(t); }
   function porKey(k) { return PRODUCTOS.filter(function (p) { return clave(p) === k; })[0]; }
   function bolPorId(id) { return BOLSONES.filter(function (b) { return b.id === id; })[0]; }
+  function catDe(id) { return CATEGORIAS.filter(function (c) { return c.id === id; })[0]; }
 
   var ICO = {
     check: '<path d="M20 6 9 17l-5-5"/>',
@@ -171,8 +175,8 @@
     mas: '<path d="M12 5v14M5 12h14"/>',
     menos: '<path d="M5 12h14"/>',
     flecha: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    estrella: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
     cesta: '<path d="m15 11-1 9M19 11l-4-7M2 11h20M3.5 11l1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4M4.5 15.5h15M5 11l4-7M9 11l1 9"/>',
-    tacho: '<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
     wa: '<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>'
   };
   function ico(n, c) { return '<svg class="tfc-ico ' + (c || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + ICO[n] + '</svg>'; }
@@ -180,12 +184,12 @@
   /* ---------- Estado ---------- */
   var pedido = { items: {}, bolsones: {}, entrega: '', direccion: '', nombre: '', pago: '', nota: '' };
   try { var g = JSON.parse(localStorage.getItem(KEY) || 'null'); if (g && g.items) pedido = Object.assign(pedido, g); } catch (e) { /* sin memoria */ }
-  Object.keys(pedido.items).forEach(function (k) { if (!porKey(k)) delete pedido.items[k]; });
+  Object.keys(pedido.items).forEach(function (k) { var c = pedido.items[k]; if (!porKey(k) || !c || !(c.n > 0)) delete pedido.items[k]; });
   Object.keys(pedido.bolsones).forEach(function (id) { var b = bolPorId(id); if (!b || !b.precio || !(pedido.bolsones[id] > 0)) delete pedido.bolsones[id]; });
   if (CONFIG.pagos.indexOf(pedido.pago) < 0) pedido.pago = '';
   function guardar() { try { localStorage.setItem(KEY, JSON.stringify(pedido)); } catch (e) { /* nada */ } }
 
-  /* ---------- Precios ---------- */
+  /* ---------- Precios y cantidades ---------- */
   function unidades(p) {
     var u = [];
     if (p.kg) u.push('kg');
@@ -194,7 +198,6 @@
   }
   function nombresUnidad(p) { return p.como || UNO; }
   function hayMedioKilo(p) { return !p.kg || Math.round(p.kg / 2) + CONFIG.recargoMedioKilo < p.kg; }
-  function opcionesKg(p) { return CONFIG.cantKg.filter(function (n) { return n !== 0.5 || hayMedioKilo(p); }); }
   function precioUnidadAprox(p) { return Math.ceil(p.kg * p.peso / 1000 / 100) * 100; }
   function conPromos(n, base, promos) {
     if (!promos) return n * base;
@@ -206,24 +209,35 @@
   }
   function precioItem(p) {
     var c = pedido.items[clave(p)];
-    if (!c || c.otra !== undefined) return null;
+    if (!c) return null;
     if (c.u === 'kg' && p.kg) {
-      if (c.n === 0.5) return Math.round(p.kg / 2) + CONFIG.recargoMedioKilo;
-      return conPromos(c.n, p.kg, p.promoKg);
+      var ent = Math.floor(c.n), medio = c.n - ent > 0 ? Math.round(p.kg / 2) + CONFIG.recargoMedioKilo : 0;
+      return conPromos(ent, p.kg, p.promoKg) + medio;
     }
     if (c.u === 'unidad' && p.unidad) return conPromos(c.n, p.unidad, p.promoUnidad);
     if (c.u === 'unidad' && p.kg && p.peso) return c.n * precioUnidadAprox(p);
     return null;
   }
-  function esAprox(p) { var c = pedido.items[clave(p)]; return !!(c && c.otra === undefined && c.u === 'unidad' && !p.unidad && p.kg && p.peso); }
+  function esAprox(p) { var c = pedido.items[clave(p)]; return !!(c && c.u === 'unidad' && !p.unidad && p.kg && p.peso); }
+  function kilos(n) { var e = Math.floor(n), m = n - e > 0; return (e ? e : '') + (m ? '½' : '') + ' kg'; }
   function textoCant(p, c) {
     if (!c) return '';
-    if (c.otra !== undefined) return String(c.otra).trim() || 'cantidad a definir';
-    if (c.u === 'kg') return c.n === 0.5 ? '½ kg' : c.n + ' kg';
+    if (c.u === 'kg') return kilos(c.n);
     var nu = nombresUnidad(p);
     return c.n + ' ' + (c.n === 1 ? nu[0] : nu[1]);
   }
-  function textoBoton(u, n) { return u === 'kg' ? (n === 0.5 ? '½ kg' : n + ' kg') : String(n); }
+  function cantCorta(p, c) { return c.u === 'kg' ? kilos(c.n) : c.n + (p.como ? '' : ' u'); }
+  function sumar(p, d) {
+    var k = clave(p), c = pedido.items[k];
+    if (!c) { if (d > 0) pedido.items[k] = { u: unidades(p)[0], n: 1 }; return; }
+    if (c.u === 'kg') {
+      // Si el ½ kg no conviene (sale igual que el kilo), se baja de a 1 kg.
+      var n = d > 0 ? c.n + 1 : c.n - (hayMedioKilo(p) ? 0.5 : 1);
+      if (n <= 0) delete pedido.items[k]; else c.n = n;
+    } else {
+      if (c.n + d <= 0) delete pedido.items[k]; else c.n += d;
+    }
+  }
   function corto(p) {
     if (!p.como) return 'c/u';
     var n = p.como[0];
@@ -251,8 +265,7 @@
     if (p.kg) partes.push('<b>' + plata(p.kg) + ' <span>/kg</span></b>');
     if (p.unidad) partes.push('<b>' + plata(p.unidad) + ' <span>' + esc(corto(p)) + '</span></b>');
     if (!partes.length) return '<span class="tfc-consultar">Precio a consultar</span>';
-    var pr = promoTxt(p);
-    return partes.join('') + (pr ? '<small class="tfc-promo">' + esc(pr) + '</small>' : '');
+    return partes.join('<i> · </i>');
   }
   function detalleTxt(p) {
     var d = [];
@@ -260,65 +273,56 @@
     if (p.como && p.unidad) d.push(p.como[0]);
     return d.join(' · ');
   }
-  function prodHTML(p) {
-    var det = detalleTxt(p);
-    return '<li class="tfc-prod" data-key="' + esc(clave(p)) + '" data-busca="' + esc(norm(p.nombre + ' ' + (p.detalle || '') + ' ' + p.cat)) + '">' +
-      '<button type="button" class="tfc-prod-btn" aria-expanded="false">' +
-        '<span class="tfc-prod-nom"><span class="tfc-prod-n">' + esc(cap(p.nombre)) + '</span>' +
-          (p.oferta ? '<span class="tfc-tag">Oferta</span>' : '') +
-          (det ? '<small class="tfc-det">' + esc(det) + '</small>' : '') +
-          '<small class="tfc-resumen"></small></span>' +
-        '<span class="tfc-prod-der">' + precioHTML(p) + '</span>' +
-        '<span class="tfc-mas" aria-hidden="true">' + ico('check') + '</span>' +
-      '</button>' +
-      '<div class="tfc-cant" hidden></div>' +
+  function filaHTML(p) {
+    var det = detalleTxt(p), pr = promoTxt(p);
+    return '<li class="tfc-fila" data-key="' + esc(clave(p)) + '" data-busca="' + esc(norm(p.nombre + ' ' + (p.detalle || ''))) + '">' +
+      '<div class="tfc-fila-txt">' +
+        '<p class="tfc-fila-n">' + esc(cap(p.nombre)) + (p.oferta ? ' <span class="tfc-tag">Oferta</span>' : '') + '</p>' +
+        (det ? '<p class="tfc-det">' + esc(det) + '</p>' : '') +
+        '<p class="tfc-fila-pr">' + precioHTML(p) + (pr ? ' <small class="tfc-promo">' + esc(pr) + '</small>' : '') + '</p>' +
+        '<p class="tfc-resumen"></p>' +
+      '</div>' +
+      '<div class="tfc-ctrl"></div>' +
     '</li>';
   }
-  function cantHTML(p) {
+  function ctrlHTML(p) {
     var c = pedido.items[clave(p)];
-    var us = unidades(p);
-    var nu = nombresUnidad(p);
-    var h = '';
+    if (!c) return '<button type="button" class="tfc-add" data-d="1" aria-label="Sumar ' + esc(p.nombre) + '">' + ico('mas') + '</button>';
+    var us = unidades(p), h = '';
+    h += '<div class="tfc-step">' +
+      '<button type="button" data-d="-1" aria-label="Menos ' + esc(p.nombre) + '">' + ico('menos') + '</button>' +
+      '<output>' + esc(cantCorta(p, c)) + '</output>' +
+      '<button type="button" data-d="1" aria-label="Más ' + esc(p.nombre) + '">' + ico('mas') + '</button></div>';
     if (us.length > 1) {
-      h += '<div class="tfc-unid" role="group" aria-label="Unidad">' + us.map(function (u) {
-        return '<button type="button" class="tfc-unid-btn" data-u="' + u + '" aria-pressed="' + (c.u === u && c.otra === undefined) + '">' + (u === 'kg' ? 'Kilos' : cap(nu[1])) + '</button>';
+      h += '<div class="tfc-ku" role="group" aria-label="Pedir por">' + us.map(function (u) {
+        return '<button type="button" data-u="' + u + '" aria-pressed="' + (c.u === u) + '">' + (u === 'kg' ? 'kg' : (p.como ? p.como[0].split(' ')[0] : 'unid.')) + '</button>';
       }).join('') + '</div>';
     }
-    var ops = c.u === 'kg' ? opcionesKg(p) : CONFIG.cantUnidad;
-    h += '<div class="tfc-opts" role="group" aria-label="Cantidad">' + ops.map(function (n) {
-      return '<button type="button" class="tfc-opt" data-n="' + n + '" aria-pressed="' + (c.otra === undefined && c.n === n) + '">' + textoBoton(c.u, n) + '</button>';
-    }).join('') + '<button type="button" class="tfc-opt" data-n="otra" aria-pressed="' + (c.otra !== undefined) + '">Otra</button></div>';
-    h += '<input class="tfc-otra" type="text" maxlength="60" placeholder="Escribí la cantidad: 1½ kg, 8 unidades…"' +
-      (c.otra !== undefined ? ' value="' + esc(c.otra) + '"' : ' hidden') + ' aria-label="Cantidad de ' + esc(p.nombre) + '">';
-    var pr = precioItem(p);
-    var sub = c.otra !== undefined ? (String(c.otra).trim() || 'Escribí la cantidad') :
-      esc(textoCant(p, c)) + (pr !== null ? ' · <b>' + plata(pr) + '</b>' + (esAprox(p) ? ' <span class="tfc-aprox">aprox.</span>' : '') : ' · precio a consultar');
-    h += '<div class="tfc-pie"><p class="tfc-sub">' + sub + '</p>' +
-      '<button type="button" class="tfc-quitar">' + ico('tacho') + 'Quitar</button></div>';
-    if (esAprox(p)) h += '<p class="tfc-nota-aprox">Precio aproximado: se cobra por peso.</p>';
     return h;
   }
+  function listaHTML(id, ps) { return '<ul class="tfc-lista" data-cat="' + id + '">' + ps.map(filaHTML).join('') + '</ul>'; }
   function seccionHTML() {
-    var cats = CATEGORIAS.map(function (c) {
-      var ps = PRODUCTOS.filter(function (p) { return p.cat === c.id; });
-      if (!ps.length) return '';
-      return '<div class="tfc-cat" data-cat="' + c.id + '">' +
-        '<button type="button" class="tfc-cat-btn" aria-expanded="false">' +
-          '<span class="tfc-cat-foto">' + (c.foto ? '<img src="' + c.foto + '" alt="" loading="lazy">' : '<span aria-hidden="true">' + c.emoji + '</span>') + '</span>' +
-          '<span class="tfc-cat-txt"><b>' + esc(c.nombre) + '</b><small>' + ps.length + ' opciones</small></span>' +
-          '<span class="tfc-cat-cuenta" hidden></span>' +
-          '<span class="tfc-cat-flecha">' + ico('abajo') + '</span>' +
-        '</button>' +
-        '<div class="tfc-cat-cuerpo"><div><ul class="tfc-lista">' + ps.map(prodHTML).join('') + '</ul></div></div>' +
-      '</div>';
-    }).join('');
+    var tops = MAS_PEDIDOS.map(porKey).filter(Boolean);
+    var tabs = [{ id: 'top', pestana: 'Lo más pedido' }].concat(CATEGORIAS);
     return '<div class="tfc-wrap">' +
       '<span class="tfc-eyebrow">Precios del día</span>' +
       '<h2 class="tfc-titulo">Armá tu pedido</h2>' +
-      '<p class="tfc-mano">en un minuto.</p>' +
-      '<p class="tfc-lead">Abrí una categoría, tocá lo que querés y elegí cuánto: en kilos o por unidad. Al final lo mandás por WhatsApp.</p>' +
+      '<p class="tfc-lead">Tocá <b class="tfc-mas-ej">+</b> para sumar. Cada toque suma 1 kg (o 1 unidad); con <b class="tfc-mas-ej">−</b> bajás de a ½ kg.</p>' +
+    '</div>' +
+    '<div class="tfc-fijo"><div class="tfc-wrap">' +
       '<label class="tfc-buscador">' + ico('lupa') + '<input type="search" placeholder="Buscá: banana, tomate, papa…" aria-label="Buscar producto"></label>' +
-      '<div class="tfc-cats">' + cats + '</div>' +
+      '<div class="tfc-tabs" role="tablist">' + tabs.map(function (t, i) {
+        return '<button type="button" role="tab" data-tab="' + t.id + '" aria-selected="' + (i === 0) + '">' + (t.id === 'top' ? ico('estrella') : '') + esc(t.pestana) + '<b class="tfc-tab-n" hidden></b></button>';
+      }).join('') + '</div>' +
+    '</div></div>' +
+    '<div class="tfc-wrap">' +
+      '<div class="tfc-listas">' +
+        '<div class="tfc-grupo" data-grupo="top"><p class="tfc-grupo-t">Lo de todos los días, a un toque</p>' + listaHTML('top', tops) + '</div>' +
+        CATEGORIAS.map(function (c) {
+          var ps = PRODUCTOS.filter(function (p) { return p.cat === c.id; });
+          return '<div class="tfc-grupo" data-grupo="' + c.id + '" hidden><p class="tfc-grupo-t">' + esc(c.nombre) + ' · ' + ps.length + ' opciones</p>' + listaHTML(c.id, ps) + '</div>';
+        }).join('') +
+      '</div>' +
       '<p class="tfc-nada" hidden>No lo encontramos en la lista. Podés escribirlo en “Aclaraciones” al enviar el pedido.</p>' +
       '<p class="tfc-nota">Los precios pueden variar de un día para el otro. Te confirmamos el total por WhatsApp.</p>' +
     '</div>';
@@ -362,10 +366,10 @@
   function barraHTML() {
     return '<div class="tfc-barra-in">' +
       '<button type="button" class="tfc-ver">' +
-        '<span class="tfc-cesta">' + ico('cesta') + '<b class="tfc-n">0</b></span>' +
-        '<span class="tfc-ver-txt"><b>Ver pedido</b><small class="tfc-ver-sub"></small></span>' +
+        '<span class="tfc-cesta">' + ico('cesta') + '<b class="tfc-n" hidden>0</b></span>' +
+        '<span class="tfc-ver-txt"><b class="tfc-ver-t">Armá tu pedido</b><small class="tfc-ver-sub"></small></span>' +
       '</button>' +
-      '<button type="button" class="tfc-btn tfc-enviar-barra">' + ico('wa') + 'Enviar</button>' +
+      '<button type="button" class="tfc-btn tfc-enviar-barra"></button>' +
     '</div>';
   }
   function panelHTML() {
@@ -382,21 +386,22 @@
     if (!el.length && !bs.length) return '<div class="tfc-vacio"><span>' + ico('cesta') + '</span><p><b>Tu pedido está vacío.</b><br>Elegí un bolsón o productos del catálogo.</p></div>';
     var h = '';
     if (bs.length) {
-      h += '<div class="tfc-p-grupo"><h3>🧺 Bolsones</h3>' + bs.map(function (b) {
+      h += '<div class="tfc-p-grupo"><h3>Bolsones</h3>' + bs.map(function (b) {
         var n = pedido.bolsones[b.id];
-        return '<div class="tfc-p-item"><span class="tfc-p-txt"><b>' + esc(b.nombre) + '</b><small>' + plata(b.precio) + ' c/u</small></span>' +
-          '<span class="tfc-stepper"><button type="button" data-bol="' + b.id + '" data-d="-1" aria-label="Uno menos">' + ico('menos') + '</button><output>' + n + '</output>' +
+        return '<div class="tfc-p-item"><span class="tfc-p-txt"><b>' + esc(b.nombre) + '</b><small>' + plata(b.precio * n) + '</small></span>' +
+          '<span class="tfc-step"><button type="button" data-bol="' + b.id + '" data-d="-1" aria-label="Uno menos">' + ico('menos') + '</button><output>' + n + '</output>' +
           '<button type="button" data-bol="' + b.id + '" data-d="1" aria-label="Uno más">' + ico('mas') + '</button></span></div>';
       }).join('') + '</div>';
     }
     CATEGORIAS.forEach(function (c) {
       var ps = el.filter(function (p) { return p.cat === c.id; });
       if (!ps.length) return;
-      h += '<div class="tfc-p-grupo"><h3>' + c.emoji + ' ' + esc(c.nombre) + '</h3>' + ps.map(function (p) {
-        var pr = precioItem(p);
-        return '<div class="tfc-p-item"><span class="tfc-p-txt"><b>' + esc(cap(p.nombre)) + '</b><small>' + esc(textoCant(p, pedido.items[clave(p)])) + '</small></span>' +
-          '<span class="tfc-p-pr">' + (pr !== null ? plata(pr) + (esAprox(p) ? '<small>aprox.</small>' : '') : 'a consultar') + '</span>' +
-          '<button type="button" class="tfc-p-x" data-key="' + esc(clave(p)) + '" aria-label="Quitar ' + esc(p.nombre) + '">' + ico('x') + '</button></div>';
+      h += '<div class="tfc-p-grupo"><h3>' + esc(c.nombre) + '</h3>' + ps.map(function (p) {
+        var pr = precioItem(p), ci = pedido.items[clave(p)];
+        return '<div class="tfc-p-item" data-key="' + esc(clave(p)) + '"><span class="tfc-p-txt"><b>' + esc(cap(p.nombre)) + '</b><small>' +
+          (pr !== null ? plata(pr) + (esAprox(p) ? ' aprox.' : '') : 'a consultar') + '</small></span>' +
+          '<span class="tfc-step"><button type="button" data-d="-1" aria-label="Menos">' + ico('menos') + '</button><output>' + esc(cantCorta(p, ci)) + '</output>' +
+          '<button type="button" data-d="1" aria-label="Más">' + ico('mas') + '</button></span></div>';
       }).join('') + '</div>';
     });
     var t = total(), estimado = sinPrecio() || hayAprox();
@@ -410,7 +415,7 @@
       '<label class="tfc-campo"><span class="tfc-lbl">Tu nombre</span><input data-campo="nombre" type="text" autocomplete="name" placeholder="Ej.: Laura" value="' + esc(pedido.nombre) + '"></label>' +
       '<div class="tfc-campo"><span class="tfc-lbl">¿Cómo pagás?</span><div class="tfc-elegir" data-campo="pago">' +
         CONFIG.pagos.map(function (o) { return '<button type="button" aria-pressed="' + (pedido.pago === o) + '">' + o + '</button>'; }).join('') + '</div></div>' +
-      '<label class="tfc-campo"><span class="tfc-lbl">Aclaraciones <small>(opcional)</small></span><textarea data-campo="nota" rows="2" placeholder="Ej.: bananas no muy maduras, horario de entrega…">' + esc(pedido.nota) + '</textarea></label>' +
+      '<label class="tfc-campo"><span class="tfc-lbl">Aclaraciones <small>(opcional)</small></span><textarea data-campo="nota" rows="2" placeholder="Ej.: bananas no muy maduras, algo que no está en la lista…">' + esc(pedido.nota) + '</textarea></label>' +
     '</div>';
     h += '<button type="button" class="tfc-vaciar">Vaciar pedido</button>';
     return h;
@@ -461,7 +466,7 @@
   }
 
   /* ---------- Montaje ---------- */
-  var sec, bol, barra, panel, toastEl, toastT;
+  var sec, bol, barra, panel, toastEl, toastT, tabActual = 'top';
   function crear() {
     sec = document.createElement('section');
     sec.id = 'catalogo'; sec.className = 'tfc'; sec.setAttribute('aria-label', 'Catálogo con precios');
@@ -478,7 +483,7 @@
     return sec && sec.isConnected && antes && sec.nextSibling === antes && (!ul || ul.nextSibling === bol);
   }
   function marcarSecciones() {
-    // Orden nuevo: portada, bolsones, catálogo, cómo comprar, la dueña y el cierre.
+    // Orden: portada, bolsones, catálogo, cómo comprar, la dueña y el cierre.
     // Se ocultan las grillas de fotos de frutas y verduras (el catálogo las reemplaza).
     $$('main > section').forEach(function (s) {
       var t = norm(($('h2', s) || {}).textContent || '');
@@ -490,12 +495,9 @@
   }
   function textos() {
     marcarSecciones();
-    // Textos de la página que ya no corresponden ahora que hay precios
-    $$('#bolsones .wrap > p, #frutas p, #verduras p').forEach(function (p) {
-      var t = p.textContent.trim();
-      var nuevo = t === 'Consultanos contenido y precio del día.' ? 'Precios del día. Pedilo directo o sumale productos.' :
-        (t === 'Consultanos precios y disponibilidad.' ? 'Tocá un producto para ver su precio y sumarlo a tu pedido.' : null);
-      if (nuevo && t !== nuevo) p.textContent = nuevo;
+    $$('#bolsones .wrap > p').forEach(function (p) {
+      var t = p.textContent.trim(), nuevo = 'Precios del día. Pedilo directo o sumale productos.';
+      if (t === 'Consultanos contenido y precio del día.') p.textContent = nuevo;
     });
   }
   function montar() {
@@ -511,18 +513,14 @@
     return true;
   }
 
-  function pintarProd(li) {
-    var p = porKey(li.getAttribute('data-key'));
-    var c = pedido.items[clave(p)];
-    var on = !!c;
-    li.classList.toggle('is-on', on);
-    $('.tfc-prod-btn', li).setAttribute('aria-expanded', String(on));
-    var cant = $('.tfc-cant', li);
-    cant.hidden = !on;
-    cant.innerHTML = on ? cantHTML(p) : '';
-    var pr = on ? precioItem(p) : null;
-    $('.tfc-resumen', li).textContent = on ? textoCant(p, c) + (pr !== null ? ' · ' + plata(pr) + (esAprox(p) ? ' aprox.' : '') : '') : '';
+  function pintarFila(li) {
+    var p = porKey(li.getAttribute('data-key')), c = pedido.items[clave(p)];
+    li.classList.toggle('is-on', !!c);
+    $('.tfc-ctrl', li).innerHTML = ctrlHTML(p);
+    var pr = c ? precioItem(p) : null;
+    $('.tfc-resumen', li).textContent = c ? textoCant(p, c) + (pr !== null ? ' · ' + plata(pr) + (esAprox(p) ? ' aprox.' : '') : ' · a consultar') : '';
   }
+  function pintarClave(k) { $$('.tfc-fila', sec).forEach(function (li) { if (li.getAttribute('data-key') === k) pintarFila(li); }); }
   function pintarBolsones() {
     $$('.tfc-bol', bol).forEach(function (li) {
       var id = li.getAttribute('data-id'), n = pedido.bolsones[id] || 0, s = $('.tfc-bol-sumar', li);
@@ -531,23 +529,25 @@
     });
   }
   function pintarResumen() {
-    var n = cantidadTotal();
+    var n = cantidadTotal(), t = total();
     document.body.classList.toggle('tfc-con-pedido', n > 0);
-    $('.tfc-n', barra).textContent = n;
-    var t = total();
-    $('.tfc-ver-sub', barra).textContent = n + (n === 1 ? ' producto' : ' productos') + (t ? ' · ' + plata(t) : '');
-    $$('.tfc-cat', sec).forEach(function (cat) {
-      var k = elegidos().filter(function (p) { return p.cat === cat.getAttribute('data-cat'); }).length;
-      var b = $('.tfc-cat-cuenta', cat); b.hidden = !k; b.textContent = k + (k === 1 ? ' elegido' : ' elegidos');
+    var nb = $('.tfc-n', barra); nb.textContent = n; nb.hidden = !n;
+    $('.tfc-ver-t', barra).textContent = n ? 'Ver pedido' : 'Armá tu pedido';
+    $('.tfc-ver-sub', barra).textContent = n ? n + (n === 1 ? ' producto' : ' productos') + (t ? ' · ' + plata(t) : '') : 'Bolsones y productos sueltos';
+    $('.tfc-enviar-barra', barra).innerHTML = n ? ico('wa') + 'Enviar' : 'Elegir ' + ico('flecha');
+    $$('.tfc-tabs [data-tab]', sec).forEach(function (b) {
+      var id = b.getAttribute('data-tab');
+      var k = id === 'top' ? MAS_PEDIDOS.filter(function (x) { return pedido.items[x]; }).length : elegidos().filter(function (p) { return p.cat === id; }).length;
+      var e = $('.tfc-tab-n', b); e.hidden = !k; e.textContent = k;
     });
     pintarBolsones();
     if (panel.open) { var body = $('.tfc-panel-body', panel), y = body.scrollTop; body.innerHTML = cuerpoPanel(); body.scrollTop = y; ayudaEntrega(); }
   }
-  function pintarTodo() { $$('.tfc-prod', sec).forEach(pintarProd); pintarResumen(); }
+  function pintarTodo() { $$('.tfc-fila', sec).forEach(pintarFila); pintarResumen(); }
 
   function toast(t) {
     toastEl.textContent = t; toastEl.classList.add('is-on');
-    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('is-on'); }, 1900);
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('is-on'); }, 1700);
   }
   function abrirPanel() {
     $('.tfc-panel-body', panel).innerHTML = cuerpoPanel(); ayudaEntrega();
@@ -555,7 +555,7 @@
   }
   function cerrarPanel() { if (panel.close) panel.close(); else panel.removeAttribute('open'); }
   function enviar() {
-    if (!cantidadTotal()) { toast('Elegí al menos un producto'); return; }
+    if (!cantidadTotal()) { irAlCatalogo(); return; }
     var a = document.createElement('a');
     a.href = waLink(mensaje()); a.target = '_blank'; a.rel = 'noopener';
     document.body.appendChild(a); a.click(); a.remove();
@@ -563,48 +563,43 @@
   function irAlCatalogo(buscarTxt, catId) {
     var inp = $('.tfc-buscador input', sec);
     inp.value = buscarTxt || ''; buscar(inp.value);
-    if (catId) abrirCat($('.tfc-cat[data-cat="' + catId + '"]', sec), true);
+    if (!buscarTxt) elegirTab(catId || tabActual);
     var y = sec.getBoundingClientRect().top + window.pageYOffset - 70;
     window.scrollTo({ top: y, behavior: 'smooth' });
   }
-  function abrirCat(cat, abrir) {
-    if (!cat) return;
-    var a = abrir === undefined ? !cat.classList.contains('is-open') : abrir;
-    cat.classList.toggle('is-open', a);
-    $('.tfc-cat-btn', cat).setAttribute('aria-expanded', String(a));
+  function elegirTab(id) {
+    tabActual = id;
+    $$('.tfc-tabs [data-tab]', sec).forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === id)); });
+    $$('.tfc-grupo', sec).forEach(function (g) { g.hidden = g.getAttribute('data-grupo') !== id; });
+    $$('.tfc-fila', sec).forEach(function (li) { li.hidden = false; });
+    $('.tfc-nada', sec).hidden = true;
+    var b = $('.tfc-tabs [data-tab="' + id + '"]', sec);
+    if (b && b.scrollIntoView) { var cont = b.parentNode; cont.scrollTo({ left: b.offsetLeft - 20, behavior: 'smooth' }); }
+  }
+  function volverArribaDeLista() {
+    var fijo = $('.tfc-fijo', sec), listas = $('.tfc-listas', sec);
+    var y = listas.getBoundingClientRect().top + window.pageYOffset - 64 - fijo.offsetHeight - 8;
+    if (window.pageYOffset > y) window.scrollTo({ top: y });
   }
 
   function eventos() {
     sec.addEventListener('click', function (e) {
-      var catBtn = e.target.closest('.tfc-cat-btn');
-      if (catBtn) return abrirCat(catBtn.parentNode);
-      var li = e.target.closest('.tfc-prod');
+      var tab = e.target.closest('[data-tab]');
+      if (tab) { var inp = $('.tfc-buscador input', sec); inp.value = ''; elegirTab(tab.getAttribute('data-tab')); volverArribaDeLista(); return; }
+      var li = e.target.closest('.tfc-fila');
       if (!li) return;
-      var key = li.getAttribute('data-key'), p = porKey(key), c = pedido.items[key];
-      if (e.target.closest('.tfc-prod-btn')) {
-        if (c) delete pedido.items[key];
-        else { pedido.items[key] = { u: unidades(p)[0], n: 1 }; toast('¡' + cap(p.nombre) + ' agregado!'); }
-      } else if (e.target.closest('.tfc-unid-btn')) {
-        pedido.items[key] = { u: e.target.closest('.tfc-unid-btn').getAttribute('data-u'), n: 1 };
-      } else if (e.target.closest('.tfc-opt')) {
-        var n = e.target.closest('.tfc-opt').getAttribute('data-n');
-        pedido.items[key] = n === 'otra' ? { u: c.u, n: c.n, otra: c.otra || '' } : { u: c.u, n: Number(n) };
-      } else if (e.target.closest('.tfc-quitar')) {
-        delete pedido.items[key];
+      var key = li.getAttribute('data-key'), p = porKey(key);
+      var d = e.target.closest('[data-d]'), u = e.target.closest('[data-u]');
+      if (d) {
+        var antes = !!pedido.items[key];
+        sumar(p, Number(d.getAttribute('data-d')));
+        if (!antes && pedido.items[key]) toast(cap(p.nombre) + ' agregado');
+      } else if (u) {
+        pedido.items[key] = { u: u.getAttribute('data-u'), n: 1 };
       } else return;
-      guardar(); pintarProd(li); pintarResumen();
-      if (e.target.closest('.tfc-opt') && pedido.items[key] && pedido.items[key].otra !== undefined) { var inp = $('.tfc-otra', li); if (inp) inp.focus(); }
+      guardar(); pintarClave(key); pintarResumen();
     });
-    sec.addEventListener('input', function (e) {
-      if (e.target.matches('.tfc-buscador input')) return buscar(e.target.value);
-      if (e.target.matches('.tfc-otra')) {
-        var li = e.target.closest('.tfc-prod'), key = li.getAttribute('data-key');
-        pedido.items[key].otra = e.target.value; guardar();
-        $('.tfc-resumen', li).textContent = e.target.value;
-        $('.tfc-sub', li).textContent = e.target.value || 'Escribí la cantidad';
-        pintarResumen();
-      }
-    });
+    sec.addEventListener('input', function (e) { if (e.target.matches('.tfc-buscador input')) buscar(e.target.value); });
     bol.addEventListener('click', function (e) {
       var li = e.target.closest('.tfc-bol');
       if (!li) return;
@@ -619,19 +614,21 @@
       if (e.target.closest('.tfc-bol-sumar')) {
         if (!pedido.bolsones[b.id]) { pedido.bolsones[b.id] = 1; guardar(); pintarResumen(); }
         toast(b.nombre + ' sumado. Ahora elegí lo que quieras');
-        setTimeout(function () { irAlCatalogo(); }, 350);
+        setTimeout(function () { irAlCatalogo('', 'top'); }, 350);
       }
     });
     var lista = $('.tfc-bol-lista', bol);
     lista.addEventListener('scroll', function () {
       var cards = $$('.tfc-bol', lista), mid = lista.scrollLeft + lista.clientWidth / 2, best = 0, bd = 1e9;
-      cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      cards.forEach(function (c, i) { var dd = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (dd < bd) { bd = dd; best = i; } });
       $$('.tfc-bol-dots span', bol).forEach(function (s, i) { s.classList.toggle('is-on', i === best); });
     }, { passive: true });
     lista.dispatchEvent(new Event('scroll'));
 
-    $('.tfc-ver', barra).addEventListener('click', abrirPanel);
+    $('.tfc-ver', barra).addEventListener('click', function () { if (cantidadTotal()) abrirPanel(); else irAlCatalogo(); });
     $('.tfc-enviar-barra', barra).addEventListener('click', enviar);
+    window.addEventListener('scroll', function () { document.body.classList.toggle('tfc-bajo', window.pageYOffset > 300); }, { passive: true });
+
     panel.addEventListener('click', function (e) {
       if (e.target === panel || e.target.closest('.tfc-cerrar') || e.target.closest('.tfc-seguir')) return cerrarPanel();
       if (e.target.closest('.tfc-enviar')) return enviar();
@@ -641,8 +638,11 @@
         if (n > 0) pedido.bolsones[id] = n; else delete pedido.bolsones[id];
         guardar(); pintarResumen(); return;
       }
-      var x = e.target.closest('.tfc-p-x');
-      if (x) { delete pedido.items[x.getAttribute('data-key')]; guardar(); pintarTodo(); return; }
+      var pd = e.target.closest('.tfc-p-item[data-key] [data-d]');
+      if (pd) {
+        var k = pd.closest('.tfc-p-item').getAttribute('data-key');
+        sumar(porKey(k), Number(pd.getAttribute('data-d'))); guardar(); pintarClave(k); pintarResumen(); return;
+      }
       if (e.target.closest('.tfc-vaciar')) { pedido.items = {}; pedido.bolsones = {}; guardar(); pintarTodo(); return; }
       var op = e.target.closest('.tfc-elegir button');
       if (op) {
@@ -657,37 +657,27 @@
       if (campo) { pedido[campo] = e.target.value; guardar(); }
     });
 
-    // Los botones "Hacé tu pedido" y las fotos de frutas y verduras llevan al catálogo
+    // Los botones "Hacé tu pedido" y los links Frutas / Verduras del menú llevan al catálogo
     document.addEventListener('click', function (e) {
       var ancla = e.target.closest('a[href="#frutas"], a[href="#verduras"]');
       if (ancla) { e.preventDefault(); irAlCatalogo('', ancla.getAttribute('href').slice(1)); return; }
       var a = e.target.closest('a[href*="wa.me"]');
       if (!a || a.closest('.tfc, .tfc-bolsones, .tfc-panel, footer')) return;
       var texto = decodeURIComponent(a.getAttribute('href').split('text=')[1] || '');
-      var m;
-      if (/Quiero hacer un pedido/.test(texto) && !a.classList.contains('estado')) { e.preventDefault(); cerrarMenu(); irAlCatalogo(); }
-      else if ((m = texto.match(/precio y disponibilidad de (frutas|verduras) de estaci/))) { e.preventDefault(); irAlCatalogo('', m[1]); }
-      else if ((m = texto.match(/precio y disponibilidad de ([^.]+)\./))) { e.preventDefault(); irAlCatalogo(singular(m[1])); }
-      else if ((m = texto.match(/consultar por las (frutas|verduras)/))) { e.preventDefault(); irAlCatalogo('', m[1]); }
+      if (/Quiero hacer un pedido/.test(texto) && !a.classList.contains('estado')) { e.preventDefault(); irAlCatalogo('', 'top'); }
     }, true);
-  }
-  function singular(s) { return s.trim().toLowerCase().replace(/s$/, ''); }
-  function cerrarMenu() {
-    var abierto = document.querySelector('header button[aria-expanded="true"]');
-    if (abierto) abierto.click();
   }
 
   function buscar(q) {
     q = norm(q.trim());
+    if (!q) { elegirTab(tabActual); return; }
+    $$('.tfc-tabs [data-tab]', sec).forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
     var hay = 0;
-    $$('.tfc-cat', sec).forEach(function (cat) {
-      var visibles = 0;
-      $$('.tfc-prod', cat).forEach(function (li) {
-        var ok = !q || li.getAttribute('data-busca').indexOf(q) >= 0;
-        li.hidden = !ok; if (ok) visibles++;
-      });
-      cat.hidden = !visibles; hay += visibles;
-      if (q && visibles) abrirCat(cat, true);
+    $$('.tfc-grupo', sec).forEach(function (g) {
+      if (g.getAttribute('data-grupo') === 'top') { g.hidden = true; return; }
+      var v = 0;
+      $$('.tfc-fila', g).forEach(function (li) { var ok = li.getAttribute('data-busca').indexOf(q) >= 0; li.hidden = !ok; if (ok) v++; });
+      g.hidden = !v; hay += v;
     });
     $('.tfc-nada', sec).hidden = hay > 0;
   }
