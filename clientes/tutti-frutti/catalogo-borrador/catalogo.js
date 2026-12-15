@@ -34,9 +34,7 @@
       contenido: ['1 kg de banana', '1 kg de manzana', '1 kg de naranja', '1 kg de pera', '3 kiwis', '¼ kg de frutilla', '1 mango'] },
     { id: 'completo', nombre: 'Bolsón Completo', etiqueta: 'El más completo', foto: 'images/bolson-completo.webp', precio: 41900, destacado: true,
       contenido: ['1 kg de remolacha', '1 kg de zapallito', '1 kg de tomate', '2 kg de papa', '1 kg de cebolla', '1 kg de limón', '1 kg de zanahoria',
-        '1 pimiento rojo', '1 pimiento verde', '1 ajo XXL', 'Perejil', '1 kg de naranja', '1 kg de banana', '1 kg de manzana', '1 melón'] },
-    { id: 'verduras', nombre: 'Bolsón Verduras', etiqueta: 'Para todos los días', foto: 'images/bolson-verduras.webp',
-      descripcion: 'Lo esencial para tus comidas de todos los días.' }
+        '1 pimiento rojo', '1 pimiento verde', '1 ajo XXL', 'Perejil', '1 kg de naranja', '1 kg de banana', '1 kg de manzana', '1 melón'] }
   ];
 
   var CATEGORIAS = [
@@ -76,6 +74,7 @@
     { nombre: 'mango', emoji: '🥭', cat: 'frutas', unidad: 3000, detalle: 'brasilero' },
     { nombre: 'palta', emoji: '🥑', cat: 'frutas', unidad: 1900, detalle: 'Hass chilena' },
     { nombre: 'ananá', emoji: '🍍', cat: 'frutas', unidad: 5900 },
+    { nombre: 'piña', emoji: '🍍', cat: 'frutas', unidad: 7900 },
     { nombre: 'durazno pelón', emoji: '🍑', cat: 'frutas', kg: 13000, peso: 150 },
     { nombre: 'ciruela', emoji: '🍑', cat: 'frutas', kg: 13000 },
     { nombre: 'cereza', emoji: '🍒', cat: 'frutas', kg: 13000, detalle: 'moño azul' },
@@ -99,7 +98,7 @@
     { nombre: 'boñato', emoji: '🍠', cat: 'verduras', kg: 6500, peso: 300, detalle: 'brasilero' },
     { nombre: 'zapallo negro', emoji: '🎃', cat: 'verduras', kg: 2500, peso: 1200 },
     { nombre: 'zapallo criollo', emoji: '🎃', cat: 'verduras', kg: 2500, peso: 2000 },
-    { nombre: 'calabacín', emoji: '🎃', cat: 'verduras', kg: 2500, peso: 1000 },
+    { nombre: 'calabacín Coquena', emoji: '🎃', cat: 'verduras', kg: 2500, peso: 1000 },
     { nombre: 'zapallito verde', emoji: '🥒', cat: 'verduras', kg: 2000, peso: 250, promoKg: { 2: 3000 }, oferta: true },
     { nombre: 'cuzza', emoji: '🥒', cat: 'verduras', kg: 2000, peso: 250, promoKg: { 2: 3000 }, oferta: true },
     { nombre: 'berenjena', emoji: '🍆', cat: 'verduras', kg: 4500, peso: 300 },

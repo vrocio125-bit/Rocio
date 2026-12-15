@@ -3,7 +3,7 @@
 Catálogo estilo Repollo para la landing de Tutti Frutti. Precios cargados de las listas del 15/12/2026.
 
 **Qué hace**
-- **Bolsones con precio** (reemplazan las tarjetas de "Consultar"): Express $10.900, Frutas N° 1 $11.900, N° 2 $17.900, N° 3 $23.900, Completo $41.900. Cada uno con "Lo que trae", "Pedir ahora" (WhatsApp directo) y "Sumarle productos" (lo suma al pedido y lleva al catálogo). Bolsón Verduras sigue con "Consultar por WhatsApp" (sin precio todavía).
+- **Bolsones con precio** (reemplazan las tarjetas de "Consultar"): Express $10.900, Frutas N° 1 $11.900, N° 2 $17.900, N° 3 $23.900, Completo $41.900. Cada uno con "Lo que trae", "Pedir ahora" (WhatsApp directo) y "Sumarle productos" (lo suma al pedido y lleva al catálogo). (El Bolsón Verduras no existe: se sacó.)
 - **Catálogo "Armá tu pedido"** (entre "Verduras frescas" y "Comprar fresco…"): buscador; Frutas, Verduras, Hojas y aromáticas, Huevos/miel/jugos; elegir **Kilos o Unidades** (½, 1, 2, 3 kg / 1, 2, 3, 6 / "Otra"). Productos por kilo con `peso` se pueden pedir por unidad a precio aproximado.
 - **½ kg** = mitad del kilo + $1.000 (como Repollo). Si así cuesta igual que el kilo (papa, cebolla, zapallito, cuzza, naranja de jugo, sandía), no se ofrece ½ kg.
 - Promos (2 kg $3.000, 2 x $2.500…) y etiqueta OFERTA.
@@ -15,4 +15,4 @@ Catálogo estilo Repollo para la landing de Tutti Frutti. Precios cargados de la
 **Para publicar:** copiar `catalogo.js` y `catalogo.css` a `landing/catalogo/` y sumar en `landing/index.html`, después del CSS:
 `<link rel="stylesheet" href="./catalogo/catalogo.css">` y `<script defer src="./catalogo/catalogo.js"></script>`.
 
-**Estado:** esperando que Rocío confirme las dudas de la lista y dé el ok. No subir a Netlify antes.
+**Estado:** dudas de la lista confirmadas (15/12). Fotos propias de los bolsones: pendientes. Esperando el ok de Rocío para publicar. No subir a Netlify antes.
