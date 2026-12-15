@@ -538,7 +538,9 @@
   function cerrarPanel() { if (panel.close) panel.close(); else panel.removeAttribute('open'); }
   function enviar() {
     if (!cantidadTotal()) { toast('Elegí al menos un producto'); return; }
-    window.open(waLink(mensaje()), '_blank', 'noopener');
+    var a = document.createElement('a');
+    a.href = waLink(mensaje()); a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
   }
   function irAlCatalogo(buscarTxt, catId) {
     var inp = $('.tfc-buscador input', sec);

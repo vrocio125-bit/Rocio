@@ -16,3 +16,5 @@ Catálogo estilo Repollo para la landing de Tutti Frutti. Precios cargados de la
 `<link rel="stylesheet" href="./catalogo/catalogo.css">` y `<script defer src="./catalogo/catalogo.js"></script>`.
 
 **Estado:** dudas de la lista confirmadas (15/12). Fotos propias de los bolsones: pendientes. Esperando el ok de Rocío para publicar. No subir a Netlify antes.
+
+**Vista previa privada:** https://claude.ai/artifact/WSRgcqoFhjNpsKfAL9QWiq (no es la página publicada).
