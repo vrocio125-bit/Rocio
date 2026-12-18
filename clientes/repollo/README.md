@@ -22,6 +22,6 @@ Para actualizar precios: editar la lista y pedir que se republique la página y 
 ## Precios desde Google Sheets (en prueba)
 - Planilla: https://docs.google.com/spreadsheets/d/1KnaimcHZtiM_HVcuYjwi9cmqwCZJ4Yfy7HBpqIQDy6c/edit (compartida con el vínculo, Lector).
 - Código: [`precios-planilla.js`](precios-planilla.js). Va en un `<script>` justo antes de la lógica de la página y se activa poniendo el link en `planillaPrecios`.
-- Actualiza precio, unidad, promo, oferta, peso y "disponible" de lo que la página ya muestra. Lo que la página no tiene (pollo, rebozados, pastas, menú) por ahora se ignora.
+- Actualiza precio, unidad, promo, oferta, peso y "disponible" de lo que la página ya muestra. Pollo, rebozados, pastas y menú del día se sacaron de la planilla (la página es solo verdulería y frutería).
 - Si la planilla no responde en 4 segundos, la página usa los precios del archivo.
 - Vista previa: https://claude.ai/artifact/S8nbn6tv46oFRMVUcM383t (la página publicada todavía no está conectada).
