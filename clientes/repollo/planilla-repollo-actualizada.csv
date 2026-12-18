@@ -1,0 +1,141 @@
+tipo,categoria,producto,precio,por,oferta,promo,disponible,peso unidad (g)
+bolsón,Bolsones,Bolsón Completo,40000,precio fijo,,,SÍ,
+bolsón,Bolsones,Bolsón Express,19900,precio fijo,,,SÍ,
+bolsón,Bolsones,Bolsón de Verduras,24900,precio fijo,,,SÍ,
+bolsón,Bolsones,Bolsón de Frutas,11900,precio fijo,,,SÍ,
+bolsón,Bolsones,Completo de Frutas,38900,precio fijo,,,SÍ,
+menú,Menú del día,Pollo con ravioles,8500,precio fijo,,,SÍ,
+menú,Menú del día,Albóndigas con papas,8500,precio fijo,,,SÍ,
+menú,Menú del día,Milanesas con ensalada,13500,precio fijo,,,SÍ,
+menú,Menú del día,Tortilla de papas,5600,precio fijo,,,SÍ,
+menú,Menú del día,Medallones de espinaca,8000,precio fijo,,,SÍ,
+menú,Menú del día,Filet de merluza,10500,precio fijo,,,SÍ,
+menú,Menú del día,Patitas de pollo,7500,precio fijo,,,SÍ,
+oferta,Ofertas,Pollo al disco,29900,precio fijo,,,SÍ,
+producto,Verduras,Papa,2500,kg,SÍ,2 kg: 3900,SÍ,200
+producto,Verduras,Cebolla,2500,kg,SÍ,2 kg: 3900,SÍ,150
+producto,Verduras,Cebolla morada,4900,kg,NO,,SÍ,150
+producto,Verduras,Zanahoria,2900,kg,NO,,SÍ,100
+producto,Verduras,Tomate perita,4900,kg,NO,,SÍ,100
+producto,Verduras,Tomate redondo,4900,kg,NO,,SÍ,180
+producto,Verduras,Tomate cherry,12000,kg,NO,,SÍ,
+producto,Verduras,Limón,3900,kg,NO,,SÍ,120
+producto,Verduras,Batata,3900,kg,NO,,SÍ,300
+producto,Verduras,Boñato,4900,kg,NO,,SÍ,300
+producto,Verduras,Zapallo negro,4900,kg,NO,,SÍ,1200
+producto,Verduras,Zapallo criollo,3900,kg,NO,,SÍ,2000
+producto,Verduras,Calabacín,4900,kg,NO,,SÍ,1000
+producto,Verduras,Calabaza,,,NO,,SÍ,
+producto,Verduras,Ajo,2000,unidad,NO,,SÍ,
+producto,Verduras,Chaucha rolliza,10000,kg,NO,,SÍ,
+producto,Verduras,Chaucha manteca,10000,kg,NO,,SÍ,
+producto,Verduras,Choclo,1500,unidad,SÍ,3 u: 2900,SÍ,
+producto,Verduras,Zapallito verde,2000,kg,SÍ,2 kg: 3500,SÍ,200
+producto,Verduras,Cuzza,2900,kg,NO,,SÍ,300
+producto,Verduras,Berenjena,4900,kg,NO,,SÍ,300
+producto,Verduras,Pimiento rojo,6900,kg,NO,,SÍ,200
+producto,Verduras,Pimiento verde,6900,kg,NO,,SÍ,200
+producto,Verduras,Pimiento amarillo,6900,kg,NO,,SÍ,200
+producto,Verduras,Pepino,,,NO,,SÍ,
+producto,Verduras,Zapallo brasilero,3900,kg,NO,,SÍ,1500
+producto,Verduras,Zapallo anquito,3900,kg,NO,,SÍ,1200
+producto,Hojas y hortalizas,Lechuga,4900,kg,NO,,SÍ,350
+producto,Hojas y hortalizas,Lechuga manteca,4900,kg,NO,,SÍ,250
+producto,Hojas y hortalizas,Lechuga arrepollada,4900,kg,NO,,SÍ,400
+producto,Hojas y hortalizas,Lechuguín,1800,unidad,NO,,SÍ,
+producto,Hojas y hortalizas,Lechuguín morado,2000,unidad,NO,,SÍ,
+producto,Hojas y hortalizas,Acelga,1500,unidad,SÍ,2 u: 1800,SÍ,
+producto,Hojas y hortalizas,Espinaca,1800,unidad,SÍ,2 u: 3000,SÍ,
+producto,Hojas y hortalizas,Rúcula,1900,unidad,NO,,SÍ,
+producto,Hojas y hortalizas,Achicoria,1900,unidad,NO,,SÍ,
+producto,Hojas y hortalizas,Apio,9000,kg,NO,,SÍ,500
+producto,Hojas y hortalizas,Verdeo,9000,kg,NO,,SÍ,150
+producto,Hojas y hortalizas,Puerro,9000,kg,NO,,SÍ,200
+producto,Hojas y hortalizas,Albahaca,3900,unidad,NO,,SÍ,
+producto,Hojas y hortalizas,Menta,3900,unidad,NO,,SÍ,
+producto,Hojas y hortalizas,Cilantro,,,NO,,SÍ,
+producto,Hojas y hortalizas,Ciboulette,2000,unidad,NO,,SÍ,
+producto,Hojas y hortalizas,Brócoli,3000,unidad,SÍ,2 u: 5500,SÍ,
+producto,Hojas y hortalizas,Coliflor,3900,unidad,NO,,SÍ,
+producto,Hojas y hortalizas,Remolacha,2900,kg,NO,,SÍ,200
+producto,Hojas y hortalizas,Repollo blanco,3500,kg,NO,,SÍ,1200
+producto,Hojas y hortalizas,Repollo morado,3500,kg,NO,,SÍ,1200
+producto,Hojas y hortalizas,Perejil,6000,kg,NO,,SÍ,100
+producto,Frutas,Naranja de jugo,1900,kg,NO,,SÍ,200
+producto,Frutas,Naranja de ombligo,2900,kg,SÍ,3 kg: 8000,SÍ,220
+producto,Frutas,Pomelo,3900,kg,NO,,SÍ,350
+producto,Frutas,Pera,3900,kg,NO,,SÍ,180
+producto,Frutas,Banana ecuador,4500,kg,NO,,SÍ,160
+producto,Frutas,Banana boliviana,3500,kg,NO,,SÍ,150
+producto,Frutas,Manzana verde,5900,kg,NO,,SÍ,180
+producto,Frutas,Manzana roja moño azul,6900,kg,NO,,SÍ,180
+producto,Frutas,Manzana roja,3500,kg,NO,,SÍ,180
+producto,Frutas,Uva blanca,12000,kg,NO,,SÍ,
+producto,Frutas,Uva red globe,12000,kg,NO,,SÍ,
+producto,Frutas,Uva negra,14000,kg,NO,,SÍ,
+producto,Frutas,Kiwi,12000,kg,NO,,SÍ,80
+producto,Frutas,Mandarina criolla,3900,kg,NO,,SÍ,120
+producto,Frutas,Mandarina dancy,3900,kg,NO,,SÍ,120
+producto,Frutas,Mandarina murcott,3900,kg,NO,,SÍ,120
+producto,Frutas,Mandarina afourer,3900,kg,NO,,SÍ,120
+producto,Frutas,Mandarina ellendale,3900,kg,NO,,SÍ,120
+producto,Frutas,Frutilla,14000,kg,NO,,SÍ,
+producto,Frutas,Mango,2500,unidad,SÍ,2 u: 4000,SÍ,
+producto,Frutas,Palta,1500,unidad,SÍ,2 u: 2800,SÍ,
+producto,Frutas,Ciruela,12000,kg,NO,,SÍ,70
+producto,Frutas,Quinotos,6000,kg,NO,,SÍ,
+producto,Frutas,Sandía,1500,kg,NO,,SÍ,
+producto,Frutas,Melón,7900,unidad,NO,,SÍ,
+producto,Frutas,Arándanos,3500,bandeja,NO,,SÍ,
+producto,Frutas,Cereza,,,NO,,SÍ,
+producto,Frutas,Kaki,,,NO,,SÍ,
+producto,Frutas,Ananá,,,NO,,SÍ,
+producto,Frutas,Damasco,9000,kg,NO,,SÍ,50
+producto,Frutas,Durazno,8900,kg,NO,,SÍ,150
+producto,Pollo,Pollo entero,6000,kg,NO,,SÍ,3000
+producto,Pollo,Brochetas de pollo,15000,kg,NO,,SÍ,200
+producto,Pollo,Pechuga,12600,kg,NO,,SÍ,
+producto,Pollo,Pechuga deshuesada,,,NO,,SÍ,
+producto,Pollo,Patamuslo,5500,kg,NO,2 kg: 10000; 3 kg: 14000,SÍ,
+producto,Pollo,Muslos,,,NO,,SÍ,
+producto,Pollo,Alitas sin rancho,5000,kg,NO,2 kg: 8000,SÍ,
+producto,Pollo,Alitas con rancho,3900,kg,NO,2 kg: 7000,SÍ,
+producto,Pollo,Alitas rebozadas,8000,kg,NO,2 kg: 15000,SÍ,
+producto,Pollo,Milanesas,11500,kg,NO,2 kg: 19900,SÍ,
+producto,Pollo,Milanesas rellenas,13000,kg,NO,,SÍ,
+producto,Pollo,Suprema,,,NO,,SÍ,
+producto,Pollo,Trozado,5500,kg,NO,2 kg: 10000,SÍ,
+producto,Pollo,Bife de pollo,13000,kg,NO,,SÍ,
+producto,Pollo,Menudos,1000,kg,NO,,SÍ,
+producto,Pollo,Canino (huesos y carcasa),500,kg,NO,,SÍ,
+producto,Pollo,Albóndigas,5000,kg,NO,2 kg: 9000,SÍ,
+producto,Pollo,Hamburguesas caseras,5000,kg,NO,2 kg: 9000,SÍ,
+producto,Rebozados,Medallón de pollo,9600,kg,NO,,SÍ,
+producto,Rebozados,Medallón de pollo jamón y queso,11200,kg,NO,,SÍ,
+producto,Rebozados,Medallón de espinaca y queso,8300,kg,NO,,SÍ,
+producto,Rebozados,Medallones de merluza,,,NO,,SÍ,
+producto,Rebozados,Patitas de pollo,9600,kg,NO,,SÍ,
+producto,Rebozados,Patitas de jamón y queso,11200,kg,NO,,SÍ,
+producto,Rebozados,Filet de merluza rebozada,12800,kg,NO,,SÍ,
+producto,Rebozados,Barritas de muzza,18900,kg,NO,,SÍ,
+producto,Rebozados,Nuggets,,,NO,,SÍ,
+producto,Rebozados,Papas bastón,,,NO,,SÍ,
+producto,Pastas,Ravioles 1 kg,4700,paquete,NO,,SÍ,
+producto,Pastas,Ravioles 500 g,2900,paquete,NO,,SÍ,
+producto,Pastas,Ñoquis 500 g,2900,paquete,NO,,SÍ,
+producto,Pastas,Capelettis 500 g,3000,paquete,NO,,SÍ,
+producto,Pastas,Fideos frescos,2700,paquete,NO,,SÍ,
+producto,Pastas,Sorrentinos,,,NO,,SÍ,
+producto,Huevos,Maple de 30,5000,maple,NO,2 x: 9000,SÍ,
+producto,Huevos,Docena,,,NO,,SÍ,
+producto,Huevos,Media docena,,,NO,,SÍ,
+producto,Huevos,Huevo suelto,300,unidad,NO,,SÍ,
+producto,Condimentos,Chimichurri,1700,100 g,NO,,SÍ,
+producto,Condimentos,Ají,1500,100 g,NO,,SÍ,
+producto,Condimentos,Orégano,1800,100 g,NO,,SÍ,
+producto,Condimentos,Condimento para pizza,1500,100 g,NO,,SÍ,
+producto,Condimentos,Comino,1600,100 g,NO,,SÍ,
+producto,Condimentos,Provenzal,1900,100 g,NO,,SÍ,
+producto,Condimentos,Pimentón,1700,100 g,NO,,SÍ,
+producto,Leña y carbón,Carbón,4500,bolsa,NO,,SÍ,
+producto,Leña y carbón,Leña,5000,bolsa,NO,,SÍ,
