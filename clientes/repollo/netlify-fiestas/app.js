@@ -365,7 +365,7 @@ function iniciarRepollo() {
 
   // Precio "anterior" para mostrar el descuento: precio / (1 - descuento), redondeado hacia arriba a $100
   function precioAntes(item) { return Math.ceil(item.precio / (1 - item.descuento / 100) / 100) * 100; }
-  var VISIBLES_BOLSON = 6;
+  var VISIBLES_BOLSON = enFiestas ? 4 : 6;
   function tarjetaHTML(item, tipo, i, estrella) {
     var esBolson = tipo === 'bolson';
     var carpeta = esBolson ? 'assets/bolsones/' : 'assets/promos/';
@@ -440,8 +440,8 @@ function iniciarRepollo() {
     $('#carrusel-dots').insertAdjacentHTML('afterend', '<p class="fx-lista"><a href="#pedido">¿Otra cosa? Armá tu pedido de la lista<span aria-hidden="true"> →</span></a></p>');
     resto.forEach(function (b) {
       var c = $('#bolson-' + b.id); if (!c) return;
-      if (b.edicion) $('h3', c).insertAdjacentHTML('beforebegin', '<span class="fx-edicion">✦ Edición limitada</span>');
-      var av = b.edicion ? (b.aviso != null ? b.aviso : F.aviso) : ''; if (av) { var pr = $('.precio-row', c); if (pr) pr.insertAdjacentHTML('beforebegin', '<p class="fx-quedan"><i aria-hidden="true"></i>' + esc(av) + '</p>'); }
+      if (b.edicion) $('.bolson-media', c).insertAdjacentHTML('beforeend', '<span class="fx-edicion">✦ Edición limitada</span>');
+      var av = b.edicion ? (b.aviso != null ? b.aviso : F.aviso) : ''; if (av) { var pr = $('.precio-row', c); if (pr) pr.insertAdjacentHTML('beforeend', '<p class="fx-quedan"><i aria-hidden="true"></i>' + esc(av) + '</p>'); }
       if (b.sinPrecio) {
         $('.precio-row', c).innerHTML = '<p class="precio fx-consultar">Precio a confirmar<small>Consultanos por WhatsApp</small></p>';
         var bt = $('.pedir-uno', c);

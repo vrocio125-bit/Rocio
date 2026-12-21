@@ -1360,3 +1360,18 @@ html { scroll-padding-top: calc(var(--topbar-h) + var(--cinta-h) + 12px); }
 .fx-quedan i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#E0241C;animation:fx-quedan 1.6s ease-out infinite}
 @keyframes fx-quedan{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.8);opacity:0}}
 @media (prefers-reduced-motion:reduce){.fx-quedan i::after{animation:none}}
+
+/* Fiestas · tarjeta de bolsón compacta (entra en una pantalla del celular) */
+.es-fiestas #carrusel .bolson-media .media { --ar: 2 / 1; aspect-ratio: 2 / 1; }
+.es-fiestas #carrusel .fx-edicion { position: absolute; left: 12px; top: 12px; margin: 0; z-index: 2; background: rgba(255,255,255,.94); box-shadow: 0 4px 14px -6px rgba(60,0,0,.45); }
+.es-fiestas #carrusel .bolson-body { padding: 16px 18px 18px; }
+.es-fiestas #carrusel .bolson-body h3 { font-size: 1.3rem; line-height: 1.12; margin-bottom: 10px; }
+.es-fiestas #carrusel .bolson-sub { display: none; }
+.es-fiestas #carrusel .contenido { gap: 5px 12px; margin-bottom: 6px; }
+.es-fiestas #carrusel .ver-todo { align-self: flex-start; padding: 2px 0; margin: 0 0 4px; min-height: 0; background: none; border: 0; box-shadow: none; color: var(--verde); font-size: .84rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.es-fiestas #carrusel .precio-row { align-items: center; margin-bottom: 12px; padding-top: 12px; }
+.es-fiestas #carrusel .precio-row .tag-envio { display: none; }
+.es-fiestas #carrusel .precio small { display: none; }
+.es-fiestas #carrusel .precio-row .fx-quedan { margin: 0; }
+.es-fiestas #carrusel .acciones { gap: 2px; }
+.es-fiestas #carrusel .acciones .btn-claro { min-height: 0; padding: 8px; background: none; border: 0; box-shadow: none; font-size: .9rem; color: var(--verde-osc); text-decoration: underline; text-underline-offset: 3px; }
