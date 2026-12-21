@@ -54,6 +54,7 @@
       '<circle cx="31" cy="25" r="5" fill="#D21F1F"/><circle cx="39" cy="25" r="5" fill="#E8352B"/><circle cx="35" cy="31" r="5" fill="#B8161A"/>' +
       '<circle cx="29.5" cy="23.5" r="1.4" fill="#fff" opacity=".7"/><circle cx="37.5" cy="23.5" r="1.4" fill="#fff" opacity=".7"/></svg>';
     $$('.bolson-card', sec).forEach(function (c) {
-      var m = $('.bolson-media', c); if (m) m.insertAdjacentHTML('beforeend', mono + acebo);
+      var m = $('.bolson-media', c); if (m) m.insertAdjacentHTML('beforeend', acebo);
+      c.insertAdjacentHTML('afterbegin', mono); // moño arriba, sobre el borde, como un regalo
     });
   })();
