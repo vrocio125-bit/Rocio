@@ -1,0 +1,8 @@
+/* Branding Repollo · Fiestas */
+:root{--oro:#D9A21B;--oro-2:#F6D36B;--rojo-fx:#C81E1E;--rojo-fx-2:#8E0F14;--verde:#1E7B3A;--verde-osc:#0E2A17;--amarillo:#FFC928}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;color:#fff;font-family:"Plus Jakarta Sans",sans-serif;
+ background:radial-gradient(900px 640px at 82% 4%,rgba(246,211,107,.36),transparent 70%),radial-gradient(800px 700px at 0% 100%,rgba(0,0,0,.28),transparent 70%),linear-gradient(165deg,#E1322B,#C81E1E 45%,#8E0F14)}
+.bola{position:absolute;filter:drop-shadow(0 10px 12px rgba(60,0,0,.35));transform-origin:50% 0}
+.sp{position:absolute;color:var(--oro-2)} .sp svg{width:100%;height:100%;display:block}
+.el{opacity:0}

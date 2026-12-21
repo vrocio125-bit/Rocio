@@ -1,0 +1,34 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Cierre Repollo Fiestas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 55%}
+#end{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ background:radial-gradient(900px 640px at 82% 4%,rgba(246,211,107,.36),transparent 70%),linear-gradient(165deg,rgba(225,50,43,.97),rgba(200,30,30,.97) 45%,rgba(142,15,20,.98))}
+.c{display:flex;flex-direction:column;align-items:center;padding:0 80px}
+.sym{width:250px;filter:drop-shadow(0 20px 30px rgba(60,0,0,.5))}
+.tag{margin-top:46px;font-weight:800;font-size:84px;line-height:1.02;letter-spacing:-.025em;text-shadow:0 6px 22px rgba(80,0,0,.35)}
+.tag em{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;color:var(--oro-2);font-size:116px;line-height:1.05}
+.line{width:90px;height:3px;border-radius:2px;background:var(--oro-2);margin:44px 0}
+.url{background:#fff;color:var(--verde-osc);border-radius:34px;padding:28px 44px;font-weight:800;font-size:48px;
+ box-shadow:0 0 0 4px #FFF1C2,0 0 0 8px #F2C230,0 0 36px 8px rgba(255,210,70,.6),0 24px 50px -20px #000a}
+.url small{display:block;font-weight:700;font-size:26px;letter-spacing:.3em;margin-bottom:8px;color:var(--rojo-fx)}
+.wa{margin-top:34px;display:inline-flex;align-items:center;gap:18px;padding:0 44px 0 18px;height:104px;border-radius:999px;color:#fff;font-weight:800;font-size:46px;
+ background:linear-gradient(180deg,#34B05A,var(--verde) 60%,#176530);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 3px rgba(255,241,194,.9),0 16px 30px -12px rgba(20,0,0,.8)}
+.wa b{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--verde-osc);color:var(--amarillo)}
+.sub{margin-top:34px;font-weight:600;font-size:30px;letter-spacing:.06em;color:#FFE2D6}
+.env{margin-top:18px;font-weight:800;font-size:34px;color:var(--oro-2)}
+.santa{position:absolute;left:-40px;bottom:-30px;width:360px;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent);filter:drop-shadow(0 24px 30px rgba(40,0,0,.5));transform-origin:50% 100%;opacity:0}
+</style></head><body>
+<img id="bg" alt="">
+<div id="end"><div class="c">
+ <img class="sym el" src="assets/logo.png" alt="">
+ <div class="tag el">Elegí tu bolsón<em>desde el celular.</em></div>
+ <div class="line el"></div>
+ <div class="url el"><small>ENTRÁ A</small>repollo-lacalera.netlify.app</div>
+ <div class="wa el"><b><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></b>351 806-4617</div>
+ <div class="env el">Envío gratis en todos los bolsones</div>
+ <div class="sub el">Saúl Moyano esq. General Cabrera · La Calera</div>
+</div><img class="santa" id="santa" src="assets/santa.png" alt=""></div>
+<script>document.getElementById('bg').src=new URLSearchParams(location.search).get('bg')||'';</script>
+</body></html>
