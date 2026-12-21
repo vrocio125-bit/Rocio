@@ -61,7 +61,7 @@
       {
         id: "clerico", fotoDe: "frutas",
         nombre: "Bolsón Clericó",
-        precio: null,
+        precio: 30900,
         contenido: [
           { emoji: "🍎", texto: "1 kg manzanas" },
           { emoji: "🍌", texto: "1 kg bananas" },

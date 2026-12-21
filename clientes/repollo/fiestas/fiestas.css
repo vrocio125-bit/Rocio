@@ -147,3 +147,5 @@
 /* Fotos de los bolsones de Fiestas: se ven enteras (son 16:10) */
 .es-fiestas .carrusel .bolson-card .bolson-media .media { --ar: 16 / 10; }
 .es-fiestas .carrusel .bolson-card .bolson-media .media img { object-position: 50% 50%; }
+/* Las tarjetas del costado no se apagan: las fotos se ven con todo su color */
+.es-fiestas .carrusel .bolson-card { opacity: 1; }
