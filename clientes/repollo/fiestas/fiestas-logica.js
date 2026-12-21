@@ -22,6 +22,15 @@
       return '<div class="fx-guirnalda" aria-hidden="true">' + s + '</div>';
     }
     hero.insertAdjacentHTML('afterbegin', guirnalda().replace('fx-guirnalda', 'fx-guirnalda fx-corta'));
+    // Celular: 6 esferas parejas a lo ancho, enteras y a distintas alturas
+    (function () {
+      var prop = [2.89, 3.575, 2.68, 2.825, 3.667, 2.733], anchos = [40, 30, 44, 40, 30, 44], bajos = [84, 112, 72, 104, 88, 118], s = '';
+      for (var i = 0; i < 6; i++) {
+        var w = anchos[i], h = Math.round(w * prop[i]);
+        s += '<img class="fx-balanceo" src="' + FXI['b' + i] + '" alt="" style="left:' + ((i + .5) / 6 * 100).toFixed(2) + '%;margin-left:' + (-w / 2) + 'px;width:' + w + 'px;top:' + (bajos[i] - h) + 'px;animation-delay:' + (-i * .6) + 's">';
+      }
+      hero.insertAdjacentHTML('afterbegin', '<div class="fx-guirnalda-movil" aria-hidden="true">' + s + '</div>');
+    })();
     // Papá Noel: al lado del título en el celular, en lugar de la foto en la compu
     txt.insertAdjacentHTML('afterbegin', '<img class="fx-santa" src="' + FXI.santa + '" alt="">');
     var av = $('.hero-avatar img', hero); if (av) { av.src = FXI.santa; av.parentNode.classList.add('fx-santa-grande'); }

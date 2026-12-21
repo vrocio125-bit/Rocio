@@ -107,3 +107,16 @@
   .es-fiestas .fx-santa { top: 6px; right: -14px; width: 160px; }
   .es-fiestas .fx-eyebrow { margin-bottom: 14px; }
 }
+
+/* Celular: esferas propias, sin categorías en la portada y la portada termina
+   un poco antes del final de la pantalla para que asomen los bolsones */
+.fx-guirnalda-movil { display: none; }
+@media (max-width: 699px) {
+  .es-fiestas .hero .fx-guirnalda { display: none; }
+  .fx-guirnalda-movil { display: block; position: absolute; left: 0; right: 0; top: calc(var(--topbar-h) + var(--cinta-h)); height: 130px; overflow: hidden; pointer-events: none; z-index: 0; }
+  .fx-guirnalda-movil img { position: absolute; height: auto; filter: drop-shadow(0 6px 6px rgba(60, 0, 0, .3)); }
+}
+.es-fiestas .hero .accesos, .es-fiestas .fx-chiquito { display: none; }
+@media (max-width: 899px) {
+  .es-fiestas .hero { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); padding-top: calc(var(--topbar-h) + var(--cinta-h) + 120px); padding-bottom: 34px; }
+}

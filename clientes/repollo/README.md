@@ -40,3 +40,4 @@ Para actualizar precios: editar la lista y pedir que se republique la página y 
 - `fiestas/build.py` arma la página: inserta css, datos, previo, cinta, `fiestas-img.js` + `fiestas-logica.js` en el HTML actual.
 - Portada compacta (pedido de Rocío): cinta blanca y finita (30px), sin bajada bajo el título, Papá Noel al lado del título en el celular, esferas chicas en la portada y sin guirnalda ni copete extra en "Bolsones" en el celular, para que el Bolsón de Fiestas asome en la primera pantalla.
 - Celular: la portada ocupa toda la primera pantalla (min-height 100svh), con aire entre las esferas y "Especial Fiestas", texto más abajo y Papá Noel más grande (160px) al lado del título. (La versión "limpia" sin categorías se probó y se descartó.)
+- Celular: guirnalda propia de 6 esferas enteras y parejas (`.fx-guirnalda-movil`); sin categorías en la portada (también en la compu); la portada mide la pantalla menos 80px.
