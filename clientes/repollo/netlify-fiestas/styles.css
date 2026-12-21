@@ -1350,3 +1350,6 @@ html { scroll-padding-top: calc(var(--topbar-h) + var(--cinta-h) + 12px); }
 .fx-destellos::before { animation: fx-prende 3.2s ease-in-out infinite; transform: none; }
 @keyframes fx-prende { 0%, 100% { opacity: .05; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .fx-destellos::before { animation: none; opacity: .7; } }
+/* Puntitos más chicos y sutiles, como un brillo */
+.fx-destellos::before { background-image: radial-gradient(circle, rgba(255, 232, 160, .9) 0 .8px, transparent 1.3px), radial-gradient(circle, rgba(255, 240, 190, .7) 0 .6px, transparent 1.1px), radial-gradient(circle, rgba(255, 255, 255, .6) 0 .5px, transparent 1px); }
+@keyframes fx-prende { 0%, 100% { opacity: 0; } 50% { opacity: .7; } }
