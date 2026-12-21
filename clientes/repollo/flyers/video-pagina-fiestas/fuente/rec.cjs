@@ -35,7 +35,7 @@ const ONLY = process.argv[2] ? process.argv[2].split(',').map(Number) : null;
   const SEL = {
     cta: '.btn-amarillo[href="#bolsones"]',
     ver: '#bolson-completo-navidad .ver-todo',
-    pedir: '#bolson-clerico .pedir-uno',
+    pedir: '#bolson-frutal-navideno .pedir-uno',
     nombre: '#p-nombre', dir: '#p-dir', pago: 'pago', enviar: '#panel-enviar',
   };
   async function rect(sel) {
@@ -71,10 +71,10 @@ const ONLY = process.argv[2] ? process.argv[2].split(',').map(Number) : null;
       y = Y.bol + ease(seg(t, 8.6, 10.6)) * 420;
     }
     else if (t < 16.6) {
-      cap = 'Elegí el tuyo:<em>mesa, postre o brindis.</em>';
+      cap = 'Elegí el tuyo<em>entre 4 bolsones.</em>';
       if (t >= 11.4) await once('cerrar', () => fr.evaluate(s => { const v = document.querySelector(s); if (v && /menos|ocultar/i.test(v.innerText)) v.click(); }, SEL.ver));
       y = Y.bol + 420 - ease(seg(t, 11.4, 12.4)) * 420;
-      sx = ease(seg(t, 12.6, 13.8)) * Y.cw + ease(seg(t, 14.6, 15.8)) * Y.cw;
+      sx = (ease(seg(t, 12.5, 13.4)) + ease(seg(t, 13.8, 14.7)) + ease(seg(t, 15.1, 16.0))) * Y.cw;
     }
     else if (t < 21.4) {
       cap = 'Pedí con<em>un toque.</em>'; y = Y.bol;
