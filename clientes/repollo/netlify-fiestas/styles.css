@@ -1425,3 +1425,35 @@ html { scroll-padding-top: calc(var(--topbar-h) + var(--cinta-h) + 12px); }
 @media (prefers-reduced-motion: reduce) { .fx-hoja[open] { animation: none; } }
 .es-fiestas #carrusel .fx-compacta .acciones .btn { white-space: nowrap; padding: 10px 8px; font-size: .9rem; }
 @media (min-width: 700px) { .fx-hoja-foto { aspect-ratio: 2 / 1; } }
+
+/* Fiestas · bolsones en lista vertical (filas tipo app de pedidos) */
+.es-fiestas .fx-lista-wrap .carrusel-head [data-carrusel], .es-fiestas .fx-lista-wrap #carrusel-dots { display: none !important; }
+.es-fiestas #carrusel.fx-lista-v { display: grid; grid-template-columns: 1fr; gap: 14px; overflow: visible; scroll-snap-type: none; padding: 4px 0 8px; margin: 0; }
+.es-fiestas #carrusel.fx-lista-v .bolson-card { flex: none; width: auto; max-width: none; transform: none; opacity: 1; }
+.es-fiestas #carrusel .fx-compacta { display: grid; grid-template-columns: 112px minmax(0, 1fr); border-radius: 22px; overflow: hidden; }
+.es-fiestas #carrusel .fx-compacta .bolson-media { height: 100%; }
+.es-fiestas #carrusel .fx-compacta .bolson-media .media { aspect-ratio: auto; height: 100%; min-height: 100%; }
+.es-fiestas #carrusel .fx-compacta .fx-edicion { display: none; }
+.es-fiestas #carrusel .fx-compacta .bolson-body { position: relative; padding: 12px 14px 12px 14px; min-width: 0; }
+.es-fiestas #carrusel .fx-compacta .bolson-body h3 { font-size: 1.04rem; line-height: 1.15; margin: 0 0 2px; padding-right: 4px; }
+.es-fiestas #carrusel .fx-compacta .fx-trae { font-size: .8rem; margin: 0; }
+.es-fiestas #carrusel .fx-compacta .precio-row { margin: 6px 0 0; padding: 0 92px 0 0; border: 0; gap: 4px 8px; align-items: center; }
+.es-fiestas #carrusel .fx-compacta .precio { font-size: 1.4rem; line-height: 1; }
+.es-fiestas #carrusel .fx-compacta .fx-quedan { font-size: .7rem; padding: .3em .7em .3em .55em; }
+.es-fiestas #carrusel .fx-compacta .acciones { position: absolute; right: 12px; bottom: 12px; display: block; }
+.es-fiestas #carrusel .fx-compacta .acciones .fx-ver { display: none; }
+.es-fiestas #carrusel .fx-compacta .acciones .btn { width: auto; min-height: 40px; padding: 8px 18px; font-size: .9rem; }
+@media (min-width: 760px) {
+  .es-fiestas #carrusel.fx-lista-v { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .es-fiestas #carrusel .fx-compacta { grid-template-columns: 150px minmax(0, 1fr); }
+  .es-fiestas #carrusel .fx-compacta .bolson-body { padding: 16px 18px; }
+  .es-fiestas #carrusel .fx-compacta .bolson-body h3 { font-size: 1.2rem; }
+}
+/* Cantidad en la ventana */
+.fx-hoja-precio > div:first-child { display: grid; gap: 4px; justify-items: start; }
+.fx-cant { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #F4EEE4; }
+.fx-cant button { width: 40px; height: 40px; border: 0; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--verde-osc); cursor: pointer; box-shadow: 0 2px 6px -2px rgba(0,0,0,.25); }
+.fx-cant button .ico { width: 18px; height: 18px; }
+.fx-cant output { min-width: 28px; text-align: center; font-weight: 800; font-size: 1.15rem; }
+.fx-hoja-pie .fx-hoja-pedir { width: 100%; }
+.es-fiestas #carrusel .fx-compacta .fx-quedan { white-space: nowrap; }

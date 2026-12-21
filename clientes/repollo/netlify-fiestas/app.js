@@ -456,6 +456,8 @@ function iniciarRepollo() {
       var hoja = document.createElement('dialog');
       hoja.className = 'fx-hoja'; hoja.id = 'fx-hoja'; hoja.setAttribute('aria-labelledby', 'fx-hoja-t');
       document.body.appendChild(hoja);
+      carrusel.classList.add('fx-lista-v'); var cb = carrusel.closest('.wrap'); if (cb) cb.classList.add('fx-lista-wrap');
+      var cant = 1;
       var porId = {}; resto.forEach(function (b) { porId[b.id] = b; });
       resto.forEach(function (b) {
         var c = $('#bolson-' + b.id); if (!c || b.sinPrecio) return;
@@ -483,11 +485,13 @@ function iniciarRepollo() {
               '</div>' +
             '</div>' +
             '<div class="fx-hoja-pie">' +
-              '<div class="fx-hoja-precio"><p class="precio">' + precio(b.precio) + '</p><span class="tag-envio">' + ico('truck') + 'Envío gratis</span></div>' +
-              '<a class="btn btn-rojo btn-lg pedir-uno" data-tipo="bolson" data-id="' + esc(b.id) + '" href="' + waLink(mensajeUno(b)) + '" target="_blank" rel="noopener">Pedir ahora<span class="btn-ico">' + ico('arrow-right') + '</span></a>' +
+              '<div class="fx-hoja-precio"><div><p class="precio" id="fx-hoja-total">' + precio(b.precio) + '</p><span class="tag-envio">' + ico('truck') + 'Envío gratis</span></div>' +
+                '<div class="fx-cant" role="group" aria-label="Cantidad"><button type="button" data-fx-cant="-1" aria-label="Uno menos">' + ico('minus') + '</button><output id="fx-cant-n" aria-live="polite">1</output><button type="button" data-fx-cant="1" aria-label="Uno más">' + ico('plus') + '</button></div></div>' +
+              '<a class="btn btn-rojo btn-lg fx-hoja-pedir" data-id="' + esc(b.id) + '" href="' + waLink(mensajeUno(b)) + '" target="_blank" rel="noopener"><span id="fx-hoja-btn">Pedir ahora</span><span class="btn-ico">' + ico('arrow-right') + '</span></a>' +
               '<button type="button" class="fx-hoja-sumar" data-sumar="bolson" data-id="' + esc(b.id) + '">' + ico('plus') + 'Sumarle productos</button>' +
             '</div>' +
           '</div>';
+        cant = 1; hoja.setAttribute('data-id', id);
         if (typeof hoja.showModal === 'function') hoja.showModal(); else hoja.setAttribute('open', '');
         document.documentElement.style.overflow = 'hidden';
         try { history.pushState({ fxHoja: 1 }, ''); } catch (e) {}
@@ -501,7 +505,26 @@ function iniciarRepollo() {
       window.addEventListener('popstate', function () { if (hoja.open) cerrar(); });
       hoja.addEventListener('click', function (e) {
         if (e.target === hoja || e.target.closest('.fx-hoja-x')) { cerrar(); return; }
-        if (e.target.closest('.pedir-uno, [data-sumar]')) cerrar();
+        var bc = e.target.closest('[data-fx-cant]');
+        if (bc) {
+          var b = porId[hoja.getAttribute('data-id')];
+          cant = Math.max(1, Math.min(20, cant + Number(bc.getAttribute('data-fx-cant'))));
+          $('#fx-cant-n', hoja).textContent = cant;
+          $('#fx-hoja-total', hoja).textContent = precio(b.precio * cant);
+          $('#fx-hoja-btn', hoja).textContent = cant > 1 ? 'Pedir ' + cant + ' bolsones' : 'Pedir ahora';
+          return;
+        }
+        var pd = e.target.closest('.fx-hoja-pedir');
+        if (pd) {
+          e.preventDefault(); e.stopPropagation();
+          var it = porId[pd.getAttribute('data-id')];
+          cerrar();
+          if (cant > 1) { pedido.bolsones[it.id] = cant; actualizar(true); modoUno = null; }
+          else modoUno = it;
+          setTimeout(abrirPanel, 60);
+          return;
+        }
+        if (e.target.closest('[data-sumar]')) cerrar();
       });
       carrusel.addEventListener('click', function (e) {
         var v = e.target.closest('[data-fx-ver]');
