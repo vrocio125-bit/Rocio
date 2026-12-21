@@ -476,3 +476,36 @@ body.tfx-on .tfc-bol-precio .tfc-pr-fila b { color: var(--rojo); font-weight: 70
 .tfc-off { transform: none; border-radius: 999px; padding: 5px 11px; background: #fbe9ea; color: var(--rojo); font-weight: 700; font-size: .85rem; box-shadow: none; }
 body.tfx-on .tfc-bol-pedir { background: #24583a; box-shadow: 0 10px 20px -14px rgba(20, 60, 35, .9); font-weight: 600; }
 body.tfx-on #bolsones .wrap > p.font-mano { font-weight: 600; }
+
+/* ===== 21/12 · Animaciones sutiles en los botones ===== */
+/* Brillo que cruza el botón cada tanto */
+.tfx-cta, .tfc-bol-pedir, .tfc-enviar-barra { position: relative; overflow: hidden; isolation: isolate; }
+.tfx-cta::after, .tfc-bol-pedir::after, .tfc-enviar-barra::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; z-index: 1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .38), transparent);
+  transform: skewX(-18deg); animation: tf-brillo 5.5s ease-in-out infinite;
+}
+.tfc-bol:nth-child(2) .tfc-bol-pedir::after { animation-delay: 1.2s; }
+.tfc-bol:nth-child(3) .tfc-bol-pedir::after { animation-delay: 2.4s; }
+.tfc-enviar-barra::after { animation-delay: 3s; }
+@keyframes tf-brillo { 0%, 62% { left: -60%; } 82%, 100% { left: 130%; } }
+/* El botón de la portada mantiene su luz (::before) y deja de recortarla */
+.tfx-cta { overflow: visible; }
+.tfx-cta::after { border-radius: 999px; clip-path: inset(0 round 999px); }
+/* Flechita que empuja hacia adelante */
+.tfx-cta i .tfc-ico, .tfc-bol-pedir .tfc-ico, .tfc-enviar-barra .tfc-ico { animation: tf-empuja 2.2s ease-in-out infinite; }
+@keyframes tf-empuja { 0%, 60%, 100% { translate: 0 0; } 75% { translate: 4px 0; } }
+/* Toque y hover suaves */
+.tfx-cta, .tfc-bol-pedir, .tfc-bol-sumar, .tfc-enviar-barra, .tfc-add, .tfx-link { transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s, background-color .3s, color .2s; }
+.tfc-bol-pedir:hover { transform: translateY(-2px); box-shadow: 0 14px 24px -14px rgba(20, 60, 35, .95); }
+.tfc-bol-pedir:active, .tfc-enviar-barra:active, .tfx-cta:active { transform: scale(.96); }
+.tfc-bol-sumar:hover { color: var(--rojo); }
+.tfc-bol-sumar .tfc-ico { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+.tfc-bol-sumar:hover .tfc-ico, .tfc-bol-sumar:active .tfc-ico { transform: rotate(90deg); }
+.tfx-link:hover { color: var(--oro2); }
+/* Botón "Elegir" de la barra: respira suave */
+body.tfx-on .tfc-enviar-barra { animation: tf-respira 3.6s ease-in-out infinite; }
+@keyframes tf-respira { 0%, 100% { box-shadow: 0 8px 18px -12px rgba(8, 18, 12, .8); } 50% { box-shadow: 0 0 18px 2px rgba(179, 38, 47, .28), 0 8px 18px -12px rgba(8, 18, 12, .8); } }
+@media (prefers-reduced-motion: reduce) {
+  .tfx-cta, .tfx-cta::before, .tfx-cta::after, .tfc-bol-pedir::after, .tfc-enviar-barra, .tfc-enviar-barra::after, .tfx-cta i .tfc-ico, .tfc-bol-pedir .tfc-ico, .tfc-enviar-barra .tfc-ico, .tfx-cinta-in, .tfx-bola { animation: none !important; }
+}
