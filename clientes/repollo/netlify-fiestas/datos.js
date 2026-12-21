@@ -269,6 +269,19 @@ window.REPOLLO = {
           { emoji: "🍇", texto: "250 g uvas blancas" },
           { emoji: "🍇", texto: "250 g uvas Red Globe" }
         ]
+      },
+      {
+        id: "frutal-navideno", fotoDe: "frutas",
+        nombre: "Bolsón Frutal Navideño",
+        precio: 19900,
+        contenido: [
+          { emoji: "🍊", texto: "1 kg naranjas" },
+          { emoji: "🍎", texto: "1 kg manzanas" },
+          { emoji: "🍌", texto: "1 kg bananas" },
+          { emoji: "🍐", texto: "1 kg peras" },
+          { emoji: "🍑", texto: "500 g duraznos" },
+          { emoji: "🍍", texto: "1 ananá o 1 bandeja de arándanos" }
+        ]
       }
     ]
   },

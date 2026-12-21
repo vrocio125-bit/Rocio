@@ -421,7 +421,8 @@ function iniciarRepollo() {
     "santa":"assets/fiestas/santa.webp",
     "foto-completo-navidad":"assets/fiestas/foto-completo-navidad.webp",
     "foto-ensalada-fruta":"assets/fiestas/foto-ensalada-fruta.webp",
-    "foto-clerico":"assets/fiestas/foto-clerico.webp"
+    "foto-clerico":"assets/fiestas/foto-clerico.webp",
+    "foto-frutal-navideno":"assets/fiestas/foto-frutal-navideno.webp"
     };
 
   /* ---------- Fiestas: portada roja y bolsones navideños ---------- */
