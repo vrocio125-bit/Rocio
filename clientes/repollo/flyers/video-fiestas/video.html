@@ -57,7 +57,7 @@ var VERD=[['Tomate','','5900'],['Limón','','3900'],['Papa','2 kg','2000',null,'
 var FRU=[['Durazno','','6900'],['Durazno pelón','','12000'],['Melón','','4900'],['Arándano','','4900'],['Ciruela','','12000'],['Kiwi','','12000'],['Cereza','','15000'],['Frutilla','100 g','2000'],['Naranja','','2000','2 kg $2.900']];
 var BOL=[['completo-navidad','Completo Navidad','39999'],['ensalada-fruta','Ensalada de Fruta','32900'],['clerico','Clericó','30900']];
 // escenas: [inicio, fin]
-var E={intro:[0,3.6],verd:[3.4,9.8],fru:[9.6,17.4],bol:[17.2,21.8],cta:[21.6,26.2]};
+var E={intro:[0,3.6],bol:[3.4,8.6],verd:[8.4,14.6],fru:[14.4,21.8],cta:[21.6,26.2]}; // primero los bolsones
 
 function fmt(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function cl(x){return Math.max(0,Math.min(1,x))}
@@ -89,7 +89,7 @@ function lista(id,tit,cursiva,items,top,alto,gap,fn,fp){
 h+=lista('verd','Verduras',['Para la mesa','de Navidad'],VERD,760,128,22,54,60);
 h+=lista('fru','Frutas',['Frutas','de verano'],FRU,700,92,12,44,48);
 // 4. bolsones
-h+='<div class="abs escena" id="s-bol"><div class="abs" style="left:60px;right:60px;top:380px"><span class="pill" id="bol-pill">'+star+'Edición limitada</span><div class="h" id="bol-h" style="margin-top:18px;font-size:74px">¿Lo querés listo?<em style="font-size:118px">Bolsones de Fiestas</em></div></div>'+
+h+='<div class="abs escena" id="s-bol"><div class="abs" style="left:60px;right:60px;top:380px"><span class="pill" id="bol-pill">'+star+'Edición limitada</span><div class="h" id="bol-h" style="margin-top:18px;font-size:74px">Llegaron los<em style="font-size:118px">Bolsones de Fiestas</em></div></div>'+
  '<div class="abs lista" style="top:820px;gap:30px">'+BOL.map(function(b,i){return '<div class="bol" id="bol-f'+i+'"><img src="assets/'+b[0]+'.jpg"><div><div class="t"><small>Bolsón</small>'+b[1]+'</div><div class="pr">'+fmt(b[2])+'</div></div></div>'}).join('')+'</div></div>';
 // 5. cierre
 h+='<div class="abs escena" id="s-cta"><div class="abs c" style="left:40px;right:40px;top:380px"><div class="h" id="c-h">Hacé tu pedido<em>hoy</em></div>'+
