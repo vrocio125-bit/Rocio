@@ -100,14 +100,22 @@ if(cual==='todos'){
 h+=pie;
 document.getElementById('f').innerHTML=h;
 // Frutal Navideño: título centrado, Papá Noel arriba y la foto grande al medio
-if(cual==='frutal-navideno'){
+if(cual!=='todos'){
+ // Formato nuevo: título centrado, foto grande al medio, precio centrado con Papá Noel al lado, sin botón
  var ct=document.querySelector('.cont');ct.style.textAlign='center';ct.style.top='380px';
- document.querySelector('h1 em').style.fontSize='108px';
+ var em=document.querySelector('h1 em');em.style.fontSize='108px';em.style.whiteSpace='nowrap';
+ em.style.display='inline-block';while(em.offsetWidth>940&&parseFloat(em.style.fontSize)>70)em.style.fontSize=(parseFloat(em.style.fontSize)-4)+'px';em.style.display='block';
  var sa=document.querySelector('.santa');sa.style.top='1500px';sa.style.right='-14px';sa.style.width='290px';sa.style.zIndex='6';sa.src='santa-fade.png';sa.style.webkitMaskImage='none';sa.style.maskImage='none';
- var fo=document.querySelector('.foto2');fo.style.left='100px';fo.style.width='880px';fo.style.setProperty('--fy','690px');
- document.querySelector('.trae').style.setProperty('--ty','1272px');
  var w=document.querySelector('.pie .wa');if(w)w.remove();
- var pr=document.querySelector('.precio2');pr.style.flexDirection='column';pr.style.justifyContent='center';pr.style.gap='14px';pr.style.top='1600px';
+ var tr0=document.querySelector('.trae');
+ if(B[cual].items.length>12){ tr0.style.setProperty('--fl','27px'); tr0.querySelector('ul').style.rowGap='2px'; tr0.style.paddingTop='22px'; tr0.style.paddingBottom='22px'; }
+ var fTop=ct.getBoundingClientRect().bottom+44, th=tr0.offsetHeight, prH=181, gap=32;
+ var trBottomMax=1820-prH-24; var fh=Math.min(550,trBottomMax-th-gap-fTop); var fw=Math.min(880,Math.round(fh*1.6));
+ var fo=document.querySelector('.foto2');fo.style.width=fw+'px';fo.style.left=((1080-fw)/2)+'px';fo.style.setProperty('--fy',fTop+'px');
+ var trTop=fTop+fw/1.6+gap; tr0.style.setProperty('--ty',trTop+'px');
+ var pr=document.querySelector('.precio2');pr.style.flexDirection='column';pr.style.justifyContent='center';pr.style.gap='14px';
+ var trB=trTop+th, prTop=trB+Math.max(20,(1820-trB-prH)/2); pr.style.top=prTop+'px';
+ sa.style.top=Math.max(trB-40,prTop-70)+'px';
  window.__fijo=1;
 }
 // el precio va justo debajo de la lista (la del Completo es más larga)
