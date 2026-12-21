@@ -1346,3 +1346,7 @@ html { scroll-padding-top: calc(var(--topbar-h) + var(--cinta-h) + 12px); }
 @media (prefers-reduced-motion: reduce) { .fx-destellos::before { animation: none; } }
 .fx-destellos::before { opacity: 1; background-image: radial-gradient(circle, rgba(255, 228, 140, 1) 0 1.8px, transparent 2.6px), radial-gradient(circle, rgba(255, 236, 170, .85) 0 1.3px, transparent 2px), radial-gradient(circle, rgba(255, 255, 255, .75) 0 1px, transparent 1.6px); }
 .fx-destellos svg { filter: drop-shadow(0 0 6px rgba(255, 215, 110, .8)); }
+/* Puntitos quietos que se encienden y se apagan suave */
+.fx-destellos::before { animation: fx-prende 3.2s ease-in-out infinite; transform: none; }
+@keyframes fx-prende { 0%, 100% { opacity: .05; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fx-destellos::before { animation: none; opacity: .7; } }
