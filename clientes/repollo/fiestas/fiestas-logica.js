@@ -6,7 +6,6 @@
     h1.innerHTML = esc(F.titulo) + ' <em>' + esc(F.tituloCursiva) + '</em>';
     h1.insertAdjacentHTML('beforebegin', '<p class="fx-eyebrow">' + star + 'Especial Fiestas</p>');
     h1.insertAdjacentHTML('afterend',
-      '<p class="fx-lead">' + F.bajada + '</p>' +
       '<div class="fx-ctas"><a class="btn btn-amarillo btn-lg" href="#bolsones">Elegí tu bolsón<span class="btn-ico">' + ico('arrow-right') + '</span></a></div>' +
       '<p class="fx-chiquito">¿Algo suelto? Elegí por categoría</p>');
 
@@ -14,6 +13,7 @@
     function guirnalda() {
       var prop = [2.89, 3.575, 2.68, 2.825, 3.667, 2.733], anchos = [46, 34, 50, 46, 34, 50];
       var bajos = [70, 98, 60, 90, 74, 104, 66, 94, 80, 58, 100, 72, 88, 62, 96, 76];
+      // En la portada del celular cuelgan cortitas (ver CSS: .fx-guirnalda.fx-corta)
       var s = '';
       for (var i = 0; i < 16; i++) {
         var k = i % 6, w = anchos[k], h = Math.round(w * prop[k]);
@@ -21,8 +21,8 @@
       }
       return '<div class="fx-guirnalda" aria-hidden="true">' + s + '</div>';
     }
-    hero.insertAdjacentHTML('afterbegin', guirnalda());
-    // Papá Noel: chico arriba a la derecha en el celular, en lugar de la foto en la compu
+    hero.insertAdjacentHTML('afterbegin', guirnalda().replace('fx-guirnalda', 'fx-guirnalda fx-corta'));
+    // Papá Noel: al lado del título en el celular, en lugar de la foto en la compu
     txt.insertAdjacentHTML('afterbegin', '<img class="fx-santa" src="' + FXI.santa + '" alt="">');
     var av = $('.hero-avatar img', hero); if (av) { av.src = FXI.santa; av.parentNode.classList.add('fx-santa-grande'); }
     var d = document.createElement('div'); d.className = 'fx-destellos'; d.setAttribute('aria-hidden', 'true');

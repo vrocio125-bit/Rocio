@@ -38,3 +38,4 @@ Para actualizar precios: editar la lista y pedir que se republique la página y 
 - Recortes en PNG transparente en `fiestas/fotos/`. En la página van como WebP embebido en `fiestas/fiestas-img.js` (`var FXI`).
 - La guirnalda usa las esferas reales colgando de la cinta; el moño de cada bolsón es la foto; Papá Noel aparece arriba a la derecha en el celular y en lugar de la foto de Jesús en la compu.
 - `fiestas/build.py` arma la página: inserta css, datos, previo, cinta, `fiestas-img.js` + `fiestas-logica.js` en el HTML actual.
+- Portada compacta (pedido de Rocío): cinta blanca y finita (30px), sin bajada bajo el título, Papá Noel al lado del título en el celular, esferas chicas en la portada y sin guirnalda ni copete extra en "Bolsones" en el celular, para que el Bolsón de Fiestas asome en la primera pantalla.
