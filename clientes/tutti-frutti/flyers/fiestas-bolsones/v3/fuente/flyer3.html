@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Playfair+Display:ital,wght@1,700;1,800&display=swap">
+<style>
+:root{--rojo:#e0202c;--rojo2:#a50d1a;--vino:#8a0f19;--ama:#ffd23f;--verde:#14a44d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;color:#fff}
+.f{position:relative;width:1080px;height:1920px;overflow:hidden;background:
+ radial-gradient(circle at 20% 70%,rgba(255,255,255,.1) 0 3px,transparent 4px) 0 0/120px 110px,
+ radial-gradient(circle at 70% 30%,rgba(255,255,255,.08) 0 2px,transparent 3px) 0 0/90px 95px,
+ radial-gradient(900px 700px at 40% 62%,#f2353f,transparent 70%),linear-gradient(180deg,var(--rojo),var(--rojo2))}
+.foto{position:absolute;left:0;right:0;top:0;height:1010px;clip-path:ellipse(120% 100% at 50% 0)}
+.foto img{width:100%;height:100%;object-fit:cover;filter:saturate(1.35) contrast(1.08) brightness(1.03)}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,0,5,.3),transparent 20%)}
+.top{position:absolute;left:46px;right:46px;top:44px;display:flex;align-items:center;justify-content:space-between}
+.logo{width:150px;height:150px;border-radius:50%;background:#fff;padding:9px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.lim{color:#fff;font-weight:700;font-size:27px;padding:13px 26px;border-radius:99px;border:2px solid rgba(255,255,255,.85);background:rgba(120,0,10,.28);backdrop-filter:blur(6px);display:flex;gap:10px;align-items:center}
+.lim i{font-style:normal;color:var(--ama)}
+svg.guir{position:absolute;left:0;top:0;width:1080px;height:1200px;z-index:2;overflow:visible}
+.orn{position:absolute;z-index:3;transform-origin:50% 0;filter:drop-shadow(0 10px 10px rgba(60,0,0,.45))}
+.badge{position:absolute;right:38px;top:900px;width:330px;height:330px;border-radius:50%;background:var(--ama);color:var(--rojo2);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);box-shadow:0 0 0 10px rgba(255,255,255,.92),0 26px 40px rgba(80,0,0,.5);z-index:4}
+.badge small{font-weight:800;font-size:27px;line-height:1.1;text-align:center}
+.badge b{font-weight:900;font-size:72px;letter-spacing:-.04em;line-height:1;margin:6px 0 2px}
+.badge em{font-family:"Playfair Display",serif;font-weight:800;font-size:30px;color:var(--rojo)}
+.txt{position:absolute;left:64px;width:620px;top:1125px}.chico .txt{width:700px}
+.tag{font-family:"Playfair Display",serif;font-style:italic;font-weight:800;font-size:46px;color:var(--ama);line-height:1}
+h1{font-weight:900;font-size:112px;line-height:.95;letter-spacing:-.035em;margin-top:14px;text-shadow:0 6px 24px rgba(90,0,0,.35)}
+ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:40px}
+li{font-weight:700;font-size:33px;display:flex;align-items:center;gap:14px;line-height:1.1;white-space:nowrap}
+li::before{content:"";flex:none;width:32px;height:32px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23a50d1a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat}
+.chico h1{font-size:90px}.chico ul{gap:10px 16px;margin-top:30px}.chico li{font-size:28px;gap:11px}.chico li::before{width:28px;height:28px;background-size:19px}
+.santa{position:absolute;right:-70px;bottom:-30px;width:470px;z-index:1;filter:drop-shadow(-10px 18px 24px rgba(60,0,0,.45))}
+.cta{position:absolute;left:64px;bottom:150px;height:118px;padding:0 44px 0 34px;border-radius:99px;background:var(--verde);color:#fff;display:flex;align-items:center;gap:18px;font-weight:900;font-size:40px;box-shadow:0 0 0 6px rgba(255,255,255,.25),0 20px 34px -12px rgba(0,40,10,.6);z-index:5}
+.cta svg{width:56px;height:56px}
+.pie{position:absolute;left:64px;bottom:66px;font-size:30px;font-weight:700;color:#fff;z-index:5}
+.pie i{font-style:normal;color:var(--ama)}
+</style></head><body>
+<div class="f" id="f"></div>
+<script>
+{
+const D={
+ basico:{n:'Bolsón<br>Básico',s:'El de todos los días',img:'basico.jpg',pos:'73% 50%',p:'$14.900',it:['1 kg banana','1 kg manzana','1 kg pera','1 kg naranja']},
+ frutas2:{n:'Bolsón<br>Frutas N° 2',s:'Con ananá',img:'frutas2.jpg',pos:'70% 50%',p:'$22.900',it:['1 ananá','1 kg naranja','1 kg manzana','1 kg banana','1 kg durazno']},
+ rojos:{n:'Combo<br>Frutos Rojos',s:'Para compartir',img:'rojos.jpg',pos:'68% 50%',p:'$44.900',it:['Frutillas','Cerezas','Arándanos','1 ananá','6 naranjas','6 manzanas','6 bananas','6 duraznos','5 peras'],chico:1}
+};
+const d=D[location.hash.slice(1)]||D.basico;
+const wa='<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>';
+// guirnalda: cordón dorado que sigue la curva de la foto, con festones entre adornos
+const RX=1296,RY=1010,cy=x=>RY*Math.sqrt(1-((x-540)/RX)**2)+8;
+const xs=[-20,110,230,350,470,590,710,830,950,1100];
+let dpath=`M${xs[0]},${cy(xs[0])}`;
+for(let i=1;i<xs.length;i++){const a=xs[i-1],b=xs[i],m=(a+b)/2;dpath+=` Q${m},${(cy(a)+cy(b))/2+34} ${b},${cy(b)}`}
+const orn=[['naranja',110],['frutilla',230],['limon',350],['kiwi',470],['cereza',590]];
+const orns=orn.map(([n,x],i)=>`<img class="orn" src="adorno-${n}.webp" style="width:46px;left:${x-23}px;top:${cy(x)-6}px;transform:rotate(${i%2?5:-5}deg)">`).join('');
+const dots=xs.slice(1,-1).map(x=>`<circle cx="${x}" cy="${cy(x)}" r="7" fill="#ffd23f" stroke="#b8860b" stroke-width="1.5"/>`).join('');
+const f=document.getElementById('f');
+if(d.chico)f.classList.add('chico');
+f.innerHTML=`
+<div class="foto"><img src="${d.img}" style="object-position:${d.pos}"></div>
+<div class="top"><img class="logo" src="logo.webp"><span class="lim"><i>✦</i> Edición limitada</span></div>
+<svg class="guir"><path d="${dpath}" fill="none" stroke="#f3cf6a" stroke-width="4" stroke-linecap="round" style="filter:drop-shadow(0 3px 3px rgba(60,0,0,.4))"/>${dots}</svg>
+${orns}
+<div class="badge"><small>Especial<br>Fiestas</small><b>${d.p}</b><em>por bolsón</em></div>
+<img class="santa" src="tf-santa.webp">
+<div class="txt"><p class="tag">${d.s}</p><h1>${d.n}</h1>
+<ul>${d.it.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="cta">${wa} Pedilo al 351 819-7542</div>
+<p class="pie">Envíos <i>✦</i> Retiro en Saúl Moyano 133</p>`;
+}
+</script></body></html>
