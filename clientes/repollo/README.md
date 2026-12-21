@@ -30,4 +30,5 @@ Para actualizar precios: editar la lista y pedir que se republique la página y 
 - Portada roja, cinta dorada y bolsones navideños (moño y acebo; el Completo se muestra como "Bolsón de Fiestas"): https://claude.ai/artifact/V7LVXs817CcaNTqPNsRZuL
 - Código en [`fiestas/`](fiestas/): CSS, bloque `fiestas` de los datos (textos y fecha `hasta`) y lógica.
 - Se apaga solo después del 6/1/2027: vuelve la portada "¿Qué pedimos hoy?" y la cinta de siempre.
+- Cinta: con varias frases se pone una sola vez por tramo (`frase` en vez de `frase + frase + frase`); una tira muy larga el iPhone no la dibuja.
 - Todavía no está en la página publicada ni en Netlify.
