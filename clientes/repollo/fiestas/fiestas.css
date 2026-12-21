@@ -144,3 +144,6 @@
 .fx-lista { margin: 14px 0 0; text-align: center; }
 .fx-lista a { font-weight: 700; color: var(--verde); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--oro); }
 @media (min-width: 1100px) { .es-fiestas .carrusel { grid-template-columns: repeat(3, 1fr); } }
+/* Fotos de los bolsones de Fiestas: se ven enteras (son 16:10) */
+.es-fiestas .carrusel .bolson-card .bolson-media .media { --ar: 16 / 10; }
+.es-fiestas .carrusel .bolson-card .bolson-media .media img { object-position: 50% 50%; }

@@ -3,6 +3,7 @@
   if (enFiestas) (function () {
     // Todos los bolsones juntos en una sola tira (sin tarjeta destacada aparte)
     resto = bolsones.slice();
+    resto.forEach(function (b) { if (FXI['foto-' + b.id]) b.foto = FXI['foto-' + b.id]; }); // foto propia de cada bolsón de Fiestas
     $('#bolson-estrella').innerHTML = '';
     carrusel.innerHTML = resto.map(function (b, i) { return tarjetaHTML(b, 'bolson', i, false); }).join('');
     var hm = $('.carrusel-head .h-mini'); if (hm) hm.textContent = 'Elegí tu bolsón';
