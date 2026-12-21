@@ -1457,3 +1457,8 @@ html { scroll-padding-top: calc(var(--topbar-h) + var(--cinta-h) + 12px); }
 .fx-cant output { min-width: 28px; text-align: center; font-weight: 800; font-size: 1.15rem; }
 .fx-hoja-pie .fx-hoja-pedir { width: 100%; }
 .es-fiestas #carrusel .fx-compacta .fx-quedan { white-space: nowrap; }
+/* Esquinas de la foto en las filas (iPhone): recorte explícito */
+.es-fiestas #carrusel .fx-compacta { isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); }
+.es-fiestas #carrusel .fx-compacta .bolson-media,
+.es-fiestas #carrusel .fx-compacta .bolson-media .media,
+.es-fiestas #carrusel .fx-compacta .bolson-media img { border-radius: 22px 0 0 22px; overflow: hidden; }
