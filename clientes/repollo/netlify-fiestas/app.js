@@ -451,6 +451,80 @@ function iniciarRepollo() {
         var su = $('[data-sumar]', c); if (su) su.remove();
       }
     });
+    // Fiestas · tarjeta corta + ventana de detalle de cada bolsón (se abre desde abajo)
+    (function () {
+      var hoja = document.createElement('dialog');
+      hoja.className = 'fx-hoja'; hoja.id = 'fx-hoja'; hoja.setAttribute('aria-labelledby', 'fx-hoja-t');
+      document.body.appendChild(hoja);
+      var porId = {}; resto.forEach(function (b) { porId[b.id] = b; });
+      resto.forEach(function (b) {
+        var c = $('#bolson-' + b.id); if (!c || b.sinPrecio) return;
+        c.classList.add('fx-compacta');
+        $('h3', c).insertAdjacentHTML('afterend', '<p class="fx-trae">Trae ' + b.contenido.length + ' productos</p>');
+        var ac = $('.acciones', c);
+        ac.insertAdjacentHTML('afterbegin', '<button type="button" class="btn btn-claro btn-lg fx-ver" data-fx-ver="' + esc(b.id) + '">Ver qué trae</button>');
+        var pe = $('.pedir-uno', ac); if (pe) pe.firstChild.textContent = 'Pedir';
+      });
+      function abrir(id) {
+        var b = porId[id], c = $('#bolson-' + id); if (!b || !c) return;
+        var img = $('.bolson-media img', c), src = img ? (img.currentSrc || img.src) : '';
+        var av = b.aviso != null ? b.aviso : F.aviso;
+        hoja.innerHTML =
+          '<div class="fx-hoja-in">' +
+            '<div class="fx-hoja-tira" aria-hidden="true"></div>' +
+            '<button type="button" class="fx-hoja-x" aria-label="Cerrar">' + ico('x') + '</button>' +
+            '<div class="fx-hoja-scroll">' +
+              '<div class="fx-hoja-foto">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(b.nombre) + '">' : '') + '<span class="fx-edicion">✦ Edición limitada</span></div>' +
+              '<div class="fx-hoja-cuerpo">' +
+                '<h3 id="fx-hoja-t">' + esc(b.nombre) + '</h3>' +
+                (av ? '<p class="fx-quedan"><i aria-hidden="true"></i>' + esc(av) + '</p>' : '') +
+                '<p class="fx-hoja-sub">Lo que trae · ' + b.contenido.length + ' productos</p>' +
+                '<ul class="fx-hoja-lista">' + b.contenido.map(function (x) { return '<li><span aria-hidden="true">' + esc(x.emoji || '✓') + '</span>' + esc(x.texto) + '</li>'; }).join('') + '</ul>' +
+              '</div>' +
+            '</div>' +
+            '<div class="fx-hoja-pie">' +
+              '<div class="fx-hoja-precio"><p class="precio">' + precio(b.precio) + '</p><span class="tag-envio">' + ico('truck') + 'Envío gratis</span></div>' +
+              '<a class="btn btn-rojo btn-lg pedir-uno" data-tipo="bolson" data-id="' + esc(b.id) + '" href="' + waLink(mensajeUno(b)) + '" target="_blank" rel="noopener">Pedir ahora<span class="btn-ico">' + ico('arrow-right') + '</span></a>' +
+              '<button type="button" class="fx-hoja-sumar" data-sumar="bolson" data-id="' + esc(b.id) + '">' + ico('plus') + 'Sumarle productos</button>' +
+            '</div>' +
+          '</div>';
+        if (typeof hoja.showModal === 'function') hoja.showModal(); else hoja.setAttribute('open', '');
+        document.documentElement.style.overflow = 'hidden';
+        try { history.pushState({ fxHoja: 1 }, ''); } catch (e) {}
+      }
+      function cerrar() { if (hoja.open) { if (typeof hoja.close === 'function') hoja.close(); else { hoja.removeAttribute('open'); hoja.dispatchEvent(new Event('close')); } } }
+      hoja.addEventListener('close', function () {
+        if (!panel.open) document.documentElement.style.overflow = '';
+        hoja.style.transform = '';
+        if (history.state && history.state.fxHoja) { try { history.back(); } catch (e) {} }
+      });
+      window.addEventListener('popstate', function () { if (hoja.open) cerrar(); });
+      hoja.addEventListener('click', function (e) {
+        if (e.target === hoja || e.target.closest('.fx-hoja-x')) { cerrar(); return; }
+        if (e.target.closest('.pedir-uno, [data-sumar]')) cerrar();
+      });
+      carrusel.addEventListener('click', function (e) {
+        var v = e.target.closest('[data-fx-ver]');
+        if (v) { abrir(v.getAttribute('data-fx-ver')); return; }
+        if (e.target.closest('a, button')) return;
+        var card = e.target.closest('.fx-compacta');
+        if (card) abrir(card.id.replace('bolson-', ''));
+      });
+      // Deslizar hacia abajo para cerrar (celular)
+      var y0 = null, dy = 0;
+      hoja.addEventListener('touchstart', function (e) {
+        var sc = $('.fx-hoja-scroll', hoja);
+        if (e.target.closest('.fx-hoja-tira, .fx-hoja-foto') || (sc && sc.scrollTop <= 0 && !e.target.closest('.fx-hoja-pie'))) { y0 = e.touches[0].clientY; dy = 0; }
+      }, { passive: true });
+      hoja.addEventListener('touchmove', function (e) {
+        if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0);
+        if (dy > 6) hoja.style.transform = 'translateY(' + dy + 'px)';
+      }, { passive: true });
+      hoja.addEventListener('touchend', function () {
+        if (y0 == null) return; y0 = null;
+        if (dy > 110) cerrar(); else hoja.style.transform = '';
+      });
+    })();
     var hero = $('#inicio'), txt = $('.hero-txt', hero), h1 = $('h1', txt);
     var star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z"/></svg>';
     h1.innerHTML = esc(F.titulo) + ' <em>' + esc(F.tituloCursiva) + '</em>';
