@@ -68,7 +68,8 @@ h1 em{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-st
 var B={
  'completo-navidad':{nombre:'Completo Navidad',precio:'39.999',items:['2 kg papas','1 kg cebollas','1 kg zanahorias','1 kg tomates','1 kg limones','1 kg remolachas','1 kg zapallitos','2 choclos','2 acelgas','1 ajo','Perejil','1 lechuga','1 kg naranjas','1 kg manzanas','1 kg bananas','1 kg peras']},
  'ensalada-fruta':{nombre:'Ensalada de Fruta',precio:'32.900',items:['1 kg naranjas','1 kg manzanas','1 kg bananas','1 kg peras','500 g duraznos','1 ananá','250 g frutillas','1 bandeja de arándanos','250 g cerezas','3 kiwis']},
- 'clerico':{nombre:'Clericó',precio:'30.900',items:['1 kg manzanas','1 kg bananas','1 kg peras','1 kg naranjas','500 g duraznos','1 ananá','1 bandeja de arándanos','3 kiwis','250 g uvas blancas','250 g uvas Red Globe']}
+ 'clerico':{nombre:'Clericó',precio:'30.900',items:['1 kg manzanas','1 kg bananas','1 kg peras','1 kg naranjas','500 g duraznos','1 ananá','1 bandeja de arándanos','3 kiwis','250 g uvas blancas','250 g uvas Red Globe']},
+ 'frutal-navideno':{nombre:'Frutal Navideño',precio:'19.900',items:['1 kg naranjas','1 kg manzanas','1 kg bananas','1 kg peras','500 g duraznos','1 ananá o 1 bandeja de arándanos']}
 };
 var cual=location.hash.slice(1)||'completo-navidad';
 var star='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z"/></svg>';
@@ -78,20 +79,20 @@ var wa='<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="curr
 var prop=[2.89,3.575,2.68,2.825,3.667,2.733];
 var bolas=[[0,40,92,190],[1,170,66,250],[2,290,104,150],[5,690,104,160],[4,820,66,240],[3,940,92,196]];
 var h='<div class="cinta"><span>Pedí tu bolsón <b>para las Fiestas</b></span><i>✦</i><span>Envíos <b>gratis</b></span></div>';
-h+='<div class="bolas">'+bolas.map(function(b){var alto=Math.round(b[2]*prop[b[0]]);return '<img src="assets/bola'+b[0]+'.png" style="left:'+b[1]+'px;width:'+b[2]+'px;top:'+(b[3]-alto)+'px">'}).join('')+'</div>';
+h+='<div class="bolas">'+bolas.map(function(b){var alto=Math.round(b[2]*prop[b[0]]);return '<img src="bola'+b[0]+'.png" style="left:'+b[1]+'px;width:'+b[2]+'px;top:'+(b[3]-alto)+'px">'}).join('')+'</div>';
 [[40,520,34],[1000,470,26],[990,760,18],[30,1420,22],[600,1440,30],[520,640,16]].forEach(function(p){h+='<span class="sp" style="left:'+p[0]+'px;top:'+p[1]+'px;width:'+p[2]+'px;height:'+p[2]+'px">'+star+'</span>'});
-h+='<img class="logo" src="assets/logo.png" alt="Repollo">';
+h+='<img class="logo" src="logo.png" alt="Repollo">';
 var pie='<div class="pie"><span class="wa"><b>'+wa+'</b>Pedí al 351 806-4617</span><span class="ubi">Saúl Moyano esq. General Cabrera · La Calera</span></div>';
 if(cual==='todos'){
  h+='<div class="cont"><span class="pill">'+star+'Edición limitada</span><h1 style="max-width:620px">Bolsones para<em>tus Fiestas</em></h1></div>';
- h+='<img class="santa" src="assets/santa.png" style="right:-26px;top:300px;width:370px">';
- h+='<div class="lista">'+Object.keys(B).map(function(k){var b=B[k];return '<div class="row"><img src="assets/'+k+'.jpg"><div><div class="t"><small>Bolsón</small>'+b.nombre+'</div><div class="p">$'+b.precio+'</div></div></div>'}).join('')+'</div>';
+ h+='<img class="santa" src="santa.png" style="right:-26px;top:300px;width:370px">';
+ h+='<div class="lista">'+Object.keys(B).map(function(k){var b=B[k];return '<div class="row"><img src="'+k+'.jpg"><div><div class="t"><small>Bolsón</small>'+b.nombre+'</div><div class="p">$'+b.precio+'</div></div></div>'}).join('')+'</div>';
  h+='<div class="precio" style="top:1612px;left:0;right:0;text-align:center"><span class="env">'+truck+'Envío gratis a toda La Calera</span></div>';
 }else{
  var b=B[cual];
  h+='<div class="cont"><span class="pill">'+star+'Edición limitada</span><h1>Bolsón<em>'+b.nombre+'</em></h1></div>';
- h+='<div class="foto2"><img src="assets/'+cual+'.jpg"></div>';
- h+='<img class="santa" src="assets/santa.png" style="right:-30px;top:630px;width:390px">';
+ h+='<div class="foto2"><img src="'+cual+'.jpg"></div>';
+ h+='<img class="santa" src="santa.png" style="right:-30px;top:630px;width:390px">';
  var chk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
  h+='<div class="trae"><p>Lo que trae · '+b.items.length+' productos</p><ul>'+b.items.map(function(t){return '<li>'+chk+t+'</li>'}).join('')+'</ul></div>';
  h+='<div class="precio2"><span class="n">$'+b.precio+'</span><span class="env">'+truck+'Envío gratis a toda La Calera</span></div>';
