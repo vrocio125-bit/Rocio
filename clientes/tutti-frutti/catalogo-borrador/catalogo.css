@@ -448,3 +448,31 @@ body.tfx-on .tfc-bol-precio.is-desc { display: block; }
 .tfc-antes2 { margin: 0 0 2px; font-size: .9rem; color: rgba(32, 37, 32, .55); }
 .tfc-antes2 s { font-weight: 700; text-decoration-thickness: 2px; text-decoration-color: #e0261f; }
 .tfc-off { flex: none; padding: 7px 12px; border-radius: 10px; background: #e0261f; color: #fff; font-weight: 800; font-size: .95rem; letter-spacing: .02em; transform: rotate(-3deg); box-shadow: 0 6px 14px -6px rgba(200, 0, 0, .7); }
+
+/* ===== 21/12 · Versión más delicada ===== */
+:root { --rojo: #b3262f; --rojo2: #7c1219; --oro: #efc25a; --oro2: #f7dc93; }
+/* Rojo más profundo, menos chillón */
+body.tfx-on .tfx-portada {
+  background: radial-gradient(380px 300px at 85% 40%, rgba(247, 210, 120, .22), transparent 70%), radial-gradient(520px 420px at 0% 100%, rgba(40, 0, 0, .3), transparent 70%), linear-gradient(175deg, #bd2f37 0%, #a1222b 48%, #7c1219 100%);
+}
+.tfx-portada::after { opacity: .45; }
+.tfx-cinta { background: rgba(60, 0, 4, .18); border-block: 0; border-bottom: 1px solid rgba(247, 220, 147, .22); }
+.tfx-cinta span, .tfx-cinta i { font-weight: 600; font-size: .86rem; color: rgba(255, 255, 255, .92); }
+.tfx-h1 { font-weight: 700 !important; letter-spacing: -.015em; text-shadow: none; }
+.tfx-pill { box-shadow: none; font-weight: 700; }
+/* Botón: sin aros, solo luz suave de fondo */
+.tfx-cta { box-shadow: 0 0 22px 2px rgba(247, 205, 100, .45), 0 10px 22px -12px rgba(50, 0, 0, .55); font-weight: 700; }
+.tfx-cta::before { inset: -10px; background: radial-gradient(closest-side, rgba(247, 210, 120, .35), transparent); }
+@keyframes tfx-pulso { 0%, 100% { opacity: .4; scale: .97; } 50% { opacity: .85; scale: 1.03; } }
+/* Tarjetas: sin borde, solo luz roja suave detrás */
+body.tfx-on .tfc-bol, body.tfx-on .tfc-bol.is-star, body.tfx-on .tfc-bol:has(.is-fx), body.tfx-on .tfc-bol.is-on {
+  box-shadow: 0 0 34px 0 rgba(190, 40, 50, .26), 0 18px 34px -22px rgba(90, 0, 0, .35);
+}
+body.tfx-on .tfc-bol-body h3 { font-weight: 700 !important; }
+body.tfx-on .tfc-bol-tag.is-fx { background: rgba(255, 255, 255, .94); color: var(--rojo); box-shadow: 0 4px 12px -6px rgba(90, 0, 0, .45); font-weight: 700; letter-spacing: .04em; text-transform: none; font-size: .78rem; }
+body.tfx-on .tfc-bol-tag.is-fx .tfc-ico { fill: var(--oro); }
+body.tfx-on .tfc-bol-precio .tfc-pr-fila b { color: var(--rojo); font-weight: 700; }
+.tfc-antes2 s { text-decoration-thickness: 1.5px; text-decoration-color: rgba(179, 38, 47, .7); font-weight: 600; }
+.tfc-off { transform: none; border-radius: 999px; padding: 5px 11px; background: #fbe9ea; color: var(--rojo); font-weight: 700; font-size: .85rem; box-shadow: none; }
+body.tfx-on .tfc-bol-pedir { background: #24583a; box-shadow: 0 10px 20px -14px rgba(20, 60, 35, .9); font-weight: 600; }
+body.tfx-on #bolsones .wrap > p.font-mano { font-weight: 600; }
