@@ -42,3 +42,4 @@ Catálogo estilo Repollo para la landing de Tutti Frutti. Precios cargados de la
 - Tarjetas blancas con borde dorado fino, foto en arco, precio en naranja, "Edición limitada" sutil.
 - Cierre de la página en verde de la marca.
 - Respaldo de la versión roja: `catalogo-v3-rojo.js` / `catalogo-v3-rojo.css`.
+- 21/12: a pedido de Rocío se volvió a la versión roja (el estilo elegante no quedó). Flyers v4 sin los adornos colgando.
