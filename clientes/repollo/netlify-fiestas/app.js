@@ -441,6 +441,7 @@ function iniciarRepollo() {
     resto.forEach(function (b) {
       var c = $('#bolson-' + b.id); if (!c) return;
       if (b.edicion) $('h3', c).insertAdjacentHTML('beforebegin', '<span class="fx-edicion">✦ Edición limitada</span>');
+      var av = b.edicion ? (b.aviso != null ? b.aviso : F.aviso) : ''; if (av) { var pr = $('.precio-row', c); if (pr) pr.insertAdjacentHTML('beforebegin', '<p class="fx-quedan"><i aria-hidden="true"></i>' + esc(av) + '</p>'); }
       if (b.sinPrecio) {
         $('.precio-row', c).innerHTML = '<p class="precio fx-consultar">Precio a confirmar<small>Consultanos por WhatsApp</small></p>';
         var bt = $('.pedir-uno', c);

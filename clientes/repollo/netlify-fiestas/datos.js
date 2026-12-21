@@ -216,6 +216,9 @@ window.REPOLLO = {
       { hasta: "2026-12-24T14:00", texto: "Pedidos para Nochebuena <b>hasta el 24 a las 14 hs</b>" },
       { hasta: "2026-12-31T14:00", texto: "Pedidos para Fin de Año <b>hasta el 31 a las 14 hs</b>" }
     ],
+    /* Aviso de urgencia en cada bolsón de Fiestas (arriba del precio).
+       Se puede cambiar por bolsón con  aviso: "Quedan pocos"  o  aviso: ""  para sacarlo. */
+    aviso: "Últimas unidades",
     soloFiestas: true,
     bolsones: [
       {
