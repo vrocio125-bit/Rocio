@@ -1336,3 +1336,13 @@ html { scroll-padding-top: calc(var(--topbar-h) + var(--cinta-h) + 12px); }
 /* 21/12 · Bolsones de Fiestas: sin borde, solo la luz neón dorada detrás */
 .es-fiestas .bolson-card { box-shadow: 0 0 22px 4px rgba(255, 206, 60, .55), 0 0 48px 10px rgba(255, 190, 30, .22), 0 22px 44px -22px rgba(120, 20, 10, .3); }
 .es-fiestas .carrusel .bolson-card.is-active, .es-fiestas .bolson-card.is-star { box-shadow: 0 0 26px 6px rgba(255, 210, 70, .7), 0 0 56px 14px rgba(255, 190, 30, .3), 0 34px 60px -28px rgba(120, 20, 10, .4); }
+
+/* 21/12 · Cinta sin borde dorado, separador con puntito y más brillo en la portada roja */
+.es-fiestas .cinta { border-bottom: 0; }
+.es-fiestas .cinta-tramo > span i { font-style: normal; font-size: .8em; color: var(--rojo-fx); }
+.fx-destellos::before { content: ""; position: absolute; inset: 0; opacity: .75; animation: fx-titila 4.8s ease-in-out infinite;
+  background-image: radial-gradient(circle, rgba(255, 236, 170, .95) 0 1.2px, transparent 2px), radial-gradient(circle, rgba(255, 236, 170, .7) 0 1px, transparent 1.6px), radial-gradient(circle, rgba(255, 255, 255, .6) 0 .8px, transparent 1.4px);
+  background-size: 97px 113px, 61px 71px, 43px 53px; background-position: 0 0, 23px 37px, 11px 19px; }
+@media (prefers-reduced-motion: reduce) { .fx-destellos::before { animation: none; } }
+.fx-destellos::before { opacity: 1; background-image: radial-gradient(circle, rgba(255, 228, 140, 1) 0 1.8px, transparent 2.6px), radial-gradient(circle, rgba(255, 236, 170, .85) 0 1.3px, transparent 2px), radial-gradient(circle, rgba(255, 255, 255, .75) 0 1px, transparent 1.6px); }
+.fx-destellos svg { filter: drop-shadow(0 0 6px rgba(255, 215, 110, .8)); }

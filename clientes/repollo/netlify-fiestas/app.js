@@ -152,7 +152,7 @@ function iniciarRepollo() {
 
   // Cinta en movimiento
   var frase = enFiestas && F.cinta && F.cinta.length
-    ? F.cinta.map(function (t) { return '<span>' + t + '<i>✦</i></span>'; }).join('')
+    ? F.cinta.map(function (t) { return '<span>' + t + '<i>•</i></span>'; }).join('')
     : '<span>Envíos a todas las zonas de La Calera <b>gratis</b></span>';
   // Con varias frases va una sola vez por tramo: una tira muy larga el iPhone no la dibuja.
   var tramo = '<span class="cinta-tramo" aria-hidden="true">' + (enFiestas && F.cinta && F.cinta.length > 1 ? frase : frase + frase + frase) + '</span>';
@@ -480,7 +480,7 @@ function iniciarRepollo() {
     txt.insertAdjacentHTML('afterbegin', '<img class="fx-santa" src="' + FXI.santa + '" alt="">');
     var av = $('.hero-avatar img', hero); if (av) { av.src = FXI.santa; av.parentNode.classList.add('fx-santa-grande'); }
     var d = document.createElement('div'); d.className = 'fx-destellos'; d.setAttribute('aria-hidden', 'true');
-    [['88%', '30%', 22], ['93%', '52%', 14], ['76%', '62%', 12], ['4%', '82%', 14], ['60%', '88%', 16], ['50%', '24%', 10]]
+    [['88%', '30%', 22], ['93%', '52%', 14], ['76%', '62%', 12], ['4%', '82%', 14], ['60%', '88%', 16], ['50%', '24%', 10], ['8%', '38%', 12], ['22%', '18%', 9], ['36%', '44%', 8], ['68%', '14%', 12], ['82%', '78%', 10], ['30%', '92%', 12], ['14%', '62%', 8], ['96%', '90%', 12], ['44%', '70%', 9], ['56%', '50%', 7]]
       .forEach(function (p) { d.insertAdjacentHTML('beforeend', star.replace('<svg ', '<svg style="left:' + p[0] + ';top:' + p[1] + ';width:' + p[2] + 'px;height:' + p[2] + 'px" ')); });
     hero.appendChild(d);
 
