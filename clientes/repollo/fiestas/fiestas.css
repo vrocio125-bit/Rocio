@@ -30,7 +30,11 @@
 
 /* Guirnalda de esferas (portada y bolsones) */
 .fx-guirnalda { position: absolute; left: 0; right: 0; top: 0; height: 110px; z-index: 0; pointer-events: none; }
-.fx-guirnalda svg { width: 100%; height: 100%; display: block; }
+.fx-guirnalda { overflow: hidden; --n: 8; }
+.fx-guirnalda img { position: absolute; left: calc((var(--i) + .5) / var(--n) * 100%); margin-left: -23px; height: auto; filter: drop-shadow(0 6px 6px rgba(60, 0, 0, .3)); }
+.fx-guirnalda img:nth-child(n+9) { display: none; }
+.es-fiestas .hero .fx-guirnalda { --n: 6; }
+.es-fiestas .hero .fx-guirnalda img:nth-child(n+5) { display: none; }
 .es-fiestas .hero .fx-guirnalda { top: calc(var(--topbar-h) + 40px); }
 .fx-destellos { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .fx-destellos svg { position: absolute; color: var(--oro-2); animation: fx-titila 3.6s ease-in-out infinite; }
@@ -51,8 +55,8 @@
 .es-fiestas .precio-antes .desc-badge, .es-fiestas .desc-badge { background: var(--rojo-fx) !important; color: #fff !important; }
 .es-fiestas .bolson-card .tag-envio { background: linear-gradient(180deg, var(--oro-2), var(--oro)); }
 .es-fiestas .cinta-bolson { box-shadow: 0 4px 12px -4px rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(246, 211, 107, .8); }
-.fx-mono { position: absolute; z-index: 4; left: 10px; top: 8px; width: 74px; height: 60px; filter: drop-shadow(0 6px 8px rgba(80, 0, 0, .35)); pointer-events: none; }
-.bolson-card.is-star .fx-mono { width: 96px; height: 78px; }
+.fx-mono { position: absolute; z-index: 4; left: 8px; top: 6px; width: 58px; height: auto; filter: drop-shadow(0 6px 8px rgba(80, 0, 0, .35)); pointer-events: none; transform: rotate(-8deg); }
+.bolson-card.is-star .fx-mono { width: 78px; }
 .fx-acebo { position: absolute; z-index: 4; right: 14px; bottom: -14px; width: 70px; height: 40px; pointer-events: none; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .25)); }
 .bolson-body { position: relative; }
 
@@ -61,4 +65,15 @@
   .fx-guirnalda { height: 140px; }
   .es-fiestas .bolsones { padding-top: 150px; }
 }
-@media (prefers-reduced-motion: reduce) { .fx-destellos svg, .fx-balanceo { animation: none; } }
+/* Papá Noel */
+.es-fiestas .hero-txt { position: relative; }
+.fx-santa { position: absolute; right: -8px; bottom: calc(100% - 46px); width: 126px; height: auto; z-index: 1; pointer-events: none;
+  filter: drop-shadow(0 10px 14px rgba(60, 0, 0, .35));
+  -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent);
+  transform-origin: 50% 100%; animation: fx-santa-in .8s cubic-bezier(.3, 1.4, .5, 1) .3s both; }
+@keyframes fx-santa-in { from { opacity: 0; transform: translateY(14px) scale(.9); } to { opacity: 1; transform: none; } }
+.fx-santa-grande img { -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); filter: drop-shadow(0 24px 30px rgba(60, 0, 0, .4)) !important; }
+.es-fiestas .hero-avatar::before { background: radial-gradient(circle, rgba(246, 211, 107, .55), rgba(246, 211, 107, 0) 70%) !important; }
+@media (min-width: 700px) { .fx-guirnalda, .es-fiestas .hero .fx-guirnalda { --n: 16; } .fx-guirnalda img:nth-child(n+5) { display: block; } }
+@media (min-width: 900px) { .fx-santa { display: none; } }
+@media (prefers-reduced-motion: reduce) { .fx-destellos svg, .fx-balanceo, .fx-santa { animation: none; } }
