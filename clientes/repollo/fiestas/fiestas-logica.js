@@ -7,7 +7,8 @@
     h1.insertAdjacentHTML('beforebegin', '<p class="fx-eyebrow">' + star + 'Especial Fiestas</p>');
     h1.insertAdjacentHTML('afterend',
       '<div class="fx-ctas"><a class="btn btn-amarillo btn-lg" href="#bolsones">Elegí tu bolsón<span class="btn-ico">' + ico('arrow-right') + '</span></a></div>' +
-      '<p class="fx-chiquito">¿Algo suelto? Elegí por categoría</p>');
+      '<p class="fx-chiquito">¿Algo suelto? Elegí por categoría</p>' +
+      '<a class="fx-suelto" href="#pedido">¿Algo suelto? Comprá por categoría<span aria-hidden="true"> →</span></a>');
 
     // Esferas reales colgando de la cinta (fotos recortadas)
     function guirnalda() {

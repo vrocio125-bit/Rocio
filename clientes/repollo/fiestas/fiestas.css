@@ -85,6 +85,16 @@
   .es-fiestas .bolsones .eyebrow { display: none; }
   .es-fiestas .bolsones .sec-head { margin-bottom: 18px; }
   .es-fiestas .bolsones { padding-top: 22px; }
+  /* Primera pantalla limpia: título + Papá Noel + un botón */
+  .es-fiestas .hero { padding-top: calc(var(--topbar-h) + var(--cinta-h) + 30px); padding-bottom: 30px; }
+  .es-fiestas .hero .fx-guirnalda, .es-fiestas .hero .fx-destellos, .es-fiestas .fx-eyebrow,
+  .es-fiestas .hero .accesos, .es-fiestas .fx-chiquito, .es-fiestas .bolsones .tag-envio { display: none; }
+  .es-fiestas .hero h1 { padding-right: 118px; min-height: 152px; margin-bottom: 18px; }
+  .es-fiestas .fx-santa { top: -10px; width: 132px; }
+}
+.fx-suelto { display: none; }
+@media (max-width: 899px) {
+  .es-fiestas .fx-suelto { display: block; margin-top: 14px; text-align: center; font-size: .92rem; font-weight: 600; color: rgba(255, 255, 255, .9); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(246, 211, 107, .7); }
 }
 .fx-santa { position: absolute; right: -10px; top: -26px; width: 124px; height: auto; z-index: 1; pointer-events: none;
   filter: drop-shadow(0 10px 14px rgba(60, 0, 0, .35));
