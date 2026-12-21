@@ -27,17 +27,15 @@
   var BOLSONES = [
     { id: 'express', nombre: 'Bolsón Express', etiqueta: 'Rápido y práctico', foto: 'images/bolson-express.webp', precio: 10900, porSeparado: 14300, cinta: 'Ahorrás 24%',
       contenido: ['1 kg de papa', '1 kg de cebolla', '1 kg de tomate', '1 kg de zanahoria', '1 lechuguín', '½ docena de huevos'] },
-    { id: 'basico', nombre: 'Bolsón Básico', etiqueta: 'El de todos los días', foto: 'images/bolson-frutas.webp', precio: 14900,
-      contenido: ['1 kg de banana', '1 kg de manzana', '1 kg de pera', '1 kg de naranja'] },
-    { id: 'frutas-2', nombre: 'Bolsón Frutas N° 2', etiqueta: 'Con ananá', foto: 'images/bolson-frutas.webp', precio: 22900,
-      contenido: ['1 ananá', '1 kg de naranja', '1 kg de manzana', '1 kg de banana boliviana', '1 kg de durazno'] },
+    { id: 'frutas-1', nombre: 'Bolsón Frutas N° 1', etiqueta: 'De temporada', foto: 'images/bolson-frutas.webp', precio: 11900, porSeparado: 14300, cinta: 'Ahorrás 17%',
+      contenido: ['1 kg de banana', '1 kg de naranja', '1 kg de manzana', '1 kg de pera'] },
+    { id: 'frutas-2', nombre: 'Bolsón Frutas N° 2', etiqueta: 'De temporada', foto: 'images/bolson-frutas.webp', precio: 17900, cinta: 'Con frutillas',
+      contenido: ['1 kg de naranja', '1 kg de banana', '1 kg de manzana', '½ kg de frutilla'] },
     { id: 'frutas-3', nombre: 'Bolsón Frutas N° 3', etiqueta: 'El más frutal', foto: 'images/bolson-frutas.webp', precio: 23900, cinta: 'Más variedad',
       contenido: ['1 kg de banana', '1 kg de manzana', '1 kg de naranja', '1 kg de pera', '3 kiwis', '¼ kg de frutilla', '1 mango'] },
     { id: 'completo', nombre: 'Bolsón Completo', etiqueta: 'El más completo', foto: 'images/bolson-completo.webp', precio: 41900, porSeparado: 47700, cinta: 'Ahorrás 12%', destacado: true,
       contenido: ['1 kg de remolacha', '1 kg de zapallito', '1 kg de tomate', '2 kg de papa', '1 kg de cebolla', '1 kg de limón', '1 kg de zanahoria',
-        '1 pimiento rojo', '1 pimiento verde', '1 ajo XXL', 'Perejil', '1 kg de naranja', '1 kg de banana', '1 kg de manzana', '1 melón'] },
-    { id: 'frutos-rojos', nombre: 'Combo Frutos Rojos', etiqueta: 'Para compartir', foto: 'images/bolson-frutas.webp', precio: 44900,
-      contenido: ['Frutillas', 'Cerezas', 'Arándanos', '1 ananá', '6 naranjas', '6 manzanas', '6 bananas', '6 duraznos', '5 peras'] }
+        '1 pimiento rojo', '1 pimiento verde', '1 ajo XXL', 'Perejil', '1 kg de naranja', '1 kg de banana', '1 kg de manzana', '1 melón'] }
   ];
 
   /* ---------- FIESTAS ----------
@@ -46,11 +44,16 @@
      Después vuelve sola a la portada de siempre.                    */
   var FIESTAS = { hasta: '2027-01-06' };
   var enFiestas = new Date() < new Date(FIESTAS.hasta + 'T23:59:59-03:00');
+  // Durante las Fiestas se muestran SOLO estos (pedido de Rocío 21/12). Después vuelven los de siempre.
   var BOLSONES_FIESTAS = [
-    // Se cargan cuando estén los bolsones de Fiestas de Tutti Frutti, por ejemplo:
-    // { id: 'navidad', nombre: 'Bolsón Navidad', foto: 'images/fiestas/navidad.webp', precio: 0, contenido: [...] }
+    { id: 'basico', nombre: 'Bolsón Básico', etiqueta: 'El de todos los días', foto: 'images/bolson-frutas.webp', precio: 14900,
+      contenido: ['1 kg de banana', '1 kg de manzana', '1 kg de pera', '1 kg de naranja'] },
+    { id: 'frutas-fiestas', nombre: 'Bolsón Frutas N° 2', etiqueta: 'Con ananá', foto: 'images/fruta-estacion.webp', precio: 22900,
+      contenido: ['1 ananá', '1 kg de naranja', '1 kg de manzana', '1 kg de banana', '1 kg de durazno'] },
+    { id: 'frutos-rojos', nombre: 'Combo Frutos Rojos', etiqueta: 'Para compartir', foto: 'images/fruta-frutillas.webp', precio: 44900, destacado: true,
+      contenido: ['Frutillas', 'Cerezas', 'Arándanos', '1 ananá', '6 naranjas', '6 manzanas', '6 bananas', '6 duraznos', '5 peras'] }
   ];
-  BOLSONES = (enFiestas ? BOLSONES_FIESTAS.map(function (b) { b.fiestas = true; return b; }) : []).concat(BOLSONES);
+  if (enFiestas) BOLSONES = BOLSONES_FIESTAS.map(function (b) { b.fiestas = true; return b; });
 
   // pestaña: nombre corto que se ve en la pestaña
   var CATEGORIAS = [
@@ -351,13 +354,13 @@
     var cont = b.contenido || [];
     var h = '<li class="tfc-bol' + (b.destacado ? ' is-star' : '') + '" data-id="' + b.id + '">' +
       '<div class="tfc-bol-foto"><img src="' + b.foto + '" alt="' + esc(b.nombre) + '" loading="lazy">' +
-        (b.fiestas ? '<span class="tfc-bol-tag is-fx">' + ico('chispa') + 'Edición limitada</span>' : b.etiqueta ? '<span class="tfc-bol-tag">' + esc(b.etiqueta) + '</span>' : '') + '</div>' +
+        (b.etiqueta ? '<span class="tfc-bol-tag">' + esc(b.etiqueta) + '</span>' : '') + '</div>' +
       '<div class="tfc-bol-body"><h3>' + esc(b.nombre) + '</h3>';
     if (cont.length) {
       h += '<p class="tfc-bol-sub">Lo que trae</p><ul class="tfc-bol-cont">' + cont.map(function (c, i) {
-        return '<li' + (i >= VISIBLES ? ' class="extra"' : '') + '>' + ico('check') + '<span>' + esc(c) + '</span></li>';
+        return '<li' + (!b.fiestas && i >= VISIBLES ? ' class="extra"' : '') + '>' + ico('check') + '<span>' + esc(c) + '</span></li>';
       }).join('') + '</ul>';
-      if (cont.length > VISIBLES) h += '<button type="button" class="tfc-bol-vermas" aria-expanded="false"><span>Ver los ' + cont.length + ' productos</span><b class="tfc-vm-n">+' + (cont.length - VISIBLES) + '</b>' + ico('abajo') + '</button>';
+      if (!b.fiestas && cont.length > VISIBLES) h += '<button type="button" class="tfc-bol-vermas" aria-expanded="false"><span>Ver los ' + cont.length + ' productos</span><b class="tfc-vm-n">+' + (cont.length - VISIBLES) + '</b>' + ico('abajo') + '</button>';
     } else if (b.descripcion) h += '<p class="tfc-bol-desc">' + esc(b.descripcion) + '</p>';
     if (b.precio) {
       var ahorro = b.porSeparado > b.precio ? b.porSeparado - b.precio : 0;
