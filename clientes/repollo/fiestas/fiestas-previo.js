@@ -1,7 +1,13 @@
-  // Fiestas: ¿está activa? El bolsón destacado pasa a ser el Bolsón de Fiestas.
+  // Fiestas: ¿está activa? Los bolsones de Fiestas van primero, todos juntos con los de siempre.
   var F = D.fiestas, enFiestas = !!(F && F.hasta && new Date() <= new Date(F.hasta + 'T23:59:59'));
   if (enFiestas) {
     document.documentElement.classList.add('es-fiestas');
-    var bf = bolsones.filter(function (b) { return b.destacado; })[0] || bolsones[0];
-    if (bf && F.bolsonFiestas) { bf.nombre = F.bolsonFiestas; bf.etiqueta = F.etiquetaFiestas || bf.etiqueta; bf.color = 'rojo'; }
+    var fxPorId = {}; bolsones.forEach(function (b) { fxPorId[b.id] = b; });
+    var fxNuevos = (F.bolsones || []).map(function (b) {
+      var base = fxPorId[b.fotoDe] || {};
+      return Object.assign({ foto: base.foto, fondo: base.fondo }, b, { precio: b.precio || 0, sinPrecio: !b.precio, edicion: true });
+    });
+    var fxQuedan = bolsones.filter(function (b) { return (F.reemplaza || []).indexOf(b.id) < 0; });
+    fxQuedan.forEach(function (b) { b.destacado = false; });
+    bolsones.splice.apply(bolsones, [0, bolsones.length].concat(fxNuevos, fxQuedan));
   }

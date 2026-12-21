@@ -1,6 +1,23 @@
 
   /* ---------- Fiestas: portada roja y bolsones navideños ---------- */
   if (enFiestas) (function () {
+    // Todos los bolsones juntos en una sola tira (sin tarjeta destacada aparte)
+    resto = bolsones.slice();
+    $('#bolson-estrella').innerHTML = '';
+    carrusel.innerHTML = resto.map(function (b, i) { return tarjetaHTML(b, 'bolson', i, false); }).join('');
+    var hm = $('.carrusel-head .h-mini'); if (hm) hm.textContent = 'Todos los bolsones';
+    resto.forEach(function (b) {
+      var c = $('#bolson-' + b.id); if (!c) return;
+      if (b.edicion) $('h3', c).insertAdjacentHTML('beforebegin', '<span class="fx-edicion">✦ Edición limitada</span>');
+      if (b.sinPrecio) {
+        $('.precio-row', c).innerHTML = '<p class="precio fx-consultar">Precio a confirmar<small>Consultanos por WhatsApp</small></p>';
+        var bt = $('.pedir-uno', c);
+        bt.classList.remove('pedir-uno');
+        bt.href = waLink('¡Hola! 🎄 Quiero consultar el precio del *' + b.nombre + '*.');
+        bt.firstChild.textContent = 'Consultar precio';
+        var su = $('[data-sumar]', c); if (su) su.remove();
+      }
+    });
     var hero = $('#inicio'), txt = $('.hero-txt', hero), h1 = $('h1', txt);
     var star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z"/></svg>';
     h1.innerHTML = esc(F.titulo) + ' <em>' + esc(F.tituloCursiva) + '</em>';
@@ -46,8 +63,8 @@
     $('.sec-lead', sec).textContent = 'Armados y listos para la mesa de Navidad y Año Nuevo.';
     sec.insertAdjacentHTML('afterbegin', guirnalda());
 
-    // Moño (foto) y acebo en cada bolsón
-    var mono = '<img class="fx-mono" src="' + FXI.mono + '" alt="">';
+    // Regalito y acebo en cada bolsón
+    var mono = '<span class="fx-regalo" aria-hidden="true">🎁</span>';
     var acebo = '<svg class="fx-acebo" viewBox="0 0 70 40" aria-hidden="true">' +
       '<path d="M35 22 C 26 6, 12 10, 4 4 C 8 12, 4 18, 10 20 C 6 24, 12 30, 18 26 C 20 32, 28 30, 35 22Z" fill="#1E7B3A" stroke="#0E4D24" stroke-width="1.2"/>' +
       '<path d="M35 22 C 44 6, 58 10, 66 4 C 62 12, 66 18, 60 20 C 64 24, 58 30, 52 26 C 50 32, 42 30, 35 22Z" fill="#2FA352" stroke="#0E4D24" stroke-width="1.2"/>' +
@@ -55,6 +72,6 @@
       '<circle cx="29.5" cy="23.5" r="1.4" fill="#fff" opacity=".7"/><circle cx="37.5" cy="23.5" r="1.4" fill="#fff" opacity=".7"/></svg>';
     $$('.bolson-card', sec).forEach(function (c) {
       var m = $('.bolson-media', c); if (m) m.insertAdjacentHTML('beforeend', acebo);
-      var pr = $('.precio-row', c); if (pr) pr.insertAdjacentHTML('beforeend', mono); // moño junto al precio
+      var pr = $('.precio-row', c); if (pr && !pr.querySelector('.fx-consultar')) pr.insertAdjacentHTML('beforeend', mono); // 🎁 junto al precio
     });
   })();
