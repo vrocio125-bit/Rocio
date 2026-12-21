@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--oro:#D9A21B;--oro-2:#F6D36B;--rojo-fx:#C81E1E;--rojo-fx-2:#8E0F14;--verde:#1E7B3A;--verde-osc:#0E2A17;--amarillo:#FFC928}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;overflow:hidden;font-family:"Plus Jakarta Sans",sans-serif;color:#fff}
+.f{position:relative;width:1080px;overflow:hidden;isolation:isolate;
+ background:radial-gradient(900px 640px at 82% 6%,rgba(246,211,107,.3),transparent 70%),radial-gradient(800px 700px at 0% 100%,rgba(0,0,0,.25),transparent 70%),linear-gradient(165deg,#E1322B,var(--rojo-fx) 45%,var(--rojo-fx-2))}
+.cinta{position:absolute;left:0;right:0;top:0;height:78px;background:#fff;display:flex;align-items:center;justify-content:center;gap:28px;
+ font-family:Anton,Impact,sans-serif;font-size:34px;letter-spacing:.05em;text-transform:uppercase;color:var(--verde-osc);white-space:nowrap;z-index:6;box-shadow:0 10px 24px -14px rgba(80,0,0,.8)}
+.cinta b{font-weight:400;color:var(--rojo-fx)} .cinta i{font-style:normal;color:var(--rojo-fx);font-size:.8em}
+.logo{position:absolute;z-index:5;filter:drop-shadow(0 14px 22px rgba(40,0,0,.5))}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:12px 26px;border-radius:999px;background:linear-gradient(180deg,var(--oro-2),var(--oro));color:var(--rojo-fx-2);font-weight:800;font-size:26px;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 10px 22px -10px rgba(60,0,0,.6)}
+.cab{position:absolute;z-index:4}
+.cab h1{margin-top:18px;font-weight:800;font-size:68px;line-height:1;letter-spacing:-.03em;text-shadow:0 6px 22px rgba(80,0,0,.35)}
+.cab h1 em{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;font-size:118px;line-height:1;color:var(--oro-2);white-space:nowrap}
+.cal{position:absolute;z-index:4;width:440px;background:#fff;border-radius:36px;overflow:hidden;text-align:center;color:var(--rojo-fx);transform:rotate(-3deg);
+ box-shadow:0 0 26px 6px rgba(255,210,70,.65),0 0 60px 14px rgba(255,190,30,.25),0 34px 50px -24px rgba(40,0,0,.8)}
+.cal .mes{background:linear-gradient(180deg,#1E7B3A,#145C2A);color:#fff;font-family:Anton,Impact,sans-serif;font-size:48px;letter-spacing:.12em;padding:18px 0 14px;position:relative}
+.cal .mes::before,.cal .mes::after{content:"";position:absolute;top:-10px;width:22px;height:44px;border-radius:12px;background:var(--oro);box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}
+.cal .mes::before{left:90px}.cal .mes::after{right:90px}
+.cal .dia{font-family:Anton,Impact,sans-serif;font-size:250px;line-height:1.02;letter-spacing:-.01em;margin-top:6px}
+.cal .sem{font-weight:800;font-size:34px;color:var(--verde-osc);padding:0 0 30px}
+.cal .sem b{display:inline-block;margin-top:10px;padding:10px 24px;border-radius:999px;background:var(--rojo-fx);color:#fff;font-size:36px}
+.sello{position:absolute;z-index:5;padding:14px 30px;border-radius:999px;background:linear-gradient(180deg,var(--oro-2),var(--oro));color:var(--rojo-fx-2);font-family:Anton,Impact,sans-serif;font-size:50px;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-12deg);
+ box-shadow:0 0 0 5px #fff,0 18px 30px -12px rgba(40,0,0,.7)}
+.santa{position:absolute;z-index:3;filter:drop-shadow(0 24px 34px rgba(40,0,0,.55))}
+.bola{position:absolute;z-index:2;filter:drop-shadow(0 10px 12px rgba(60,0,0,.35))}
+.tira{position:absolute;left:60px;right:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;z-index:4}
+.tira div{background:#fff;border-radius:24px;overflow:hidden;color:var(--verde-osc);text-align:center;box-shadow:0 0 18px 3px rgba(255,206,60,.5),0 20px 30px -18px rgba(40,0,0,.7)}
+.tira img{width:100%;aspect-ratio:16/11;object-fit:cover;display:block}
+.tira h3{font-weight:800;font-size:22px;line-height:1.1;padding:12px 8px 0;white-space:nowrap}
+.tira b{display:block;font-weight:800;font-size:34px;color:var(--rojo-fx);padding:4px 0 12px;letter-spacing:-.02em}
+.pie{position:absolute;left:60px;right:60px;z-index:5;display:grid;justify-items:center;gap:14px;text-align:center}
+.env{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:999px;background:#fff;color:var(--verde-osc);font-weight:800;font-size:28px;box-shadow:0 12px 26px -14px rgba(40,0,0,.7)}
+.env svg{width:32px;height:32px;color:var(--rojo-fx)}
+.hor{font-size:28px;font-weight:700}
+.hor span{color:var(--oro-2)}
+.chico{font-size:22px;font-weight:500;color:rgba(255,255,255,.85)}
+</style></head><body><div class="f" id="f"></div>
+<script>
+{
+var q=location.hash.slice(1).split('-'); // ocasion-modo-formato  (noche|anio)-(ultimos|hoy)-(v|c)
+var oc=q[0], modo=q[1], fmt=q[2], f=document.getElementById('f');
+var H=fmt==='v'?1920:1350; document.body.style.height=H+'px'; f.style.height=H+'px';
+var dia=oc==='noche'?'24':'31';
+var em=oc==='noche'?'para Nochebuena':'para Fin de Año';
+var pill=modo==='hoy'?'⏰ Último día':'✦ Últimos días';
+var tit=modo==='hoy'?'Hoy pedís tu bolsón':'Pedí tu bolsón';
+var B=[['completo-navidad','Completo Navidad','39.999'],['ensalada-fruta','Ensalada de Fruta','32.900'],['clerico','Clericó','30.900'],['frutal-navideno','Frutal Navideño','19.900']];
+var camion='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 8.38A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>';
+var h='<div class="cinta"><span>Envío <b>gratis</b> a toda La Calera</span><i>•</i><span>Pedidos hasta el '+dia+' a las 14 hs</span></div>';
+var cal='<div class="cal" style="%"><div class="mes">DICIEMBRE</div><div class="dia">'+dia+'</div><div class="sem">Jueves<br><b>hasta las 14 hs</b></div></div>';
+var tira='<div class="tira" style="%">'+B.map(function(b){return '<div><img src="'+b[0]+'.jpg"><h3>'+b[1]+'</h3><b>$'+b[2]+'</b></div>'}).join('')+'</div>';
+var pie='<div class="pie" style="%"><span class="env">'+camion+'Envío gratis a toda La Calera</span><div class="hor">Abierto todos los días de <span>7 a 22 hs</span> · Pedidos online <span>las 24 hs</span></div><div class="chico">Envíos sujetos a disponibilidad horaria · Pedí al 351 806-4617</div></div>';
+if(fmt==='v'){
+ h+='<img class="logo" src="logo.png" style="left:60px;top:112px;width:170px">';
+ h+='<img class="bola" src="bola2.png" style="left:290px;top:40px;width:110px">';
+ h+='<div class="cab" style="left:60px;top:330px"><span class="pill">'+pill+'</span><h1>'+tit+'<em>'+em+'</em></h1></div>';
+ h+=cal.replace('%','left:70px;top:640px');
+ if(modo==='hoy')h+='<div class="sello" style="left:420px;top:800px">¡Hoy!</div>';
+ h+='<img class="santa" src="santa.png" style="right:-70px;top:600px;width:540px">';
+ h+=tira.replace('%','top:1290px');
+ h+=pie.replace('%','bottom:56px');
+}else{
+ h+='<img class="logo" src="logo.png" style="left:56px;top:100px;width:120px">';
+ h+='<div class="cab" style="left:200px;top:110px"><span class="pill" style="font-size:22px;padding:10px 22px">'+pill+'</span><h1 style="font-size:54px;margin-top:14px">'+tit+'<em style="font-size:92px">'+em+'</em></h1></div>';
+ h+=cal.replace('%','left:70px;top:390px;width:380px').replace('font-size:250px','');
+ if(modo==='hoy')h+='<div class="sello" style="left:370px;top:540px;font-size:40px">¡Hoy!</div>';
+ h+='<img class="santa" src="santa.png" style="right:-50px;top:360px;width:440px">';
+ h+=tira.replace('%','top:930px');
+ h+=pie.replace('%','bottom:30px;gap:8px');
+}
+f.innerHTML=h;
+if(fmt==='v'){document.querySelectorAll('.tira h3').forEach(function(x){x.style.fontSize='22px'});document.querySelectorAll('.tira b').forEach(function(x){x.style.fontSize='40px'});document.querySelectorAll('.tira img').forEach(function(i){i.style.aspectRatio='1/1'});document.querySelector('.chico').style.fontSize='24px';}
+if(fmt==='c'){var d=document.querySelector('.cal .dia');d.style.fontSize='200px';document.querySelectorAll('.tira img').forEach(function(i){i.style.aspectRatio='16/9'});document.querySelector('.tira').style.left='56px';}
+var e=document.querySelector('.cab em');var lim=fmt==='v'?560:520;e.style.display='inline-block';var s=parseInt(getComputedStyle(e).fontSize);while(e.scrollWidth>lim+(fmt==='v'?400:300)&&s>60){s-=2;e.style.fontSize=s+'px';}e.style.display='block';
+}
+</script></body></html>

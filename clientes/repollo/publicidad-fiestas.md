@@ -52,7 +52,18 @@ $30.900 con envío gratis a toda La Calera 🥂
 Frutas frescas para la mesa de Fiestas, a $19.900.
 Envío gratis a toda La Calera 🍊
 
+## Datos del local (confirmados)
+- Pedidos para Nochebuena: hasta el jueves 24 a las 14 hs.
+- Pedidos para Fin de Año: hasta el jueves 31 a las 14 hs.
+- Abierto todos los días de corrido, de 7 a 22 hs. Pedidos online las 24 hs.
+- Envíos sujetos a disponibilidad horaria.
+
+## Flyers de urgencia (`flyers/estados-fiestas/ultimos-dias`, -v = 9:16, -c = 4:5)
+- 22 y 23: urg-noche-ultimos
+- 24 a la mañana (hasta las 14): urg-noche-hoy
+- 29 y 30: urg-anio-ultimos
+- 31 a la mañana (hasta las 14): urg-anio-hoy
+
 ## Pendiente
-- Fechas de cierre de pedidos para el 24 y el 31 → flyers de "últimos días".
 - Actualizar el video con los 4 bolsones.
 - Video real del local armando o entregando un bolsón.
