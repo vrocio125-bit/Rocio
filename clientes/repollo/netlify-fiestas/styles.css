@@ -1332,3 +1332,7 @@ html { scroll-padding-top: calc(var(--topbar-h) + var(--cinta-h) + 12px); }
 .es-fiestas .carrusel .bolson-card .bolson-media .media img { object-position: 50% 50%; }
 /* Las tarjetas del costado no se apagan: las fotos se ven con todo su color */
 .es-fiestas .carrusel .bolson-card { opacity: 1; }
+
+/* 21/12 · Bolsones de Fiestas: sin borde, solo la luz neón dorada detrás */
+.es-fiestas .bolson-card { box-shadow: 0 0 22px 4px rgba(255, 206, 60, .55), 0 0 48px 10px rgba(255, 190, 30, .22), 0 22px 44px -22px rgba(120, 20, 10, .3); }
+.es-fiestas .carrusel .bolson-card.is-active, .es-fiestas .bolson-card.is-star { box-shadow: 0 0 26px 6px rgba(255, 210, 70, .7), 0 0 56px 14px rgba(255, 190, 30, .3), 0 34px 60px -28px rgba(120, 20, 10, .4); }
