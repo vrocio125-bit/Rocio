@@ -27,15 +27,17 @@
   var BOLSONES = [
     { id: 'express', nombre: 'Bolsón Express', etiqueta: 'Rápido y práctico', foto: 'images/bolson-express.webp', precio: 10900, porSeparado: 14300, cinta: 'Ahorrás 24%',
       contenido: ['1 kg de papa', '1 kg de cebolla', '1 kg de tomate', '1 kg de zanahoria', '1 lechuguín', '½ docena de huevos'] },
-    { id: 'frutas-1', nombre: 'Bolsón Frutas N° 1', etiqueta: 'De temporada', foto: 'images/bolson-frutas.webp', precio: 11900, porSeparado: 14300, cinta: 'Ahorrás 17%',
-      contenido: ['1 kg de banana', '1 kg de naranja', '1 kg de manzana', '1 kg de pera'] },
-    { id: 'frutas-2', nombre: 'Bolsón Frutas N° 2', etiqueta: 'De temporada', foto: 'images/bolson-frutas.webp', precio: 17900, cinta: 'Con frutillas',
-      contenido: ['1 kg de naranja', '1 kg de banana', '1 kg de manzana', '½ kg de frutilla'] },
+    { id: 'basico', nombre: 'Bolsón Básico', etiqueta: 'El de todos los días', foto: 'images/bolson-frutas.webp', precio: 14900,
+      contenido: ['1 kg de banana', '1 kg de manzana', '1 kg de pera', '1 kg de naranja'] },
+    { id: 'frutas-2', nombre: 'Bolsón Frutas N° 2', etiqueta: 'Con ananá', foto: 'images/bolson-frutas.webp', precio: 22900,
+      contenido: ['1 ananá', '1 kg de naranja', '1 kg de manzana', '1 kg de banana boliviana', '1 kg de durazno'] },
     { id: 'frutas-3', nombre: 'Bolsón Frutas N° 3', etiqueta: 'El más frutal', foto: 'images/bolson-frutas.webp', precio: 23900, cinta: 'Más variedad',
       contenido: ['1 kg de banana', '1 kg de manzana', '1 kg de naranja', '1 kg de pera', '3 kiwis', '¼ kg de frutilla', '1 mango'] },
     { id: 'completo', nombre: 'Bolsón Completo', etiqueta: 'El más completo', foto: 'images/bolson-completo.webp', precio: 41900, porSeparado: 47700, cinta: 'Ahorrás 12%', destacado: true,
       contenido: ['1 kg de remolacha', '1 kg de zapallito', '1 kg de tomate', '2 kg de papa', '1 kg de cebolla', '1 kg de limón', '1 kg de zanahoria',
-        '1 pimiento rojo', '1 pimiento verde', '1 ajo XXL', 'Perejil', '1 kg de naranja', '1 kg de banana', '1 kg de manzana', '1 melón'] }
+        '1 pimiento rojo', '1 pimiento verde', '1 ajo XXL', 'Perejil', '1 kg de naranja', '1 kg de banana', '1 kg de manzana', '1 melón'] },
+    { id: 'frutos-rojos', nombre: 'Combo Frutos Rojos', etiqueta: 'Para compartir', foto: 'images/bolson-frutas.webp', precio: 44900,
+      contenido: ['Frutillas', 'Cerezas', 'Arándanos', '1 ananá', '6 naranjas', '6 manzanas', '6 bananas', '6 duraznos', '5 peras'] }
   ];
 
   /* ---------- FIESTAS ----------
@@ -495,8 +497,8 @@
   /* ---------- Portada de Fiestas ---------- */
   var portada;
   function portadaHTML() {
-    var bolas = [0, 3, 1, 4, 2, 5, 0, 3].map(function (k, i) {
-      return '<img class="tfx-bola" src="images/fiestas/b' + (k % 6) + '.webp" alt="" style="--i:' + i + '">';
+    var bolas = ['naranja', 'frutilla', 'limon', 'cereza', 'kiwi', 'anana', 'frutilla', 'naranja'].map(function (k, i) {
+      return '<img class="tfx-bola" src="images/fiestas/adorno-' + k + '.webp" alt="" style="--i:' + i + '">';
     }).join('');
     return '<div class="tfx-fondo" aria-hidden="true"></div>' +
       '<div class="tfx-guirnalda" aria-hidden="true">' + bolas + '</div>' +
@@ -508,7 +510,7 @@
           '<a class="tfx-cta" href="#bolsones">Elegí tu bolsón <i>' + ico('flecha') + '</i></a>' +
           '<a class="tfx-link" href="#catalogo">o armá tu pedido de la lista</a>' +
         '</div>' +
-        '<img class="tfx-santa" src="images/fiestas/santa.webp" alt="Papá Noel con un bolsón de frutas y verduras">' +
+        '<img class="tfx-santa" src="images/fiestas/tf-santa.webp" alt="Papá Noel con una canasta de frutas">' +
       '</div>' +
       '<ul class="tfx-datos">' +
         '<li>' + ico('camion') + 'Envíos</li><li>' + ico('local') + 'Retiro en el local</li><li>' + ico('wa') + 'Pedido por WhatsApp</li>' +
@@ -546,6 +548,8 @@
     });
     if (enFiestas) {
       var h2 = $('#bolsones .wrap > h2'); if (h2 && h2.textContent !== 'Bolsones para tus Fiestas') h2.textContent = 'Bolsones para tus Fiestas';
+      if (h2) h2.style.setProperty('color', '#173f2b', 'important');
+      $$('#bolsones .wrap > p').forEach(function (p) { p.style.setProperty('color', p.classList.contains('font-mano') ? '#d81e26' : 'rgba(23,63,43,.75)', 'important'); });
     }
   }
   function montar() {
@@ -732,6 +736,13 @@
   }
 
   // La página principal se arma con React: esperamos a que esté y nos sumamos.
+  // Tipografía: Montserrat + Playfair Display (opción 1). data-letra="2" o "3" para las otras.
+  (function () {
+    var l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,800;1,600&family=Poppins:wght@500;600;700;800&family=Pacifico&family=DM+Sans:wght@500;600;700&family=Great+Vibes&display=swap';
+    document.head.appendChild(l);
+    var m = /letra=(\d)/.exec(location.search); if (m) document.documentElement.setAttribute('data-letra', m[1]);
+  })();
   function iniciar() {
     if (montar()) {
       new MutationObserver(function () { if (!enSuLugar()) montar(); else textos(); })

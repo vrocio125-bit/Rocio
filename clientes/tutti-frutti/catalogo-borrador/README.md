@@ -25,3 +25,8 @@ Catálogo estilo Repollo para la landing de Tutti Frutti. Precios cargados de la
 - **Portada de Fiestas** (`FIESTAS.hasta` en `catalogo.js`, hasta el 6/1/2027 inclusive): esferas colgando, "Especial Fiestas", "Tu mesa de Fiestas, fresca y lista.", Papá Noel, botón "Elegí tu bolsón" y debajo Envíos · Retiro · WhatsApp. Se oculta la portada original; después de la fecha vuelve sola.
 - **Bolsones de Fiestas:** lista `BOLSONES_FIESTAS` (vacía hasta que Rocío pase la lista). Salen primero, con "Edición limitada" y borde dorado.
 - Imágenes de Fiestas en `fiestas/` (van en `images/fiestas/` de la página).
+
+### 21/12/2026 · Estilo rojo elegido
+- Portada roja con adornos con forma de frutas (naranja, frutilla, limón, cereza, kiwi, ananá) y Papá Noel con canasta de frutas (imágenes de Rocío, recortadas con rembg). Bolsones sobre crema, borde dorado, precio en rojo, "Pedir ahora" en verde. Cierre en rojo.
+- Bolsones actualizados: Básico $14.900 (reemplaza Frutas N° 1), Frutas N° 2 $22.900 (con ananá y durazno), Combo Frutos Rojos $44.900 (nuevo). Express, N° 3 y Completo siguen igual.
+- Tipografía en variables (`--font-display`, `--font-sans`, `--font-mano`), 3 opciones con `data-letra` en `<html>` (o `?letra=2` en la URL para probar). Comparación en `opciones-letra.jpg`.
