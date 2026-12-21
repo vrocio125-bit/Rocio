@@ -19,3 +19,9 @@ Catálogo estilo Repollo para la landing de Tutti Frutti. Precios cargados de la
 **Estado:** dudas de la lista confirmadas (15/12). Fotos propias de los bolsones: pendientes. Esperando el ok de Rocío para publicar. No subir a Netlify antes.
 
 **Vista previa privada:** https://claude.ai/artifact/WSRgcqoFhjNpsKfAL9QWiq (no es la página publicada).
+
+## Rediseño y Especial Fiestas (21/12/2026, vista previa)
+- **Precio de los bolsones:** precio grande en verde + "Ahorrás $X" al lado y "Suelto te sale ~~$Y~~" abajo. Sin cintas en la esquina. Las tarjetas ya no se estiran (sin huecos blancos).
+- **Portada de Fiestas** (`FIESTAS.hasta` en `catalogo.js`, hasta el 6/1/2027 inclusive): esferas colgando, "Especial Fiestas", "Tu mesa de Fiestas, fresca y lista.", Papá Noel, botón "Elegí tu bolsón" y debajo Envíos · Retiro · WhatsApp. Se oculta la portada original; después de la fecha vuelve sola.
+- **Bolsones de Fiestas:** lista `BOLSONES_FIESTAS` (vacía hasta que Rocío pase la lista). Salen primero, con "Edición limitada" y borde dorado.
+- Imágenes de Fiestas en `fiestas/` (van en `images/fiestas/` de la página).

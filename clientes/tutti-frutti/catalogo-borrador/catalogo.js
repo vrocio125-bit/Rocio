@@ -38,6 +38,18 @@
         '1 pimiento rojo', '1 pimiento verde', '1 ajo XXL', 'Perejil', '1 kg de naranja', '1 kg de banana', '1 kg de manzana', '1 melón'] }
   ];
 
+  /* ---------- FIESTAS ----------
+     Hasta esa fecha (inclusive) la página se viste de Navidad: portada de Fiestas
+     y los bolsones con fiestas: true aparecen primero, con "Edición limitada".
+     Después vuelve sola a la portada de siempre.                    */
+  var FIESTAS = { hasta: '2027-01-06' };
+  var enFiestas = new Date() < new Date(FIESTAS.hasta + 'T23:59:59-03:00');
+  var BOLSONES_FIESTAS = [
+    // Se cargan cuando estén los bolsones de Fiestas de Tutti Frutti, por ejemplo:
+    // { id: 'navidad', nombre: 'Bolsón Navidad', foto: 'images/fiestas/navidad.webp', precio: 0, contenido: [...] }
+  ];
+  BOLSONES = (enFiestas ? BOLSONES_FIESTAS.map(function (b) { b.fiestas = true; return b; }) : []).concat(BOLSONES);
+
   // pestaña: nombre corto que se ve en la pestaña
   var CATEGORIAS = [
     { id: 'frutas',   nombre: 'Frutas',               pestana: 'Frutas',       emoji: '🍎' },
@@ -177,7 +189,10 @@
     flecha: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     estrella: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
     cesta: '<path d="m15 11-1 9M19 11l-4-7M2 11h20M3.5 11l1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4M4.5 15.5h15M5 11l4-7M9 11l1 9"/>',
-    wa: '<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>'
+    wa: '<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>',
+    chispa: '<path d="M12 2c.5 5.2 4.8 9.5 10 10-5.2.5-9.5 4.8-10 10-.5-5.2-4.8-9.5-10-10 5.2-.5 9.5-4.8 10-10Z"/>',
+    camion: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+    local: '<path d="M3 9h18l-1.5-5h-15zM5 9v11h14V9M9 20v-6h6v6"/>'
   };
   function ico(n, c) { return '<svg class="tfc-ico ' + (c || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + ICO[n] + '</svg>'; }
 
@@ -334,8 +349,7 @@
     var cont = b.contenido || [];
     var h = '<li class="tfc-bol' + (b.destacado ? ' is-star' : '') + '" data-id="' + b.id + '">' +
       '<div class="tfc-bol-foto"><img src="' + b.foto + '" alt="' + esc(b.nombre) + '" loading="lazy">' +
-        (b.etiqueta ? '<span class="tfc-bol-tag">' + esc(b.etiqueta) + '</span>' : '') +
-        (b.cinta ? '<span class="tfc-cinta' + (/ahorr/i.test(b.cinta) ? ' is-ahorro' : '') + '">' + esc(b.cinta) + '</span>' : '') + '</div>' +
+        (b.fiestas ? '<span class="tfc-bol-tag is-fx">' + ico('chispa') + 'Edición limitada</span>' : b.etiqueta ? '<span class="tfc-bol-tag">' + esc(b.etiqueta) + '</span>' : '') + '</div>' +
       '<div class="tfc-bol-body"><h3>' + esc(b.nombre) + '</h3>';
     if (cont.length) {
       h += '<p class="tfc-bol-sub">Lo que trae</p><ul class="tfc-bol-cont">' + cont.map(function (c, i) {
@@ -344,10 +358,11 @@
       if (cont.length > VISIBLES) h += '<button type="button" class="tfc-bol-vermas" aria-expanded="false"><span>Ver los ' + cont.length + ' productos</span><b class="tfc-vm-n">+' + (cont.length - VISIBLES) + '</b>' + ico('abajo') + '</button>';
     } else if (b.descripcion) h += '<p class="tfc-bol-desc">' + esc(b.descripcion) + '</p>';
     if (b.precio) {
-      var ahorro = b.porSeparado > b.precio ? Math.round((1 - b.precio / b.porSeparado) * 100) : 0;
+      var ahorro = b.porSeparado > b.precio ? b.porSeparado - b.precio : 0;
       h += '<div class="tfc-bol-precio">' +
-          (ahorro ? '<p class="tfc-antes"><s>' + plata(b.porSeparado) + '</s><span>-' + ahorro + '%</span></p>' : '') +
-          '<b>' + plata(b.precio) + '</b><small>' + (ahorro ? 'Comprando todo suelto pagás ' + plata(b.porSeparado) : 'Precio del día') + '</small></div>' +
+          '<div class="tfc-pr-fila"><b>' + plata(b.precio) + '</b>' +
+            (ahorro ? '<span class="tfc-ahorro">Ahorrás ' + plata(ahorro) + '</span>' : '') + '</div>' +
+          '<small>' + (ahorro ? 'Suelto te sale <s>' + plata(b.porSeparado) + '</s>' : 'Precio del día') + '</small></div>' +
         '<div class="tfc-bol-acc">' +
           '<a class="tfc-btn tfc-btn-am tfc-bol-pedir" href="' + waLink(mensajeBolson(b)) + '" target="_blank" rel="noopener">Pedir ahora ' + ico('flecha') + '</a>' +
           '<button type="button" class="tfc-btn tfc-btn-claro tfc-bol-sumar">' + ico('mas') + '<span>Sumarle productos</span></button>' +
@@ -477,10 +492,40 @@
     toastEl = document.createElement('div'); toastEl.className = 'tfc-toast'; toastEl.setAttribute('role', 'status');
     eventos();
   }
+  /* ---------- Portada de Fiestas ---------- */
+  var portada;
+  function portadaHTML() {
+    var bolas = [0, 3, 1, 4, 2, 5, 0, 3].map(function (k, i) {
+      return '<img class="tfx-bola" src="images/fiestas/b' + (k % 6) + '.webp" alt="" style="--i:' + i + '">';
+    }).join('');
+    return '<div class="tfx-fondo" aria-hidden="true"></div>' +
+      '<div class="tfx-guirnalda" aria-hidden="true">' + bolas + '</div>' +
+      '<div class="tfx-in">' +
+        '<div class="tfx-txt">' +
+          '<p class="tfx-pill">' + ico('chispa') + 'Especial Fiestas</p>' +
+          '<h1 class="tfx-h1">Tu mesa de Fiestas<span>fresca y lista.</span></h1>' +
+          '<p class="tfx-lead">Bolsones armados con frutas y verduras seleccionadas. Elegís, pedís por WhatsApp y listo.</p>' +
+          '<a class="tfx-cta" href="#bolsones">Elegí tu bolsón <i>' + ico('flecha') + '</i></a>' +
+          '<a class="tfx-link" href="#catalogo">o armá tu pedido de la lista</a>' +
+        '</div>' +
+        '<img class="tfx-santa" src="images/fiestas/santa.webp" alt="Papá Noel con un bolsón de frutas y verduras">' +
+      '</div>' +
+      '<ul class="tfx-datos">' +
+        '<li>' + ico('camion') + 'Envíos</li><li>' + ico('local') + 'Retiro en el local</li><li>' + ico('wa') + 'Pedido por WhatsApp</li>' +
+      '</ul>';
+  }
+  function ponerPortada() {
+    if (!enFiestas) return;
+    document.body.classList.add('tfx-on');
+    var ini = document.getElementById('inicio');
+    if (!ini || !ini.parentNode) return;
+    if (!portada) { portada = document.createElement('section'); portada.className = 'tfx-portada'; portada.setAttribute('aria-label', 'Especial Fiestas'); portada.innerHTML = portadaHTML(); }
+    if (portada.nextSibling !== ini) ini.parentNode.insertBefore(portada, ini);
+  }
   function lugarBolsones() { return $('#bolsones .wrap > ul.grid'); }
   function enSuLugar() {
     var antes = document.getElementById('como-comprar'), ul = lugarBolsones();
-    return sec && sec.isConnected && antes && sec.nextSibling === antes && (!ul || ul.nextSibling === bol);
+    return sec && sec.isConnected && antes && sec.nextSibling === antes && (!ul || ul.nextSibling === bol) && (!enFiestas || (portada && portada.isConnected));
   }
   function marcarSecciones() {
     // Orden: portada, bolsones, catálogo, cómo comprar, la dueña y el cierre.
@@ -499,6 +544,9 @@
       var t = p.textContent.trim(), nuevo = 'Precios del día. Pedilo directo o sumale productos.';
       if (t === 'Consultanos contenido y precio del día.') p.textContent = nuevo;
     });
+    if (enFiestas) {
+      var h2 = $('#bolsones .wrap > h2'); if (h2 && h2.textContent !== 'Bolsones para tus Fiestas') h2.textContent = 'Bolsones para tus Fiestas';
+    }
   }
   function montar() {
     var antes = document.getElementById('como-comprar');
@@ -508,6 +556,7 @@
     var ul = lugarBolsones();
     if (ul && ul.nextSibling !== bol) ul.parentNode.insertBefore(bol, ul.nextSibling);
     [barra, panel, toastEl].forEach(function (n) { if (!n.isConnected) document.body.appendChild(n); });
+    ponerPortada();
     textos();
     pintarTodo();
     return true;

@@ -244,3 +244,99 @@ main#contenido { display: flex; flex-direction: column; }
 #como-comprar { padding-top: 40px !important; padding-bottom: 24px !important; }
 .tfc-o-duena { padding-top: 16px !important; }
 .tfc { padding-bottom: 32px; }
+
+/* =====================================================================
+   REDISEÑO 21/12 · Precio prolijo, tarjetas sin huecos y Especial Fiestas
+   ===================================================================== */
+/* ---------- Tarjetas de bolsones ---------- */
+.tfc-cinta { display: none !important; }
+.tfc-bol-lista { align-items: flex-start; }
+.tfc-bol { border-radius: 26px; box-shadow: 0 24px 40px -26px rgba(0, 0, 0, .7); }
+.tfc-bol-foto { aspect-ratio: 16 / 11; }
+.tfc-bol-tag { display: inline-flex; align-items: center; gap: 6px; }
+.tfc-bol-tag .tfc-ico { width: 13px; height: 13px; fill: currentColor; stroke: none; }
+.tfc-bol-body { padding: 20px 20px 22px; }
+.tfc-bol-body h3 { font-size: 1.55rem; letter-spacing: -.005em; }
+.tfc-bol-precio, .tfc-bol-body > .tfc-bol-cont + .tfc-bol-precio, .tfc-bol-vermas + .tfc-bol-precio { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(23, 63, 43, .1); }
+.tfc-pr-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tfc-bol-precio .tfc-pr-fila b { display: inline; font-size: 2.15rem; color: #173f2b; letter-spacing: -.025em; }
+.tfc-ahorro { flex: none; padding: 6px 12px; border-radius: 999px; background: #fff1e4; color: #c45200; font-weight: 700; font-size: .85rem; white-space: nowrap; }
+.tfc-bol-precio small { display: block; margin-top: 4px; font-size: .85rem; color: rgba(32, 37, 32, .6); }
+.tfc-bol-precio small s { text-decoration-thickness: 1.5px; }
+.tfc-bol-acc { margin-top: 16px; }
+.tfc-bol-acc .tfc-btn { min-height: 54px; font-weight: 700; }
+.tfc-bol-acc .tfc-btn-claro { min-height: 48px; box-shadow: none; background: #f3f1ea; }
+.tfc-bol-vermas { min-height: 44px; font-size: .92rem; }
+
+/* ---------- Especial Fiestas: portada ---------- */
+.tfx-portada { display: none; }
+body.tfx-on .tfx-portada { display: block; }
+body.tfx-on #inicio { display: none !important; }
+.tfx-portada {
+  order: 0; position: relative; overflow: hidden; color: #fff; font-family: "Fredoka", system-ui, sans-serif;
+  min-height: calc(100svh - 70px); padding: 64px 0 0; display: flex; flex-direction: column;
+  background: #173f2b;
+}
+body.tfx-on .tfx-portada { display: flex; }
+.tfx-fondo {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(520px 360px at 85% 62%, rgba(242, 201, 76, .22), transparent 70%),
+    linear-gradient(180deg, rgba(23, 63, 43, .25) 0%, rgba(23, 63, 43, .82) 34%, #173f2b 58%),
+    url("../images/hero-poster.jpg") center top / 100% auto no-repeat;
+}
+.tfx-fondo::after { /* destellos dorados */
+  content: ""; position: absolute; inset: 0; opacity: .55;
+  background-image: radial-gradient(2px 2px at 12% 48%, #ffe9a6 50%, transparent 51%), radial-gradient(2px 2px at 78% 40%, #ffe9a6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 30% 70%, #ffe9a6 50%, transparent 51%), radial-gradient(2px 2px at 90% 80%, #ffe9a6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 55% 88%, #ffe9a6 50%, transparent 51%), radial-gradient(2px 2px at 6% 86%, #ffe9a6 50%, transparent 51%);
+}
+.tfx-guirnalda { position: relative; z-index: 1; height: 92px; display: flex; justify-content: space-around; padding: 0 6px; pointer-events: none; }
+.tfx-bola { width: 30px; height: auto; align-self: flex-start; margin-top: calc(-40px + var(--y, 0px)); transform-origin: 50% 0; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .35)); animation: tfx-hamaca 4.5s ease-in-out infinite; animation-delay: calc(var(--i) * -.6s); }
+.tfx-bola:nth-child(odd) { --y: 22px; width: 26px; }
+.tfx-bola:nth-child(3n) { --y: 8px; width: 34px; }
+.tfx-bola:nth-child(n+7) { display: none; }
+@keyframes tfx-hamaca { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+.tfx-in { position: relative; z-index: 1; flex: 1; display: grid; grid-template-columns: 1fr; align-content: center; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px 20px; }
+.tfx-txt { position: relative; z-index: 2; }
+.tfx-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 7px 15px; border-radius: 999px; background: linear-gradient(180deg, #ffe08a, #f2c94c); color: #173f2b; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .6); }
+.tfx-pill .tfc-ico { width: 13px; height: 13px; fill: #c45200; stroke: none; }
+.tfx-h1 { margin: 0; max-width: 11ch; font-weight: 700; text-transform: uppercase; font-size: clamp(2.5rem, 11.5vw, 4.6rem); line-height: .96; letter-spacing: -.01em; text-shadow: 0 6px 24px rgba(0, 0, 0, .25); }
+.tfx-h1 span { display: block; margin-top: 6px; font-family: "Dancing Script", cursive; text-transform: none; color: #ff9a3c; font-size: .74em; line-height: 1.05; letter-spacing: 0; }
+.tfx-lead { margin: 14px 0 0; max-width: 21em; font-size: 1rem; line-height: 1.45; color: rgba(255, 255, 255, .86); }
+.tfx-cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; min-height: 60px; padding: 0 8px 0 26px; border-radius: 999px; background: #f2c94c; color: #173f2b; font-weight: 700; font-size: 1.12rem; text-decoration: none; box-shadow: 0 0 0 4px rgba(242, 201, 76, .22), 0 16px 30px -14px rgba(0, 0, 0, .7); }
+.tfx-cta i { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: #173f2b; color: #f2c94c; }
+.tfx-cta i .tfc-ico { width: 20px; height: 20px; }
+.tfx-cta:active { transform: scale(.98); }
+.tfx-link { display: block; margin-top: 12px; text-align: center; color: rgba(255, 255, 255, .8); font-size: .95rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255, 255, 255, .35); }
+.tfx-santa { position: absolute; z-index: 1; right: -18px; top: -22px; width: 44%; max-width: 210px; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .45)); pointer-events: none; animation: tfx-flota 5s ease-in-out infinite; }
+@keyframes tfx-flota { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+.tfx-datos { position: relative; z-index: 1; list-style: none; margin: 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .85rem; font-weight: 600; color: rgba(255, 255, 255, .85); }
+.tfx-datos li { display: inline-flex; align-items: center; gap: 6px; }
+.tfx-datos .tfc-ico { width: 16px; height: 16px; color: #f2c94c; }
+@media (min-width: 900px) {
+  .tfx-portada { min-height: 100svh; padding-top: 72px; }
+  .tfx-fondo { background:
+    radial-gradient(640px 480px at 78% 55%, rgba(242, 201, 76, .25), transparent 70%),
+    linear-gradient(90deg, #173f2b 0%, #173f2b 38%, rgba(23, 63, 43, .55) 70%, rgba(23, 63, 43, .3) 100%),
+    url("../images/hero-poster.jpg") right center / cover no-repeat; }
+  .tfx-guirnalda { height: 120px; padding: 0 3%; }
+  .tfx-bola { width: 44px; } .tfx-bola:nth-child(odd) { width: 36px; } .tfx-bola:nth-child(3n) { width: 52px; }
+  .tfx-bola:nth-child(n+7) { display: block; }
+  .tfx-in { grid-template-columns: 1.1fr .9fr; align-items: center; padding: 0 40px 40px; }
+  .tfx-h1 { font-size: clamp(3.6rem, 6vw, 5.6rem); }
+  .tfx-lead { font-size: 1.15rem; }
+  .tfx-cta { display: inline-flex; min-width: 340px; }
+  .tfx-link { text-align: left; padding-left: 26px; }
+  .tfx-santa { position: relative; inset: auto; width: 100%; max-width: 440px; justify-self: center; }
+  .tfx-datos { justify-content: flex-start; padding: 18px 40px; max-width: 1180px; width: 100%; margin: 0 auto; border: 0; font-size: .95rem; }
+}
+
+/* ---------- Especial Fiestas: sección de bolsones ---------- */
+body.tfx-on #bolsones { padding-top: 40px !important; background: radial-gradient(600px 300px at 90% 0%, rgba(242, 201, 76, .14), transparent 70%), #173f2b; }
+body.tfx-on #bolsones .wrap > ul.mt-6 { display: none !important; } /* los datos ya están en la portada */
+body.tfx-on #bolsones .wrap > p.text-base { font-size: .95rem; }
+.tfc-bol-tag.is-fx { background: linear-gradient(180deg, #ffe08a, #f2c94c); color: #173f2b; letter-spacing: .06em; text-transform: uppercase; font-size: .72rem; }
+.tfc-bol-tag.is-fx .tfc-ico { fill: #c45200; }
+.tfc-bol:has(.is-fx) { box-shadow: 0 0 0 2px #fff1c2, 0 0 0 5px #f2c94c, 0 0 26px 4px rgba(242, 201, 76, .45), 0 24px 40px -26px rgba(0, 0, 0, .7); }
+@media (max-width: 899px) { .tfx-datos { flex-wrap: nowrap; gap: 14px; font-size: .78rem; white-space: nowrap; } .tfx-datos .tfc-ico { width: 14px; height: 14px; } }
