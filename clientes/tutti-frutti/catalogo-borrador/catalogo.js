@@ -47,11 +47,11 @@
   // Durante las Fiestas se muestran SOLO estos (pedido de Rocío 21/12). Después vuelven los de siempre.
   // antes: precio de referencia tachado (muestra el % de descuento).
   var BOLSONES_FIESTAS = [
-    { id: 'basico', nombre: 'Bolsón Básico', etiqueta: 'El de todos los días', foto: 'images/bolson-frutas.webp', precio: 14900, antes: 17500,
+    { id: 'basico', nombre: 'Bolsón Básico', etiqueta: 'El de todos los días', foto: 'images/fiestas/bolson-basico.webp', precio: 14900, antes: 17500,
       contenido: ['1 kg de banana', '1 kg de manzana', '1 kg de pera', '1 kg de naranja'] },
-    { id: 'frutas-fiestas', nombre: 'Bolsón Frutas N° 2', etiqueta: 'Con ananá', foto: 'images/fruta-estacion.webp', precio: 22900, antes: 26900,
+    { id: 'frutas-fiestas', nombre: 'Bolsón Frutas N° 2', etiqueta: 'Con ananá', foto: 'images/fiestas/bolson-frutas2.webp', precio: 22900, antes: 26900,
       contenido: ['1 ananá', '1 kg de naranja', '1 kg de manzana', '1 kg de banana', '1 kg de durazno'] },
-    { id: 'frutos-rojos', nombre: 'Combo Frutos Rojos', etiqueta: 'Para compartir', foto: 'images/fruta-frutillas.webp', precio: 44900, antes: 52900,
+    { id: 'frutos-rojos', nombre: 'Combo Frutos Rojos', etiqueta: 'Para compartir', foto: 'images/fiestas/bolson-rojos.webp', precio: 44900, antes: 52900,
       contenido: ['Frutillas', 'Cerezas', 'Arándanos', '1 ananá', '6 naranjas', '6 manzanas', '6 bananas', '6 duraznos', '5 peras'] }
   ];
   if (enFiestas) BOLSONES = BOLSONES_FIESTAS.map(function (b) { b.fiestas = true; return b; });

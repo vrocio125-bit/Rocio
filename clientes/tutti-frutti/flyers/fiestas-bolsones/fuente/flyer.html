@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@1,600;1,700&display=swap">
+<style>
+:root{--rojo:#b3262f;--rojo2:#7c1219;--oro:#efc25a;--oro2:#f7dc93;--crema:#fff7e8;--verde:#24583a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;color:#fff}
+.f{position:relative;width:1080px;height:1920px;overflow:hidden;
+ background:radial-gradient(760px 560px at 90% 2%,rgba(247,220,147,.28),transparent 70%),radial-gradient(900px 700px at 0% 100%,rgba(0,0,0,.22),transparent 70%),linear-gradient(175deg,#bd2f37,#a1222b 48%,#7c1219)}
+.cinta{height:74px;background:var(--crema);color:var(--rojo2);display:flex;align-items:center;justify-content:center;gap:26px;font-weight:800;font-size:27px;letter-spacing:.02em;white-space:nowrap}
+.cinta i{font-style:normal;color:var(--oro);font-size:24px}
+.adornos{position:absolute;top:74px;left:0;right:0;height:260px;pointer-events:none}
+.adornos span{position:absolute;top:0;display:flex;flex-direction:column;align-items:center}
+.adornos span::before{content:"";width:2px;background:linear-gradient(var(--oro2),var(--oro));height:var(--h)}
+.adornos img{width:var(--w);filter:drop-shadow(0 14px 16px rgba(60,0,0,.45))}
+.cab{position:relative;padding:70px 70px 0;display:flex;align-items:center;gap:22px}
+.logo{width:118px;height:118px;border-radius:50%;background:#fff;padding:8px;box-shadow:0 0 30px rgba(247,205,100,.4)}
+.pill{display:inline-block;background:#fff;color:var(--rojo);font-weight:800;font-size:25px;padding:12px 26px;border-radius:99px;box-shadow:0 0 26px rgba(255,255,255,.25)}
+.pill i{font-style:normal;color:var(--oro)}
+h1{padding:40px 60px 0;white-space:nowrap;font-weight:900;font-size:82px;line-height:1;letter-spacing:-.02em}
+.sub{padding:10px 70px 0;font-family:"Playfair Display",serif;font-style:italic;font-weight:600;font-size:56px;color:var(--oro2)}
+.foto{margin:40px 50px 0;height:620px;border-radius:40px;overflow:hidden;box-shadow:0 0 50px rgba(247,205,100,.28),0 30px 50px -24px rgba(40,0,0,.7)}
+.foto img{width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.03)}
+.trae{margin:-70px 70px 0;position:relative;background:var(--crema);color:#2b1a14;border-radius:34px;padding:34px 40px 30px;box-shadow:0 0 40px rgba(190,40,50,.3),0 24px 40px -20px rgba(40,0,0,.6)}
+.trae h2{font-weight:800;font-size:30px;color:var(--rojo);margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline}
+.trae h2 small{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;font-size:28px;color:#8a5a3c}
+.trae ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
+.trae li{font-size:34px;font-weight:600;display:flex;align-items:center;gap:14px;line-height:1.15}
+.trae li::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.trae.chico li{font-size:29px}.trae.chico ul{gap:10px 22px}
+.pre{position:absolute;left:70px;right:70px;bottom:250px;display:flex;align-items:flex-end;justify-content:space-between}
+.pre p{font-weight:700;font-size:28px;color:var(--oro2);margin-bottom:6px}
+.pre b{display:block;font-weight:900;font-size:128px;line-height:.9;letter-spacing:-.03em;text-shadow:0 0 30px rgba(247,205,100,.35)}
+.santa{width:215px;margin-bottom:-20px;filter:drop-shadow(0 18px 20px rgba(40,0,0,.5))}
+.cta{position:absolute;left:70px;right:70px;bottom:110px;height:110px;border-radius:99px;background:var(--crema);color:var(--rojo2);display:flex;align-items:center;justify-content:center;gap:18px;font-weight:800;font-size:38px;box-shadow:0 0 34px 4px rgba(247,205,100,.5)}
+.cta svg{width:46px;height:46px}
+.pie{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:25px;font-weight:600;color:rgba(255,255,255,.88)}
+</style></head><body>
+<div class="f" id="f"></div>
+<script>
+{
+const D={
+ basico:{n:'Bolsón Básico',s:'El de todos los días',img:'basico.jpg',pos:'70% 50%',p:'$14.900',it:['1 kg de banana','1 kg de manzana','1 kg de pera','1 kg de naranja'],ad:['naranja','limon']},
+ frutas2:{n:'Bolsón Frutas N° 2',s:'Con ananá',img:'frutas2.jpg',pos:'72% 45%',p:'$22.900',it:['1 ananá','1 kg de naranja','1 kg de manzana','1 kg de banana','1 kg de durazno'],ad:['anana','frutilla']},
+ rojos:{n:'Combo Frutos Rojos',s:'Para compartir',img:'rojos.jpg',pos:'76% 50%',p:'$44.900',it:['Frutillas','Cerezas','Arándanos','1 ananá','6 naranjas','6 manzanas','6 bananas','6 duraznos','5 peras'],ad:['cereza','kiwi'],chico:1}
+};
+const d=D[location.hash.slice(1)]||D.basico;
+const wa='<svg viewBox="0 0 24 24" fill="#24583a"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>';
+document.getElementById('f').innerHTML=`
+<div class="cinta">Envíos <i>✦</i> Retiro en el local <i>✦</i> Pedido por WhatsApp</div>
+<div class="adornos"><span style="right:70px;--h:8px;--w:74px"><img src="adorno-${d.ad[0]}.webp"></span><span style="right:170px;--h:34px;--w:62px"><img src="adorno-${d.ad[1]}.webp"></span></div>
+<div class="cab"><img class="logo" src="logo.webp"><span class="pill"><i>✦</i> Especial Fiestas · Edición limitada</span></div>
+<h1>${d.n}</h1><p class="sub">${d.s}</p>
+<div class="foto"><img src="${d.img}" style="object-position:${d.pos}"></div>
+<div class="trae${d.chico?' chico':''}"><h2>Trae <small>fruta fresca, elegida a mano</small></h2><ul>${d.it.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="pre"><div><p>Precio especial Fiestas</p><b>${d.p}</b></div><img class="santa" src="tf-santa.webp"></div>
+<div class="cta">${wa} Pedilo al 351 819-7542</div>
+<p class="pie">Tutti Frutti · Saúl Moyano 133, B° Centro</p>`;
+}
+</script></body></html>
