@@ -55,6 +55,6 @@
       '<circle cx="29.5" cy="23.5" r="1.4" fill="#fff" opacity=".7"/><circle cx="37.5" cy="23.5" r="1.4" fill="#fff" opacity=".7"/></svg>';
     $$('.bolson-card', sec).forEach(function (c) {
       var m = $('.bolson-media', c); if (m) m.insertAdjacentHTML('beforeend', acebo);
-      c.insertAdjacentHTML('afterbegin', mono); // moño arriba, sobre el borde, como un regalo
+      var pr = $('.precio-row', c); if (pr) pr.insertAdjacentHTML('beforeend', mono); // moño junto al precio
     });
   })();

@@ -121,19 +121,16 @@
   .es-fiestas .hero { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); padding-top: calc(var(--topbar-h) + var(--cinta-h) + 120px); padding-bottom: 34px; }
 }
 
-/* Bolsones: sin cintas de esquina, moño arriba al centro y borde de neón dorado */
+/* Bolsones: sin cintas de esquina, moño junto al precio y borde de neón dorado */
 .es-fiestas .cinta-bolson, .es-fiestas .bolson-card.is-star::after { display: none; }
 .es-fiestas .bolson-card { overflow: visible;
   box-shadow: 0 0 0 2px #FFE7A0, 0 0 0 4px #E8B526, 0 0 14px 3px rgba(255, 206, 60, .75), 0 0 34px 8px rgba(255, 190, 30, .32), 0 22px 44px -22px rgba(120, 20, 10, .35); }
 .es-fiestas .carrusel .bolson-card.is-active, .es-fiestas .bolson-card.is-star {
   box-shadow: 0 0 0 2px #FFF1C2, 0 0 0 4.5px #F2C230, 0 0 18px 5px rgba(255, 210, 70, .85), 0 0 44px 12px rgba(255, 190, 30, .4), 0 34px 60px -28px rgba(120, 20, 10, .45); }
 .es-fiestas .bolson-card .bolson-media .media { border-radius: var(--r-card) var(--r-card) 0 0; overflow: hidden; }
-.es-fiestas .fx-mono { left: 50%; top: -38px; width: 68px; transform: translateX(-50%) rotate(-4deg); z-index: 5; filter: drop-shadow(0 6px 8px rgba(80, 0, 0, .4)); }
-.es-fiestas .bolson-card.is-star .fx-mono { width: 88px; top: -50px; }
-.es-fiestas .carrusel { padding-top: 46px; }
-.es-fiestas #bolson-estrella { padding-top: 36px; }
+.es-fiestas .precio-row { position: relative; }
+.es-fiestas .fx-mono { left: auto; right: 2px; top: -10px; width: 58px; transform: rotate(8deg); z-index: 2; filter: drop-shadow(0 5px 6px rgba(80, 0, 0, .3)); }
+.es-fiestas .bolson-card.is-star .fx-mono { width: 66px; top: -12px; }
 @media (min-width: 900px) {
   .es-fiestas .bolson-card.is-star .bolson-media .media { border-radius: var(--r-card) 0 0 var(--r-card); }
-  .es-fiestas #bolson-estrella { padding-top: 34px; }
-  .es-fiestas .bolson-card.is-star .fx-mono { left: 23%; }
 }
