@@ -1462,3 +1462,8 @@ html { scroll-padding-top: calc(var(--topbar-h) + var(--cinta-h) + 12px); }
 .es-fiestas #carrusel .fx-compacta .bolson-media,
 .es-fiestas #carrusel .fx-compacta .bolson-media .media,
 .es-fiestas #carrusel .fx-compacta .bolson-media img { border-radius: 22px 0 0 22px; overflow: hidden; }
+
+/* Fila: el botón abre la segunda pantalla ("Ver más"); el pedido se hace desde ahí */
+.es-fiestas #carrusel .fx-compacta .acciones .pedir-uno { display: none; }
+.es-fiestas #carrusel .fx-compacta .acciones .fx-ver { display: inline-flex; background: linear-gradient(180deg,#E8382E,#C81E1E); color: #fff; border: 0; box-shadow: 0 8px 18px -8px rgba(200,30,30,.7); }
+.es-fiestas #carrusel .fx-compacta .precio-row { padding-right: 106px; }

@@ -464,7 +464,7 @@ function iniciarRepollo() {
         c.classList.add('fx-compacta');
         $('h3', c).insertAdjacentHTML('afterend', '<p class="fx-trae">Trae ' + b.contenido.length + ' productos</p>');
         var ac = $('.acciones', c);
-        ac.insertAdjacentHTML('afterbegin', '<button type="button" class="btn btn-claro btn-lg fx-ver" data-fx-ver="' + esc(b.id) + '">Ver qué trae</button>');
+        ac.insertAdjacentHTML('afterbegin', '<button type="button" class="btn btn-rojo btn-lg fx-ver" data-fx-ver="' + esc(b.id) + '">Ver más</button>');
         var pe = $('.pedir-uno', ac); if (pe) pe.firstChild.textContent = 'Pedir';
       });
       function abrir(id) {
