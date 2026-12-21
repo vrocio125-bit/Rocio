@@ -34,7 +34,7 @@ h1 em{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-st
 .precio .n{font-weight:800;font-size:140px;line-height:1;letter-spacing:-.04em;text-shadow:0 8px 26px rgba(60,0,0,.4)}
 .precio .env{display:inline-flex;align-items:center;gap:12px;margin-top:6px;padding:12px 24px;border-radius:999px;background:#fff;color:var(--verde-osc);font-weight:800;font-size:30px}
 .precio .env svg{width:34px;height:34px;color:var(--rojo-fx)}
-.pie{position:absolute;left:0;right:0;bottom:60px;display:grid;justify-items:center;gap:16px;z-index:5}
+.pie{position:absolute;left:0;right:0;bottom:44px;display:grid;justify-items:center;gap:16px;z-index:5}
 .wa{display:inline-flex;align-items:center;gap:18px;padding:0 44px 0 18px;height:100px;border-radius:999px;color:#fff;font-weight:800;font-size:44px;letter-spacing:-.01em;
  background:linear-gradient(180deg,#34B05A,var(--verde) 60%,#176530);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 3px rgba(255,241,194,.9),0 0 30px 4px rgba(255,210,70,.55),0 16px 30px -12px rgba(20,0,0,.8)}
 .wa b{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--verde-osc);color:var(--amarillo)}
@@ -48,13 +48,27 @@ h1 em{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-st
 .row .t{font-weight:800;font-size:44px;line-height:1.05;letter-spacing:-.02em}
 .row .t small{display:block;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:var(--rojo-fx);margin-bottom:8px}
 .row .p{margin-top:10px;font-weight:800;font-size:56px;color:var(--rojo-fx);letter-spacing:-.03em}
+/* versión de un bolsón: foto chica y derecha + lo que trae */
+.foto2{position:absolute;left:60px;top:var(--fy,722px);width:640px;aspect-ratio:16/10;border-radius:36px;overflow:hidden;z-index:2;
+ box-shadow:0 0 0 4px #FFF1C2,0 0 0 8px #F2C230,0 0 30px 8px rgba(255,210,70,.7),0 0 70px 18px rgba(255,190,30,.3),0 30px 50px -24px rgba(40,0,0,.8)}
+.foto2 img{width:100%;height:100%;object-fit:cover;display:block}
+.trae{position:absolute;left:60px;right:60px;top:var(--ty,1160px);z-index:5;background:#fff;border-radius:36px;padding:28px 36px 30px;color:var(--verde-osc);
+ box-shadow:0 0 0 3px #FFF1C2,0 0 0 7px #F2C230,0 0 26px 6px rgba(255,210,70,.6),0 26px 40px -22px rgba(40,0,0,.7)}
+.trae p{font-weight:800;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--rojo-fx);margin-bottom:14px}
+.trae ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:8px}
+.trae li{display:flex;align-items:center;gap:12px;font-size:var(--fl,31px);font-weight:600;line-height:1.2}
+.trae li svg{flex:none;width:30px;height:30px;padding:5px;border-radius:50%;background:#FBE3E1;color:var(--rojo-fx)}
+.precio2{position:absolute;left:60px;right:60px;top:var(--py,1590px);z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.precio2 .n{font-weight:800;font-size:104px;line-height:1;letter-spacing:-.04em;text-shadow:0 8px 26px rgba(60,0,0,.4)}
+.precio2 .env{display:inline-flex;align-items:center;gap:12px;padding:14px 24px;border-radius:999px;background:#fff;color:var(--verde-osc);font-weight:800;font-size:28px}
+.precio2 .env svg{width:32px;height:32px;color:var(--rojo-fx)}
 </style></head>
 <body><div class="f" id="f"></div>
 <script>
 var B={
- 'completo-navidad':{nombre:'Completo Navidad',bajada:'<b>16 productos</b>: verdura y fruta para toda la mesa de Navidad.',precio:'39.999'},
- 'ensalada-fruta':{nombre:'Ensalada de Fruta',bajada:'<b>10 frutas</b> para el postre más fresco de las Fiestas.',precio:'32.900'},
- 'clerico':{nombre:'Clericó',bajada:'<b>10 frutas</b> para el brindis de Fin de Año.',precio:'30.900'}
+ 'completo-navidad':{nombre:'Completo Navidad',precio:'39.999',items:['2 kg papas','1 kg cebollas','1 kg zanahorias','1 kg tomates','1 kg limones','1 kg remolachas','1 kg zapallitos','2 choclos','2 acelgas','1 ajo','Perejil','1 lechuga','1 kg naranjas','1 kg manzanas','1 kg bananas','1 kg peras']},
+ 'ensalada-fruta':{nombre:'Ensalada de Fruta',precio:'32.900',items:['1 kg naranjas','1 kg manzanas','1 kg bananas','1 kg peras','500 g duraznos','1 ananá','250 g frutillas','1 bandeja de arándanos','250 g cerezas','3 kiwis']},
+ 'clerico':{nombre:'Clericó',precio:'30.900',items:['1 kg manzanas','1 kg bananas','1 kg peras','1 kg naranjas','500 g duraznos','1 ananá','1 bandeja de arándanos','3 kiwis','250 g uvas blancas','250 g uvas Red Globe']}
 };
 var cual=location.hash.slice(1)||'completo-navidad';
 var star='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z"/></svg>';
@@ -75,13 +89,19 @@ if(cual==='todos'){
  h+='<div class="precio" style="top:1612px;left:0;right:0;text-align:center"><span class="env">'+truck+'Envío gratis a toda La Calera</span></div>';
 }else{
  var b=B[cual];
- h+='<div class="cont"><span class="pill">'+star+'Edición limitada</span><h1>Bolsón<em>'+b.nombre+'</em></h1><p class="bajada">'+b.bajada+'</p></div>';
- h+='<div class="foto"><img src="assets/'+cual+'.jpg"></div>';
- h+='<div class="precio"><div class="n">$'+b.precio+'</div><span class="env">'+truck+'Envío gratis a toda La Calera</span></div>';
- h+='<img class="santa" src="assets/santa.png" style="right:-24px;top:1290px;width:400px">';
- pie=pie.replace('class="pie"','class="pie izq"');
+ h+='<div class="cont"><span class="pill">'+star+'Edición limitada</span><h1>Bolsón<em>'+b.nombre+'</em></h1></div>';
+ h+='<div class="foto2"><img src="assets/'+cual+'.jpg"></div>';
+ h+='<img class="santa" src="assets/santa.png" style="right:-30px;top:630px;width:390px">';
+ var chk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+ h+='<div class="trae"><p>Lo que trae · '+b.items.length+' productos</p><ul>'+b.items.map(function(t){return '<li>'+chk+t+'</li>'}).join('')+'</ul></div>';
+ h+='<div class="precio2"><span class="n">$'+b.precio+'</span><span class="env">'+truck+'Envío gratis a toda La Calera</span></div>';
 }
 h+=pie;
 document.getElementById('f').innerHTML=h;
+// el precio va justo debajo de la lista (la del Completo es más larga)
+var tr=document.querySelector('.trae');
+if(tr){ if(B[cual].items.length>12){ tr.style.setProperty('--fl','28px'); tr.querySelector('ul').style.rowGap='4px'; tr.style.paddingTop='24px'; tr.style.paddingBottom='24px'; }
+ var pr=document.querySelector('.precio2'), pie=document.querySelector('.pie').getBoundingClientRect().top;
+ var y=tr.getBoundingClientRect().bottom+22, libre=pie-y-pr.offsetHeight; pr.style.top=(y+Math.max(0,libre/2-6))+'px'; }
 </script>
 </body></html>
