@@ -211,6 +211,11 @@ window.REPOLLO = {
       "Envíos a toda La Calera <b>gratis</b>",
       "<b>Felices Fiestas</b>"
     ],
+    /* Aviso de cierre de pedidos: va primero en la cinta hasta esa fecha y hora (hora de Argentina). */
+    cierres: [
+      { hasta: "2026-12-24T14:00", texto: "Pedidos para Nochebuena <b>hasta el 24 a las 14 hs</b>" },
+      { hasta: "2026-12-31T14:00", texto: "Pedidos para Fin de Año <b>hasta el 31 a las 14 hs</b>" }
+    ],
     soloFiestas: true,
     bolsones: [
       {

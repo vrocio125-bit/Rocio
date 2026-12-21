@@ -151,6 +151,10 @@ function iniciarRepollo() {
   $$('[data-wa]').forEach(function (a) { a.href = waLink(MSJ[a.getAttribute('data-wa')] || MSJ.hola); });
 
   // Cinta en movimiento
+  if (enFiestas && F.cinta && F.cierres) {
+    var ahoraC = new Date(), cierre = F.cierres.filter(function (c) { return ahoraC < new Date(c.hasta + ':00-03:00'); })[0];
+    if (cierre) F.cinta = [cierre.texto].concat(F.cinta);
+  }
   var frase = enFiestas && F.cinta && F.cinta.length
     ? F.cinta.map(function (t) { return '<span>' + t + '<i>•</i></span>'; }).join('')
     : '<span>Envíos a todas las zonas de La Calera <b>gratis</b></span>';
