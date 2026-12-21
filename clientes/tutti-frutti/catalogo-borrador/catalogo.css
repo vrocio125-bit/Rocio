@@ -347,3 +347,33 @@ body.tfx-on .tfc-o-cierre { background: linear-gradient(170deg, #ec2f35, var(--r
 .tfc-bol-body h3, .tfc-titulo, .tfc-panel-head h2 { font-family: var(--font-display); }
 :root[data-letra="3"] .tfx-h1 span, :root[data-letra="3"] .font-mano, :root[data-letra="3"] .tfc-mano { font-size: 1.05em; }
 :root[data-letra="3"] .tfx-h1 span { font-size: 1em; }
+/* 21/12 · esferas en la sección de bolsones, portada sin guirnalda */
+body.tfx-on #bolsones { position: relative; overflow: hidden; padding-top: 150px !important; }
+#bolsones > .tfx-guirnalda { position: absolute; top: 0; left: 0; right: 0; height: 150px; z-index: 0; }
+#bolsones > .tfx-guirnalda .tfx-bola { --y: -96px; width: 38px; }
+#bolsones > .tfx-guirnalda .tfx-bola:nth-child(2) { --y: -66px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(3) { --y: -110px; }
+#bolsones > .tfx-guirnalda .tfx-bola:nth-child(4) { --y: -76px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(5) { --y: -104px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(6) { --y: -70px; }
+#bolsones > .wrap { position: relative; z-index: 1; }
+.tfx-in { align-content: center; padding-top: 24px; }
+.tfx-santa { top: -18px; }
+@media (min-width: 900px) {
+  body.tfx-on #bolsones { padding-top: 200px !important; }
+  #bolsones > .tfx-guirnalda { height: 200px; padding: 0 4%; }
+  #bolsones > .tfx-guirnalda .tfx-bola { width: 56px; --y: -120px; }
+  #bolsones > .tfx-guirnalda .tfx-bola:nth-child(2) { --y: -80px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(3) { --y: -140px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(4) { --y: -90px; }
+  #bolsones > .tfx-guirnalda .tfx-bola:nth-child(5) { --y: -130px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(6) { --y: -84px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(7) { --y: -116px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(8) { --y: -92px; }
+  .tfx-santa { top: auto; }
+}
+#bolsones > .tfx-guirnalda .tfx-bola { --y: -18px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(2) { --y: 8px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(3) { --y: -30px; }
+#bolsones > .tfx-guirnalda .tfx-bola:nth-child(4) { --y: 0px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(5) { --y: -26px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(6) { --y: 4px; }
+@media (max-width: 899px) {
+  .tfx-in { align-content: end; padding-top: 0; }
+  .tfx-santa { top: 6px; right: -10px; width: 50%; max-width: 240px; }
+  .tfx-txt { padding-top: 200px; }
+}
+@media (min-width: 900px) {
+  #bolsones > .tfx-guirnalda .tfx-bola { --y: -24px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(2) { --y: 10px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(3) { --y: -40px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(4) { --y: 0px; }
+  #bolsones > .tfx-guirnalda .tfx-bola:nth-child(5) { --y: -34px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(6) { --y: 6px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(7) { --y: -20px; } #bolsones > .tfx-guirnalda .tfx-bola:nth-child(8) { --y: 4px; }
+}
+@media (max-width: 899px) { body.tfx-on #bolsones { padding-top: 128px !important; } #bolsones > .tfx-guirnalda { height: 128px; } }
+@media (min-width: 900px) { .tfx-datos { padding-left: 90px; padding-right: 40px; } }

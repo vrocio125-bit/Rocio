@@ -495,14 +495,13 @@
     eventos();
   }
   /* ---------- Portada de Fiestas ---------- */
-  var portada;
+  var portada, guirnalda, guirEl;
   function portadaHTML() {
     var bolas = ['naranja', 'frutilla', 'limon', 'cereza', 'kiwi', 'anana', 'frutilla', 'naranja'].map(function (k, i) {
       return '<img class="tfx-bola" src="images/fiestas/adorno-' + k + '.webp" alt="" style="--i:' + i + '">';
     }).join('');
-    return '<div class="tfx-fondo" aria-hidden="true"></div>' +
-      '<div class="tfx-guirnalda" aria-hidden="true">' + bolas + '</div>' +
-      '<div class="tfx-in">' +
+    guirnalda = '<div class="tfx-guirnalda" aria-hidden="true">' + bolas + '</div>';
+    return '<div class="tfx-in">' +
         '<div class="tfx-txt">' +
           '<p class="tfx-pill">' + ico('chispa') + 'Especial Fiestas</p>' +
           '<h1 class="tfx-h1">Tu mesa de Fiestas<span>fresca y lista.</span></h1>' +
@@ -523,11 +522,17 @@
     if (!ini || !ini.parentNode) return;
     if (!portada) { portada = document.createElement('section'); portada.className = 'tfx-portada'; portada.setAttribute('aria-label', 'Especial Fiestas'); portada.innerHTML = portadaHTML(); }
     if (portada.nextSibling !== ini) ini.parentNode.insertBefore(portada, ini);
+    // Las esferas con forma de frutas cuelgan arriba de la sección de bolsones
+    var bs = document.getElementById('bolsones');
+    if (bs) {
+      if (!guirEl) { var t = document.createElement('div'); t.innerHTML = guirnalda; guirEl = t.firstChild; }
+      if (guirEl.parentNode !== bs || bs.firstChild !== guirEl) bs.insertBefore(guirEl, bs.firstChild);
+    }
   }
   function lugarBolsones() { return $('#bolsones .wrap > ul.grid'); }
   function enSuLugar() {
     var antes = document.getElementById('como-comprar'), ul = lugarBolsones();
-    return sec && sec.isConnected && antes && sec.nextSibling === antes && (!ul || ul.nextSibling === bol) && (!enFiestas || (portada && portada.isConnected));
+    return sec && sec.isConnected && antes && sec.nextSibling === antes && (!ul || ul.nextSibling === bol) && (!enFiestas || (portada && portada.isConnected && guirEl && guirEl.parentNode === document.getElementById('bolsones') && guirEl.parentNode.firstChild === guirEl));
   }
   function marcarSecciones() {
     // Orden: portada, bolsones, catálogo, cómo comprar, la dueña y el cierre.
