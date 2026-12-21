@@ -5,7 +5,8 @@
     resto = bolsones.slice();
     $('#bolson-estrella').innerHTML = '';
     carrusel.innerHTML = resto.map(function (b, i) { return tarjetaHTML(b, 'bolson', i, false); }).join('');
-    var hm = $('.carrusel-head .h-mini'); if (hm) hm.textContent = 'Todos los bolsones';
+    var hm = $('.carrusel-head .h-mini'); if (hm) hm.textContent = 'Elegí tu bolsón';
+    $('#carrusel-dots').insertAdjacentHTML('afterend', '<p class="fx-lista"><a href="#pedido">¿Otra cosa? Armá tu pedido de la lista<span aria-hidden="true"> →</span></a></p>');
     resto.forEach(function (b) {
       var c = $('#bolson-' + b.id); if (!c) return;
       if (b.edicion) $('h3', c).insertAdjacentHTML('beforebegin', '<span class="fx-edicion">✦ Edición limitada</span>');
@@ -63,15 +64,4 @@
     $('.sec-lead', sec).textContent = 'Armados y listos para la mesa de Navidad y Año Nuevo.';
     sec.insertAdjacentHTML('afterbegin', guirnalda());
 
-    // Regalito y acebo en cada bolsón
-    var mono = '<span class="fx-regalo" aria-hidden="true">🎁</span>';
-    var acebo = '<svg class="fx-acebo" viewBox="0 0 70 40" aria-hidden="true">' +
-      '<path d="M35 22 C 26 6, 12 10, 4 4 C 8 12, 4 18, 10 20 C 6 24, 12 30, 18 26 C 20 32, 28 30, 35 22Z" fill="#1E7B3A" stroke="#0E4D24" stroke-width="1.2"/>' +
-      '<path d="M35 22 C 44 6, 58 10, 66 4 C 62 12, 66 18, 60 20 C 64 24, 58 30, 52 26 C 50 32, 42 30, 35 22Z" fill="#2FA352" stroke="#0E4D24" stroke-width="1.2"/>' +
-      '<circle cx="31" cy="25" r="5" fill="#D21F1F"/><circle cx="39" cy="25" r="5" fill="#E8352B"/><circle cx="35" cy="31" r="5" fill="#B8161A"/>' +
-      '<circle cx="29.5" cy="23.5" r="1.4" fill="#fff" opacity=".7"/><circle cx="37.5" cy="23.5" r="1.4" fill="#fff" opacity=".7"/></svg>';
-    $$('.bolson-card', sec).forEach(function (c) {
-      var m = $('.bolson-media', c); if (m) m.insertAdjacentHTML('beforeend', acebo);
-      var pr = $('.precio-row', c); if (pr && !pr.querySelector('.fx-consultar')) pr.insertAdjacentHTML('beforeend', mono); // 🎁 junto al precio
-    });
   })();

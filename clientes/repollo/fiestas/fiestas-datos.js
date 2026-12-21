@@ -5,7 +5,8 @@
      bolsones: van primero, todos juntos con los de siempre, con la
        etiqueta "Edición limitada". fotoDe = usa la foto de ese bolsón
        mientras no haya foto propia. precio: null = "Precio a confirmar".
-     reemplaza: bolsones de siempre que no se muestran en Fiestas.   */
+     soloFiestas: true = en Fiestas se muestran solo estos bolsones; lo demás
+       se arma desde la lista (catálogo). Después vuelven los de siempre.   */
   fiestas: {
     hasta: "2027-01-06",
     titulo: "Tu mesa de Fiestas,",
@@ -15,7 +16,7 @@
       "Envíos a toda La Calera <b>gratis</b>",
       "<b>Felices Fiestas</b>"
     ],
-    reemplaza: ["completo"],
+    soloFiestas: true,
     bolsones: [
       {
         id: "completo-navidad", fotoDe: "completo",
