@@ -25,7 +25,9 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Plus Jakarta Sans",
 .items{margin-top:26px;font-size:var(--fi,32px);font-weight:600;line-height:1.45;color:rgba(255,255,255,.95)}
 .items span{white-space:nowrap} .items i{font-style:normal;color:var(--oro-2);margin:0 .35em}
 .abajo{margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.pre{position:relative;margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.pre{position:relative;margin-top:34px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.items{max-width:560px}
+.santa-g{position:absolute;right:-110px;bottom:-70px;width:590px;z-index:5;filter:drop-shadow(0 24px 34px rgba(40,0,0,.55))}
 .pre .n{font-weight:800;font-size:112px;line-height:1;letter-spacing:-.04em;text-shadow:0 8px 26px rgba(60,0,0,.4)}
 .pre .sa{position:absolute;right:-40px;bottom:-30px;width:230px;filter:drop-shadow(0 24px 30px rgba(40,0,0,.5))}
 .sticker{position:absolute;right:0;top:-300px;width:310px;height:310px;border-radius:50%;display:grid;place-content:center;text-align:center;transform:rotate(-9deg);
@@ -73,7 +75,7 @@ if(k==='menu'){
  h+='<div class="bg"><img src="'+k+'-916.jpg"></div><img class="logo" src="logo.png" style="top:112px;width:200px">';
  h+='<div class="txt"><span class="pill">✦ Edición limitada</span><h1>Bolsón<em>'+b.nombre+'</em></h1>';
  h+='<div class="items" style="--fi:'+(b.items.length>12?'28px':'32px')+'">'+b.items.map(function(x,i){return '<span>'+x+(i<b.items.length-1?'<i>•</i>':'')+'</span>'}).join(' ')+'</div>';
- h+='<div class="pre"><span class="n">$'+b.precio+'</span><span class="env">'+camion+'Envío gratis a toda La Calera</span><img class="sa" src="santa-fade.png"></div><div class="ubi" style="margin-top:22px;text-align:center">Pedí al 351 806-4617 · Saúl Moyano esq. Gral. Cabrera</div></div>';
+ h+='<div class="pre"><span class="n">$'+b.precio+'</span><span class="env">'+camion+'Envío gratis a toda La Calera</span></div><div class="ubi" style="margin-top:22px;max-width:600px">Pedí al 351 806-4617<br>Saúl Moyano esq. Gral. Cabrera</div></div><img class="santa-g" src="santa.png">';
  f.innerHTML=h;
  var em=document.querySelector('.txt h1 em');em.style.display='inline-block';var s=128;while(em.scrollWidth>950&&s>70){s-=2;em.style.fontSize=s+'px';}em.style.display='block';
  var t=document.querySelector('.txt').getBoundingClientRect().top;document.querySelector('.bg').style.height=Math.min(1300,t-44)+'px';
