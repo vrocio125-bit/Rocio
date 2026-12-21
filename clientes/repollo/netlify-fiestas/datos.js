@@ -1,0 +1,441 @@
+/* ============================================================
+   REPOLLO · Datos editables de la página
+   ------------------------------------------------------------
+   Todo lo que cambia seguido está acá: precios, bolsones,
+   ofertas, productos, WhatsApp y horarios.
+   - Respetá las comas y las comillas.
+   - Los precios van sin puntos ni signo $ (ej: 34900).
+   - Para cambiar el orden, mové el bloque completo { ... }.
+   ============================================================ */
+
+window.REPOLLO = {
+
+  /* ---------- Datos del negocio ---------- */
+  negocio: {
+    nombre: "Repollo",
+    bajada: "Verdulería y frutería",
+    lema: "Calidad y frescura siempre",
+    lemaCierre: "Precios y calidad aseguradas",
+    direccion: "Saúl Moyano esquina General Cabrera",
+    ciudad: "La Calera, Córdoba",
+
+    // WhatsApp con código de país, sin + ni espacios (54 9 + característica + número)
+    whatsapp: "5493518064617",
+    // Cómo se muestra el número en la página
+    whatsappVisible: "351 806-4617",
+
+    // Horarios. Mientras esté vacío ("") se muestra "Consultanos por WhatsApp".
+    // Ejemplo: horarios: ["Lunes a sábado: 8 a 13 y 17 a 21 h", "Domingos: 9 a 13 h"],
+    horarios: ["Mañana: 8:30 a 13:30 h", "Tarde: 17:30 a 21:30 h"],
+
+    // Lo que se busca en Google Maps con el botón "Cómo llegar"
+    mapa: "Saúl Moyano y General Cabrera, La Calera, Córdoba, Argentina"
+  },
+
+  /* ---------- Planilla de precios (Google Sheets) ----------
+     Pegá acá el link CSV de la pestaña "web" publicada.
+     Vacío = se usan los precios de este archivo.                      */
+  planillaPrecios: "",
+
+  /* ---------- Formas de pago ---------- */
+  pagos: {
+    recargoCredito: 10,   // % de recargo con tarjeta de crédito (débito sin recargo)
+    // Se muestra cuando el cliente elige transferencia
+    textoTransferencia: "Te pasamos el alias por WhatsApp cuando confirmemos el total."
+  },
+
+  /* ---------- Envío ---------- */
+  envio: {
+    gratis: true,
+    // Opcionales. Mientras estén vacíos no se muestran en la página.
+    // Ejemplo: zonas: ["La Calera centro", "Dumesnil", "El Diquecito"],
+    zonas: [],
+    // Ejemplo: montoMinimo: 15000,
+    montoMinimo: null
+  },
+
+  /* ---------- Imágenes generales ----------
+     Para cambiar una foto, reemplazá el archivo en assets/ con el mismo nombre.
+     Si un archivo no está, se muestra una composición con emojis.        */
+  imagenes: {
+    logo: "assets/logo.png",             // logo con fondo transparente
+    local: "assets/local.jpg"
+  },
+
+  /* ---------- Carrusel de "¿Por qué nos eligen?" ----------
+     Se muestran en este orden y pasan solas. Sumá o sacá fotos acá.   */
+  nosotros: [
+    { foto: "assets/nosotros/1-pregunta.jpg", alt: "¿Por qué cada vez más vecinos eligen comprar en Repollo?" },
+    { foto: "assets/nosotros/2-fresca.jpg",   alt: "Porque siempre encuentran mercadería fresca." },
+    { foto: "assets/nosotros/3-vecino.jpg",   alt: "Porque acá te atendemos como un vecino." },
+    { foto: "assets/nosotros/4-historia.jpg", alt: "Porque ustedes son parte de nuestra historia." },
+    { foto: "assets/nosotros/5-gracias.jpg",  alt: "Gracias por elegir a Repollo." }
+  ],
+
+  /* ---------- Video ----------
+     Copiá el video en assets/video/ con este nombre (.mp4).
+     poster: imagen que se ve mientras carga (opcional).            */
+  video: {
+    archivo: "",   // vacío = sin video (se oculta la sección)
+    poster: "",
+    titulo: "Así trabajamos en Repollo"
+  },
+
+  /* ---------- BOLSONES ----------
+     Se muestran en este orden. El que tenga destacado: true es la
+     tarjeta grande (y el de la animación de la bolsa).
+     foto: opcional. Si no se pone, se busca assets/bolsones/<id>.jpg
+     etiqueta: el cartelito de arriba ("" para no mostrar ninguno).     */
+  bolsones: [
+    {
+      id: "completo",
+      descuento: 10,       // % de descuento que se muestra (precio anterior tachado)
+      color: "negro",          // color de la cinta: negro, rojo, verde, naranja o amarillo
+      nombre: "Bolsón Completo",
+      precio: 40000,
+      etiqueta: "Más pedido",
+      destacado: true,
+      fondo: "#FFF3C4",
+      contenido: [
+        { emoji: "🥔", texto: "2 kg papas" },
+        { emoji: "🧅", texto: "1 kg cebollas" },
+        { emoji: "🥕", texto: "1 kg zanahorias" },
+        { emoji: "🍅", texto: "1 kg tomates" },
+        { emoji: "🍋", texto: "1 kg limones" },
+        { emoji: "🟣", texto: "1 kg remolacha" },
+        { emoji: "🥒", texto: "1 kg zapallitos" },
+        { emoji: "🧄", texto: "1 ajo" },
+        { emoji: "🥬", texto: "2 acelgas" },
+        { emoji: "🌿", texto: "Perejil" },
+        { emoji: "🫑", texto: "2 pimientos" },
+        { emoji: "🍊", texto: "1 kg naranjas" },
+        { emoji: "🍎", texto: "1 kg manzanas" },
+        { emoji: "🍌", texto: "1 kg bananas" },
+        { emoji: "🍐", texto: "1 kg peras" }
+      ]
+    },
+    {
+      id: "express",
+      descuento: 8,       // % de descuento que se muestra (precio anterior tachado)
+      color: "rojo",          // color de la cinta: negro, rojo, verde, naranja o amarillo
+      nombre: "Bolsón Express",
+      precio: 19900,
+      etiqueta: "Para arrancar",
+      fondo: "#E3F1E0",
+      contenido: [
+        { emoji: "🥔", texto: "1 kg papas" },
+        { emoji: "🧅", texto: "1 kg cebollas" },
+        { emoji: "🍅", texto: "1 kg tomates" },
+        { emoji: "🥬", texto: "1 lechuga" },
+        { emoji: "🍊", texto: "1 kg naranjas" },
+        { emoji: "🍎", texto: "1 kg manzanas" },
+        { emoji: "🍌", texto: "1 kg bananas" },
+        { emoji: "🥚", texto: "12 huevos" }
+      ]
+    },
+    {
+      id: "verduras",
+      descuento: 10,       // % de descuento que se muestra (precio anterior tachado)
+      color: "verde",          // color de la cinta: negro, rojo, verde, naranja o amarillo
+      nombre: "Bolsón de Verduras",
+      precio: 24900,
+      etiqueta: "Para la semana",
+      fondo: "#DDEFD6",
+      contenido: [
+        { emoji: "🥔", texto: "2 kg papas" },
+        { emoji: "🧅", texto: "1 kg cebollas" },
+        { emoji: "🥕", texto: "1 kg zanahorias" },
+        { emoji: "🍋", texto: "1 kg limones" },
+        { emoji: "🍅", texto: "1 kg tomates" },
+        { emoji: "🥬", texto: "1 lechuga" },
+        { emoji: "🧄", texto: "1 ajo" },
+        { emoji: "🌿", texto: "Perejil" },
+        { emoji: "🥚", texto: "6 huevos" },
+        { emoji: "🥬", texto: "2 acelgas" },
+        { emoji: "🌽", texto: "2 choclos" },
+        { emoji: "🫑", texto: "2 pimientos" }
+      ]
+    },
+    {
+      id: "frutas",
+      descuento: 8,       // % de descuento que se muestra (precio anterior tachado)
+      color: "naranja",          // color de la cinta: negro, rojo, verde, naranja o amarillo
+      nombre: "Bolsón de Frutas",
+      precio: 11900,
+      etiqueta: "Rico y sano",
+      fondo: "#FDE4DF",
+      contenido: [
+        { emoji: "🍊", texto: "1 kg naranjas" },
+        { emoji: "🍌", texto: "1 kg bananas" },
+        { emoji: "🍐", texto: "1 kg peras" },
+        { emoji: "🍎", texto: "1 kg manzanas" }
+      ]
+    },
+    {
+      id: "completo-frutas",
+      descuento: 10,       // % de descuento que se muestra (precio anterior tachado)
+      color: "amarillo",          // color de la cinta: negro, rojo, verde, naranja o amarillo
+      nombre: "Mix de Frutas",
+      precio: 21999,
+      etiqueta: "Con frutillas y cerezas",
+      fondo: "#FFE9B8",
+      contenido: [
+        { emoji: "🍊", texto: "1 kg naranjas" },
+        { emoji: "🍌", texto: "1 kg bananas" },
+        { emoji: "🍎", texto: "1 kg manzanas" },
+        { emoji: "🍐", texto: "1 kg peras" },
+        { emoji: "🍓", texto: "250 g frutillas" },
+        { emoji: "🍒", texto: "250 g cerezas" },
+        { emoji: "🥝", texto: "2 kiwis" }
+      ]
+    }
+  ],
+
+  // Palabra que el cliente puede mandar por WhatsApp para pedir bolsones
+  palabraClaveBolson: "BOLSÓN",
+  /* ---------- FIESTAS ----------
+     Portada roja, cinta blanca y bolsones navideños.
+     Se muestran hasta el día "hasta" (incluido). Después la página
+     vuelve sola a la portada, la cinta y los bolsones de siempre.
+     bolsones: van primero, todos juntos con los de siempre, con la
+       etiqueta "Edición limitada". fotoDe = usa la foto de ese bolsón
+       mientras no haya foto propia. precio: null = "Precio a confirmar".
+     soloFiestas: true = en Fiestas se muestran solo estos bolsones; lo demás
+       se arma desde la lista (catálogo). Después vuelven los de siempre.   */
+  fiestas: {
+    hasta: "2027-01-06",
+    titulo: "Tu mesa de Fiestas,",
+    tituloCursiva: "en un bolsón",
+    cinta: [
+      "Pedí tu bolsón <b>para las Fiestas</b>",
+      "Envíos a toda La Calera <b>gratis</b>",
+      "<b>Felices Fiestas</b>"
+    ],
+    soloFiestas: true,
+    bolsones: [
+      {
+        id: "completo-navidad", fotoDe: "completo",
+        nombre: "Bolsón Completo Navidad",
+        precio: 39999,
+        contenido: [
+          { emoji: "🥔", texto: "2 kg papas" },
+          { emoji: "🧅", texto: "1 kg cebollas" },
+          { emoji: "🥕", texto: "1 kg zanahorias" },
+          { emoji: "🍅", texto: "1 kg tomates" },
+          { emoji: "🍋", texto: "1 kg limones" },
+          { emoji: "🟣", texto: "1 kg remolachas" },
+          { emoji: "🥒", texto: "1 kg zapallitos" },
+          { emoji: "🌽", texto: "2 choclos" },
+          { emoji: "🥬", texto: "2 acelgas" },
+          { emoji: "🧄", texto: "1 ajo" },
+          { emoji: "🌿", texto: "Perejil" },
+          { emoji: "🥬", texto: "1 lechuga" },
+          { emoji: "🍊", texto: "1 kg naranjas" },
+          { emoji: "🍎", texto: "1 kg manzanas" },
+          { emoji: "🍌", texto: "1 kg bananas" },
+          { emoji: "🍐", texto: "1 kg peras" }
+        ]
+      },
+      {
+        id: "ensalada-fruta", fotoDe: "completo-frutas",
+        nombre: "Bolsón Ensalada de Fruta",
+        precio: 32900,
+        contenido: [
+          { emoji: "🍊", texto: "1 kg naranjas" },
+          { emoji: "🍎", texto: "1 kg manzanas" },
+          { emoji: "🍌", texto: "1 kg bananas" },
+          { emoji: "🍐", texto: "1 kg peras" },
+          { emoji: "🍑", texto: "500 g duraznos" },
+          { emoji: "🍍", texto: "1 ananá" },
+          { emoji: "🍓", texto: "250 g frutillas" },
+          { emoji: "🫐", texto: "1 bandeja de arándanos" },
+          { emoji: "🍒", texto: "250 g cerezas" },
+          { emoji: "🥝", texto: "3 kiwis" }
+        ]
+      },
+      {
+        id: "clerico", fotoDe: "frutas",
+        nombre: "Bolsón Clericó",
+        precio: 30900,
+        contenido: [
+          { emoji: "🍎", texto: "1 kg manzanas" },
+          { emoji: "🍌", texto: "1 kg bananas" },
+          { emoji: "🍐", texto: "1 kg peras" },
+          { emoji: "🍊", texto: "1 kg naranjas" },
+          { emoji: "🍑", texto: "500 g duraznos" },
+          { emoji: "🍍", texto: "1 ananá" },
+          { emoji: "🫐", texto: "1 bandeja de arándanos" },
+          { emoji: "🥝", texto: "3 kiwis" },
+          { emoji: "🍇", texto: "250 g uvas blancas" },
+          { emoji: "🍇", texto: "250 g uvas Red Globe" }
+        ]
+      }
+    ]
+  },
+
+  /* ---------- MENÚ DEL DÍA ----------
+     Combos que se muestran arriba de todo, en la portada.
+     Si la lista queda vacía ( menuDelDia: [] ), la sección no se muestra.
+     Ejemplo:
+     { id: "milanesas-pure", nombre: "Milanesas con puré", precio: 13400,
+       foto: "assets/menus/milanesas-pure.jpg",
+       contenido: [ { emoji: "🥩", texto: "Milanesas 1 kg" }, { emoji: "🥔", texto: "Papa 1 kg" } ] },  */
+  menuDelDia: [],
+
+  /* ---------- OFERTAS ----------
+     Si la lista queda vacía ( ofertas: [] ), la sección no se muestra.
+     foto: opcional. Si no se pone, se busca assets/promos/<id>.jpg      */
+  ofertas: [],
+
+  /* ---------- CATÁLOGO (sin precios) ----------
+     Categorías en el orden en que se muestran.
+     emoji: se usa en el mensaje de WhatsApp. icono: el dibujo de la página.
+     foto: se busca assets/productos/<id>.jpg para el resumen de arriba.  */
+  categorias: [
+    { id: "verduras",  nombre: "Verduras",  emoji: "🥕", icono: "carrot",      unidades: ["kg", "unidad"] },
+    { id: "hojas",     nombre: "Hojas y hortalizas", emoji: "🥬", icono: "leafy-green", unidades: ["kg", "unidad"] },
+    { id: "frutas",    nombre: "Frutas",    emoji: "🍎", icono: "apple",       unidades: ["kg", "unidad"] },
+    { id: "huevos",    nombre: "Huevos",    emoji: "🥚", icono: "egg",         unidades: ["x"] },
+    { id: "condimentos", nombre: "Condimentos", emoji: "🧂", icono: "salad",   unidades: ["g100"] },
+    { id: "lena",      nombre: "Leña y carbón", emoji: "🔥", icono: "flame",   unidades: ["bolsa"] }
+  ],
+
+  // ---------- Cantidades ----------
+  // Al elegir un producto el cliente marca la unidad (kilos o unidades),
+  // la cantidad (1, 2, 3) o escribe otra ("Otra": 500 g, 1 atado…).
+  // Cada categoría dice qué unidades ofrece (la primera es la que viene marcada).
+  // Un producto puede arrancar en otra unidad con  unidad: "unidad".
+  cantidades: [1, 2, 3],
+  // En kilos también se ofrece ½ kg. Su precio = mitad del kilo + este recargo.
+  medioKilo: true,
+  recargoMedioKilo: 1000,
+  unidades: {
+    kg:     { boton: "Kilos",    uno: "kg",     varios: "kg" },
+    unidad: { boton: "Unidades", uno: "unidad", varios: "unidades" },
+    x:      { boton: "Cantidad", formato: "x{n}" },
+    g100:   { boton: "Gramos",   factor: 100, sufijo: " g" },
+    paquete:{ boton: "Paquetes", uno: "paquete", varios: "paquetes" },
+    bolsa:  { boton: "Bolsas",   uno: "bolsa",   varios: "bolsas" },
+    bandeja:{ boton: "Bandejas", uno: "bandeja", varios: "bandejas" }
+  },
+  // Texto para los productos que no tienen precio cargado
+  textoPrecio: "Precio a consultar",
+
+  /* ---------- PRECIOS DE LOS PRODUCTOS ----------
+     En cada producto se puede cargar:
+       precio: 5500        → precio por la unidad de "por"
+       por: "kg"           → "kg", "unidad", "paquete", "bolsa", "g100" (cada 100 g) o "x" (maple)
+       promos: { 2: 10000, 3: 14000 }  → precio especial por 2 o 3 de esa unidad
+       oferta: true        → muestra la etiqueta verde OFERTA con la promo en la lista
+       pesoUnidad: 150     → (solo en productos por kg) gramos promedio de una unidad.
+                             Permite pedir por unidad: precio del kilo × peso,
+                             redondeado hacia arriba a los $100.
+     Si un producto no tiene precio, se muestra "Precio a consultar".   */
+
+  productos: [
+    // 🥕 Verduras
+    { nombre: "papa", emoji: "🥔", categoria: "verduras", precio: 2000, por: "kg", pesoUnidad: 200, promos: { 2: 3000 }, oferta: true },
+    { nombre: "cebolla", emoji: "🧅", categoria: "verduras", precio: 2000, por: "kg", pesoUnidad: 150, promos: { 2: 3500 }, oferta: true },
+    { nombre: "cebolla morada", emoji: "🧅", categoria: "verduras", precio: 4900, por: "kg", pesoUnidad: 150 },
+    { nombre: "zanahoria", emoji: "🥕", categoria: "verduras", precio: 2900, por: "kg", pesoUnidad: 100 },
+    { nombre: "tomate perita", emoji: "🍅", categoria: "verduras", precio: 4900, por: "kg", pesoUnidad: 100 },
+    { nombre: "tomate redondo", emoji: "🍅", categoria: "verduras", precio: 4900, por: "kg", pesoUnidad: 180 },
+    { nombre: "tomate cherry", emoji: "🍅", categoria: "verduras", precio: 12000, por: "kg" },
+    { nombre: "limón", emoji: "🍋", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 120 },
+    { nombre: "batata", emoji: "🍠", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 300 },
+    { nombre: "boñato", emoji: "🍠", categoria: "verduras", precio: 4900, por: "kg", pesoUnidad: 300 },
+    { nombre: "zapallo negro", emoji: "🎃", categoria: "verduras", precio: 4900, por: "kg", pesoUnidad: 1200 },
+    { nombre: "zapallo criollo", emoji: "🎃", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 2000 },
+    { nombre: "calabacín", emoji: "🎃", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 1000 },
+    { nombre: "zapallo brasilero", emoji: "🎃", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 1500 },
+    { nombre: "zapallo anquito", emoji: "🎃", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 1200 },
+    { nombre: "calabaza", emoji: "🎃", categoria: "verduras" },
+    { nombre: "ajo", emoji: "🧄", categoria: "verduras", precio: 2000, por: "unidad" },
+    { nombre: "chaucha rolliza", emoji: "🫛", categoria: "verduras", precio: 10000, por: "kg" },
+    { nombre: "chaucha manteca", emoji: "🫛", categoria: "verduras", precio: 10000, por: "kg" },
+    { nombre: "choclo", emoji: "🌽", categoria: "verduras", precio: 1500, por: "unidad", promos: { 3: 2900 }, oferta: true },
+    { nombre: "zapallito verde", emoji: "🥒", categoria: "verduras", precio: 2000, por: "kg", pesoUnidad: 200, promos: { 2: 3500 }, oferta: true },
+    { nombre: "cuzza", emoji: "🥒", categoria: "verduras", precio: 2900, por: "kg", pesoUnidad: 300 },
+    { nombre: "berenjena", emoji: "🍆", categoria: "verduras", precio: 4900, por: "kg", pesoUnidad: 300 },
+    { nombre: "pimiento rojo", emoji: "🫑", categoria: "verduras", precio: 6900, por: "kg", pesoUnidad: 200 },
+    { nombre: "pimiento verde", emoji: "🫑", categoria: "verduras", precio: 6900, por: "kg", pesoUnidad: 200 },
+    { nombre: "pimiento amarillo", emoji: "🫑", categoria: "verduras", precio: 6900, por: "kg", pesoUnidad: 200 },
+    { nombre: "pepino", emoji: "🥒", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 250 },
+
+    // 🥬 Hojas y hortalizas
+    { nombre: "lechuga", emoji: "🥬", categoria: "hojas", precio: 4900, por: "kg", pesoUnidad: 350 },
+    { nombre: "lechuga manteca", emoji: "🥬", categoria: "hojas", precio: 4900, por: "kg", pesoUnidad: 250 },
+    { nombre: "lechuga arrepollada", emoji: "🥬", categoria: "hojas", precio: 4900, por: "kg", pesoUnidad: 400 },
+    { nombre: "lechuguín", emoji: "🥬", categoria: "hojas", precio: 1800, por: "unidad" },
+    { nombre: "lechuguín morado", emoji: "🥬", categoria: "hojas", precio: 2000, por: "unidad" },
+    { nombre: "acelga", emoji: "🥬", categoria: "hojas", precio: 1500, por: "unidad", promos: { 2: 1800 }, oferta: true },
+    { nombre: "espinaca", emoji: "🍃", categoria: "hojas", precio: 1800, por: "unidad", promos: { 2: 3000 }, oferta: true },
+    { nombre: "rúcula", emoji: "🌿", categoria: "hojas", precio: 1900, por: "unidad" },
+    { nombre: "achicoria", emoji: "🌿", categoria: "hojas", precio: 1900, por: "unidad" },
+    { nombre: "apio", emoji: "🌿", categoria: "hojas", precio: 9000, por: "kg", pesoUnidad: 500 },
+    { nombre: "verdeo", emoji: "🌿", categoria: "hojas", precio: 9000, por: "kg", pesoUnidad: 150 },
+    { nombre: "puerro", emoji: "🌿", categoria: "hojas", precio: 9000, por: "kg", pesoUnidad: 200 },
+    { nombre: "albahaca", emoji: "🌿", categoria: "hojas", precio: 3900, por: "unidad" },
+    { nombre: "menta", emoji: "🌿", categoria: "hojas", precio: 3900, por: "unidad" },
+    { nombre: "cilantro", emoji: "🌿", categoria: "hojas", precio: 6000, por: "kg", pesoUnidad: 100 },
+    { nombre: "ciboulette", emoji: "🌿", categoria: "hojas", precio: 2000, por: "unidad" },
+    { nombre: "brócoli", emoji: "🥦", categoria: "hojas", precio: 3000, por: "unidad" },
+    { nombre: "coliflor", emoji: "🥦", categoria: "hojas", precio: 3900, por: "unidad" },
+    { nombre: "remolacha", emoji: "🟣", categoria: "hojas", precio: 2900, por: "kg", pesoUnidad: 200 },
+    { nombre: "repollo blanco", emoji: "🥬", categoria: "hojas", precio: 3500, por: "kg", pesoUnidad: 1200 },
+    { nombre: "repollo morado", emoji: "🥬", categoria: "hojas", precio: 3500, por: "kg", pesoUnidad: 1200 },
+    { nombre: "perejil", emoji: "🌿", categoria: "hojas", precio: 6000, por: "kg", pesoUnidad: 100 },
+
+    // 🍎 Frutas
+    { nombre: "naranja de jugo", emoji: "🍊", categoria: "frutas", precio: 1900, por: "kg", pesoUnidad: 200, promos: { 3: 3000 }, oferta: true },
+    { nombre: "naranja de ombligo", emoji: "🍊", categoria: "frutas", precio: 2900, por: "kg", pesoUnidad: 220 },
+    { nombre: "pomelo", emoji: "🍊", categoria: "frutas", precio: 3900, por: "kg", pesoUnidad: 350 },
+    { nombre: "pera", emoji: "🍐", categoria: "frutas", precio: 3900, por: "kg", pesoUnidad: 180 },
+    { nombre: "banana ecuador", emoji: "🍌", categoria: "frutas", precio: 4500, por: "kg", pesoUnidad: 160 },
+    { nombre: "banana boliviana", emoji: "🍌", categoria: "frutas", precio: 3500, por: "kg", pesoUnidad: 150 },
+    { nombre: "manzana verde", emoji: "🍏", categoria: "frutas", precio: 5900, por: "kg", pesoUnidad: 180 },
+    { nombre: "manzana roja moño azul", emoji: "🍎", categoria: "frutas", precio: 6900, por: "kg", pesoUnidad: 180 },
+    { nombre: "manzana roja", emoji: "🍎", categoria: "frutas", precio: 3500, por: "kg", pesoUnidad: 180 },
+    { nombre: "uva blanca", emoji: "🍇", categoria: "frutas", precio: 12000, por: "kg" },
+    { nombre: "uva red globe", emoji: "🍇", categoria: "frutas", precio: 12000, por: "kg" },
+    { nombre: "uva negra", emoji: "🍇", categoria: "frutas", precio: 14000, por: "kg" },
+    { nombre: "kiwi", emoji: "🥝", categoria: "frutas", precio: 12000, por: "kg", pesoUnidad: 80 },
+    { nombre: "mandarina criolla", emoji: "🍊", categoria: "frutas", precio: 3900, por: "kg", pesoUnidad: 120 },
+    { nombre: "mandarina dancy", emoji: "🍊", categoria: "frutas", precio: 3900, por: "kg", pesoUnidad: 120 },
+    { nombre: "mandarina murcott", emoji: "🍊", categoria: "frutas", precio: 3900, por: "kg", pesoUnidad: 120 },
+    { nombre: "mandarina afourer", emoji: "🍊", categoria: "frutas", precio: 3900, por: "kg", pesoUnidad: 120 },
+    { nombre: "mandarina ellendale", emoji: "🍊", categoria: "frutas", precio: 3900, por: "kg", pesoUnidad: 120 },
+    { nombre: "frutilla", emoji: "🍓", categoria: "frutas", precio: 14000, por: "kg" },
+    { nombre: "mango", emoji: "🥭", categoria: "frutas", precio: 2500, por: "unidad", promos: { 2: 4000 }, oferta: true },
+    { nombre: "palta", emoji: "🥑", categoria: "frutas", precio: 1500, por: "unidad", promos: { 2: 2800 }, oferta: true },
+    { nombre: "ciruela", emoji: "🟣", categoria: "frutas", precio: 12000, por: "kg", pesoUnidad: 70 },
+    { nombre: "damasco", emoji: "🍑", categoria: "frutas", precio: 9000, por: "kg", pesoUnidad: 50 },
+    { nombre: "durazno", emoji: "🍑", categoria: "frutas", precio: 8900, por: "kg", pesoUnidad: 150 },
+    { nombre: "quinotos", emoji: "🍊", categoria: "frutas", precio: 6000, por: "kg" },
+    { nombre: "sandía", emoji: "🍉", categoria: "frutas", precio: 1500, por: "kg" },
+    { nombre: "melón", emoji: "🍈", categoria: "frutas", precio: 7900, por: "unidad" },
+    { nombre: "arándanos", emoji: "🫐", categoria: "frutas", precio: 3500, por: "bandeja" },
+    { nombre: "cereza", emoji: "🍒", categoria: "frutas" },
+    { nombre: "kaki", emoji: "🟠", categoria: "frutas" },
+    { nombre: "ananá", emoji: "🍍", categoria: "frutas" },
+
+    // 🥚 Huevos
+    { nombre: "maple de 30",  emoji: "🥚", categoria: "huevos", precio: 5500, por: "x", promos: { 2: 10000 }, oferta: true },
+    { nombre: "docena",       emoji: "🥚", categoria: "huevos", precio: 3500, por: "x" },
+    { nombre: "media docena", emoji: "🥚", categoria: "huevos", precio: 1800, por: "x" },
+    { nombre: "huevo suelto", emoji: "🥚", categoria: "huevos", precio: 300, por: "unidad" },
+
+    // 🧂 Condimentos (precio cada 100 g)
+    { nombre: "chimichurri",            emoji: "🌿", categoria: "condimentos", precio: 1700, por: "g100" },
+    { nombre: "ají",                    emoji: "🌶️", categoria: "condimentos", precio: 1500, por: "g100" },
+    { nombre: "orégano",                emoji: "🌿", categoria: "condimentos", precio: 1800, por: "g100" },
+    { nombre: "condimento para pizza",  emoji: "🍕", categoria: "condimentos", precio: 1500, por: "g100" },
+    { nombre: "comino",                 emoji: "🌰", categoria: "condimentos", precio: 1600, por: "g100" },
+    { nombre: "provenzal",              emoji: "🧄", categoria: "condimentos", precio: 1900, por: "g100" },
+    { nombre: "pimentón",               emoji: "🌶️", categoria: "condimentos", precio: 1700, por: "g100" },
+
+    // 🔥 Leña y carbón (precio por bolsa)
+    { nombre: "carbón",  emoji: "🔥", categoria: "lena", precio: 4500, por: "bolsa" },
+    { nombre: "leña",    emoji: "🪵", categoria: "lena", precio: 5000, por: "bolsa" }
+  ]
+};

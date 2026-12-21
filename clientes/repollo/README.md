@@ -46,3 +46,9 @@ Para actualizar precios: editar la lista y pedir que se republique la página y 
 - En Fiestas se muestran SOLO los 3 bolsones de edición limitada (`soloFiestas: true`); debajo, link "¿Otra cosa? Armá tu pedido de la lista →" (#pedido). Sin acebo ni 🎁 en las tarjetas.
 - Fotos propias de los bolsones de Fiestas (generadas por Rocío): `fiestas/fotos/completo-navidad.jpg`, `ensalada-fruta.jpg`, `clerico.jpg`. En la página van como WebP en `FXI['foto-<id>']`; las tarjetas de Fiestas usan proporción 16:10 para mostrarlas enteras.
 - Clericó: $30.900. Fotos de los bolsones de Fiestas con +22% de color, +8% de contraste y nitidez suave, a 1200px (los originales quedan como `*-original.jpg`). En Fiestas las tarjetas del costado del carrusel no se atenúan (opacity 1).
+
+## Sitio de Netlify con Fiestas (listo, sin publicar)
+- El sitio de Netlify sale de la rama `claude/repollo-landing-page-no35ll` (carpeta `repollo/`, varios archivos), no del HTML del artifact.
+- [`netlify-fiestas/`](netlify-fiestas/) es esa carpeta con Fiestas ya sumado: CSS al final de `styles.css`, datos en `datos.js`, lógica en `app.js` y las fotos en `assets/fiestas/` (archivos, no embebidas).
+- Probado: 3 bolsones de Fiestas, pedido por WhatsApp con el precio y vuelta sola a la portada de siempre después del 6/1/2027.
+- 21/12/2026: Netlify rechazó la publicación con "Account credit usage exceeded". Hay que cargar créditos en la cuenta de Netlify y volver a publicar esta carpeta (zip por API al sitio 4c262bc0-b394-42f1-bd82-8b3a9f7084d9).
