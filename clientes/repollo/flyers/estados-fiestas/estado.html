@@ -99,6 +99,14 @@ if(cual==='todos'){
 }
 h+=pie;
 document.getElementById('f').innerHTML=h;
+// Frutal Navideño: título centrado, Papá Noel arriba y la foto grande al medio
+if(cual==='frutal-navideno'){
+ var ct=document.querySelector('.cont');ct.style.textAlign='center';ct.style.top='380px';
+ document.querySelector('h1 em').style.fontSize='108px';
+ var sa=document.querySelector('.santa');sa.style.top='300px';sa.style.right='-40px';sa.style.width='250px';sa.src='santa-fade.png';sa.style.webkitMaskImage='none';sa.style.maskImage='none';
+ var fo=document.querySelector('.foto2');fo.style.left='100px';fo.style.width='880px';fo.style.setProperty('--fy','690px');
+ document.querySelector('.trae').style.setProperty('--ty','1272px');
+}
 // el precio va justo debajo de la lista (la del Completo es más larga)
 var tr=document.querySelector('.trae');
 if(tr){ if(B[cual].items.length>12){ tr.style.setProperty('--fl','28px'); tr.querySelector('ul').style.rowGap='4px'; tr.style.paddingTop='24px'; tr.style.paddingBottom='24px'; }
