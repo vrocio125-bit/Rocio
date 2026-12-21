@@ -27,7 +27,7 @@ Para actualizar precios: editar la lista y pedir que se republique la página y 
 - Vista previa: https://claude.ai/artifact/S8nbn6tv46oFRMVUcM383t (la página publicada todavía no está conectada).
 
 ## Fiestas (en vista previa)
-- Portada dedicada a los bolsones + cinta de Fiestas: https://claude.ai/artifact/V7LVXs817CcaNTqPNsRZuL
+- Portada roja, cinta dorada y bolsones navideños (moño y acebo; el Completo se muestra como "Bolsón de Fiestas"): https://claude.ai/artifact/V7LVXs817CcaNTqPNsRZuL
 - Código en [`fiestas/`](fiestas/): CSS, bloque `fiestas` de los datos (textos y fecha `hasta`) y lógica.
 - Se apaga solo después del 6/1/2027: vuelve la portada "¿Qué pedimos hoy?" y la cinta de siempre.
 - Todavía no está en la página publicada ni en Netlify.
