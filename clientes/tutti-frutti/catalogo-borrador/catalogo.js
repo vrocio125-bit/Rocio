@@ -45,12 +45,13 @@
   var FIESTAS = { hasta: '2027-01-06' };
   var enFiestas = new Date() < new Date(FIESTAS.hasta + 'T23:59:59-03:00');
   // Durante las Fiestas se muestran SOLO estos (pedido de Rocío 21/12). Después vuelven los de siempre.
+  // antes: precio de referencia tachado (muestra el % de descuento).
   var BOLSONES_FIESTAS = [
-    { id: 'basico', nombre: 'Bolsón Básico', etiqueta: 'El de todos los días', foto: 'images/bolson-frutas.webp', precio: 14900,
+    { id: 'basico', nombre: 'Bolsón Básico', etiqueta: 'El de todos los días', foto: 'images/bolson-frutas.webp', precio: 14900, antes: 17500,
       contenido: ['1 kg de banana', '1 kg de manzana', '1 kg de pera', '1 kg de naranja'] },
-    { id: 'frutas-fiestas', nombre: 'Bolsón Frutas N° 2', etiqueta: 'Con ananá', foto: 'images/fruta-estacion.webp', precio: 22900,
+    { id: 'frutas-fiestas', nombre: 'Bolsón Frutas N° 2', etiqueta: 'Con ananá', foto: 'images/fruta-estacion.webp', precio: 22900, antes: 26900,
       contenido: ['1 ananá', '1 kg de naranja', '1 kg de manzana', '1 kg de banana', '1 kg de durazno'] },
-    { id: 'frutos-rojos', nombre: 'Combo Frutos Rojos', etiqueta: 'Para compartir', foto: 'images/fruta-frutillas.webp', precio: 44900, destacado: true,
+    { id: 'frutos-rojos', nombre: 'Combo Frutos Rojos', etiqueta: 'Para compartir', foto: 'images/fruta-frutillas.webp', precio: 44900, antes: 52900,
       contenido: ['Frutillas', 'Cerezas', 'Arándanos', '1 ananá', '6 naranjas', '6 manzanas', '6 bananas', '6 duraznos', '5 peras'] }
   ];
   if (enFiestas) BOLSONES = BOLSONES_FIESTAS.map(function (b) { b.fiestas = true; return b; });
@@ -354,7 +355,7 @@
     var cont = b.contenido || [];
     var h = '<li class="tfc-bol' + (b.destacado ? ' is-star' : '') + '" data-id="' + b.id + '">' +
       '<div class="tfc-bol-foto"><img src="' + b.foto + '" alt="' + esc(b.nombre) + '" loading="lazy">' +
-        (b.etiqueta ? '<span class="tfc-bol-tag">' + esc(b.etiqueta) + '</span>' : '') + '</div>' +
+        (b.fiestas ? '<span class="tfc-bol-tag is-fx">' + ico('chispa') + 'Edición limitada</span>' : b.etiqueta ? '<span class="tfc-bol-tag">' + esc(b.etiqueta) + '</span>' : '') + '</div>' +
       '<div class="tfc-bol-body"><h3>' + esc(b.nombre) + '</h3>';
     if (cont.length) {
       h += '<p class="tfc-bol-sub">Lo que trae</p><ul class="tfc-bol-cont">' + cont.map(function (c, i) {
@@ -364,7 +365,14 @@
     } else if (b.descripcion) h += '<p class="tfc-bol-desc">' + esc(b.descripcion) + '</p>';
     if (b.precio) {
       var ahorro = b.porSeparado > b.precio ? b.porSeparado - b.precio : 0;
-      h += '<div class="tfc-bol-precio">' +
+      if (b.antes > b.precio) h += '<div class="tfc-bol-precio is-desc">' +
+          '<p class="tfc-antes2">Antes <s>' + plata(b.antes) + '</s></p>' +
+          '<div class="tfc-pr-fila"><b>' + plata(b.precio) + '</b><span class="tfc-off">' + Math.round((1 - b.precio / b.antes) * 100) + '% OFF</span></div></div>' +
+        '<div class="tfc-bol-acc">' +
+          '<a class="tfc-btn tfc-btn-am tfc-bol-pedir" href="' + waLink(mensajeBolson(b)) + '" target="_blank" rel="noopener">Pedir ahora ' + ico('flecha') + '</a>' +
+          '<button type="button" class="tfc-btn tfc-btn-claro tfc-bol-sumar">' + ico('mas') + '<span>Sumarle productos</span></button>' +
+        '</div>';
+      else h += '<div class="tfc-bol-precio">' +
           '<div class="tfc-pr-fila"><b>' + plata(b.precio) + '</b>' +
             (ahorro ? '<span class="tfc-ahorro">Ahorrás ' + plata(ahorro) + '</span>' : '') + '</div>' +
           '<small>' + (ahorro ? 'Suelto te sale <s>' + plata(b.porSeparado) + '</s>' : 'Precio del día') + '</small></div>' +
@@ -504,7 +512,10 @@
       return '<img class="tfx-bola" src="images/fiestas/adorno-' + k + '.webp" alt="" style="--i:' + i + '">';
     }).join('');
     guirnalda = '<div class="tfx-guirnalda" aria-hidden="true">' + bolas + '</div>';
-    return '<div class="tfx-in">' +
+    var items = '<span>' + ico('camion') + 'Envíos</span><i>✦</i><span>' + ico('local') + 'Retiro en el local</span><i>✦</i><span>' + ico('wa') + 'Pedido por WhatsApp</span><i>✦</i>';
+    var tramo = '<div class="tfx-cinta-t">' + items + items + '</div>';
+    return '<div class="tfx-cinta" aria-label="Envíos, retiro en el local y pedido por WhatsApp"><div class="tfx-cinta-in" aria-hidden="true">' + tramo + tramo + '</div></div>' +
+      '<div class="tfx-in">' +
         '<div class="tfx-txt">' +
           '<p class="tfx-pill">' + ico('chispa') + 'Especial Fiestas</p>' +
           '<h1 class="tfx-h1">Tu mesa de Fiestas<span>fresca y lista.</span></h1>' +
@@ -513,10 +524,7 @@
           '<a class="tfx-link" href="#catalogo">o armá tu pedido de la lista</a>' +
         '</div>' +
         '<img class="tfx-santa" src="images/fiestas/tf-santa.webp" alt="Papá Noel con una canasta de frutas">' +
-      '</div>' +
-      '<ul class="tfx-datos">' +
-        '<li>' + ico('camion') + 'Envíos</li><li>' + ico('local') + 'Retiro en el local</li><li>' + ico('wa') + 'Pedido por WhatsApp</li>' +
-      '</ul>';
+      '</div>';
   }
   function ponerPortada() {
     if (!enFiestas) return;

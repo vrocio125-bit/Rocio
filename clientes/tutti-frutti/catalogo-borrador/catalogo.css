@@ -418,3 +418,33 @@ body.tfx-on .tfc-bol-sumar { min-height: 44px !important; background: none !impo
 @media (max-width: 360px) { .tfx-h1 { font-size: 1.9rem; } }
 body.tfx-on .tfc-bol-cont { grid-template-columns: minmax(0, 1fr); }
 body.tfx-on .tfc-bol[data-id="frutos-rojos"] .tfc-bol-cont { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+/* ===== 21/12 · Cinta corrediza arriba, botón con neón, tarjetas con neón rojo ===== */
+.tfx-datos { display: none !important; }
+.tfx-cinta { position: relative; z-index: 3; overflow: hidden; background: rgba(90, 0, 6, .32); border-block: 1px solid rgba(255, 214, 90, .35); }
+.tfx-cinta-in { display: flex; width: max-content; animation: tfx-corre 26s linear infinite; }
+.tfx-cinta-t { display: flex; align-items: center; flex: none; }
+.tfx-cinta span, .tfx-cinta i { display: inline-flex; align-items: center; gap: 7px; padding: 12px 0; margin-right: 18px; font-size: .9rem; font-weight: 700; color: #fff; white-space: nowrap; font-style: normal; }
+.tfx-cinta i { color: var(--oro); font-size: .8rem; }
+.tfx-cinta .tfc-ico { width: 17px; height: 17px; color: var(--oro); }
+@keyframes tfx-corre { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (min-width: 900px) { .tfx-cinta span, .tfx-cinta i { font-size: 1rem; padding: 14px 0; margin-right: 26px; } }
+
+/* Botón "Elegí tu bolsón" flotando con luz neón */
+.tfx-cta { position: relative; animation: tfx-flota-btn 3.2s ease-in-out infinite; box-shadow: 0 0 0 3px #fff3b8, 0 0 0 6px var(--oro), 0 0 26px 8px rgba(255, 214, 70, .75), 0 0 60px 14px rgba(255, 200, 60, .35), 0 18px 30px -14px rgba(60, 0, 0, .8); }
+.tfx-cta::before { content: ""; position: absolute; inset: -14px; z-index: -1; border-radius: 999px; background: radial-gradient(closest-side, rgba(255, 220, 90, .55), transparent); animation: tfx-pulso 2.4s ease-in-out infinite; }
+@keyframes tfx-flota-btn { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes tfx-pulso { 0%, 100% { opacity: .55; scale: .96; } 50% { opacity: 1; scale: 1.04; } }
+
+/* Tarjetas de Fiestas: borde neón rojo */
+body.tfx-on .tfc-bol, body.tfx-on .tfc-bol.is-star, body.tfx-on .tfc-bol:has(.is-fx) {
+  box-shadow: 0 0 0 2px #ffd3d5, 0 0 0 4.5px #ff2433, 0 0 18px 3px rgba(255, 36, 51, .65), 0 0 44px 8px rgba(255, 36, 51, .28), 0 24px 36px -22px rgba(120, 0, 0, .6);
+}
+body.tfx-on .tfc-bol-lista { gap: 26px; padding: 6px 4px 10px; }
+body.tfx-on .tfc-bol-tag.is-fx { background: linear-gradient(180deg, #ff3b46, #c8101b); color: #fff; box-shadow: 0 0 0 2px #ffd3d5, 0 0 14px 2px rgba(255, 36, 51, .7); }
+body.tfx-on .tfc-bol-tag.is-fx .tfc-ico { fill: var(--oro2); }
+/* Precio con descuento */
+body.tfx-on .tfc-bol-precio.is-desc { display: block; }
+.tfc-antes2 { margin: 0 0 2px; font-size: .9rem; color: rgba(32, 37, 32, .55); }
+.tfc-antes2 s { font-weight: 700; text-decoration-thickness: 2px; text-decoration-color: #e0261f; }
+.tfc-off { flex: none; padding: 7px 12px; border-radius: 10px; background: #e0261f; color: #fff; font-weight: 800; font-size: .95rem; letter-spacing: .02em; transform: rotate(-3deg); box-shadow: 0 6px 14px -6px rgba(200, 0, 0, .7); }
