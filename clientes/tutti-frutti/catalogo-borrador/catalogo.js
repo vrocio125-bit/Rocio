@@ -517,13 +517,13 @@
     return '<div class="tfx-cinta" aria-label="Envíos, retiro en el local y pedido por WhatsApp"><div class="tfx-cinta-in" aria-hidden="true">' + tramo + tramo + '</div></div>' +
       '<div class="tfx-in">' +
         '<div class="tfx-txt">' +
-          '<p class="tfx-pill">' + ico('chispa') + 'Especial Fiestas</p>' +
+          '<p class="tfx-kick">Especial Fiestas <i>✦</i> Edición limitada</p>' +
           '<h1 class="tfx-h1">Tu mesa de Fiestas<span>fresca y lista.</span></h1>' +
           '<p class="tfx-lead">Bolsones armados con frutas y verduras seleccionadas. Elegís, pedís por WhatsApp y listo.</p>' +
           '<a class="tfx-cta" href="#bolsones">Elegí tu bolsón <i>' + ico('flecha') + '</i></a>' +
           '<a class="tfx-link" href="#catalogo">o armá tu pedido de la lista</a>' +
         '</div>' +
-        '<img class="tfx-santa" src="images/fiestas/tf-santa.webp" alt="Papá Noel con una canasta de frutas">' +
+        '<div class="tfx-arco"><img src="images/fiestas/bolson-rojos.webp" alt="Canasta de frutas de estación con frutillas, cerezas y arándanos"></div>' +
       '</div>';
   }
   function ponerPortada() {
@@ -565,7 +565,7 @@
     if (enFiestas) {
       var h2 = $('#bolsones .wrap > h2'); if (h2 && h2.textContent !== 'Bolsones para tus Fiestas') h2.textContent = 'Bolsones para tus Fiestas';
       if (h2) h2.style.setProperty('color', '#173f2b', 'important');
-      $$('#bolsones .wrap > p').forEach(function (p) { p.style.setProperty('color', p.classList.contains('font-mano') ? '#d81e26' : 'rgba(23,63,43,.75)', 'important'); });
+      $$('#bolsones .wrap > p').forEach(function (p) { p.style.setProperty('color', p.classList.contains('font-mano') ? '#f26b00' : 'rgba(23,63,43,.75)', 'important'); });
     }
   }
   function montar() {

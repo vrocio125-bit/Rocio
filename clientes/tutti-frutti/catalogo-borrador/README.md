@@ -34,3 +34,11 @@ Catálogo estilo Repollo para la landing de Tutti Frutti. Precios cargados de la
 - 21/12: tarjetas de Fiestas con borde neón rojo, "Edición limitada" y precio con descuento (`antes` tachado + "% OFF"). Precios de referencia puestos: Básico $17.500, Frutas N° 2 $26.900, Combo $52.900 (a confirmar por el local). Envíos/Retiro/WhatsApp pasó a una cinta corrediza arriba de la portada. Botón "Elegí tu bolsón" flotando con luz neón.
 - 21/12: versión más delicada: rojo más profundo (#b3262f → #7c1219), tarjetas sin borde (solo luz roja suave detrás), botón con luz dorada suave, etiquetas y % OFF más livianos.
 - 21/12: animaciones sutiles en botones (brillo que cruza, flechita que empuja, toque/hover suaves, "Elegir" de la barra que respira). Se apagan con reducir movimiento.
+
+## 21/12 · Estilo elegante (igual a los flyers v4)
+- Portada clara (crema), títulos en verde, frase en cursiva naranja, botón verde oscuro.
+- Cinta corrediza en verde con estrellitas doradas; encabezado legible sobre fondo claro.
+- Papá Noel reemplazado por la foto del Combo Frutos Rojos en arco con filete dorado.
+- Tarjetas blancas con borde dorado fino, foto en arco, precio en naranja, "Edición limitada" sutil.
+- Cierre de la página en verde de la marca.
+- Respaldo de la versión roja: `catalogo-v3-rojo.js` / `catalogo-v3-rojo.css`.
