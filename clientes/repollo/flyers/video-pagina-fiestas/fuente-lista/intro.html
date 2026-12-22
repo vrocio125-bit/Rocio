@@ -1,0 +1,27 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Intro Repollo Fiestas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.tag{display:inline-flex;align-items:center;gap:12px;padding:14px 30px;border-radius:999px;background:linear-gradient(180deg,var(--oro-2),var(--oro));color:var(--rojo-fx-2);font-weight:800;font-size:30px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:56px;box-shadow:0 10px 22px -10px rgba(60,0,0,.6)}
+.tag svg{width:26px;height:26px}
+.sym{width:330px;filter:drop-shadow(0 20px 30px rgba(60,0,0,.5))}
+.k{font-weight:600;font-size:30px;letter-spacing:.3em;margin-top:30px;color:#FFE2D6;text-transform:uppercase}
+.ln{width:110px;height:3px;border-radius:2px;background:var(--oro-2);margin:56px 0 48px}
+.t{font-weight:800;font-size:76px;line-height:1.05;letter-spacing:-.025em;max-width:900px;text-shadow:0 6px 22px rgba(80,0,0,.35)}
+.t em{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;color:var(--oro-2);font-size:112px;line-height:1.05;letter-spacing:-.01em}
+.santa{position:absolute;right:-40px;bottom:-30px;width:420px;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent);filter:drop-shadow(0 24px 30px rgba(40,0,0,.5));transform-origin:50% 100%}
+</style></head><body>
+<div id="deco"></div>
+<div class="tag el"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z"/></svg>Especial Fiestas</div>
+<img class="sym el" src="assets/logo.png" alt="">
+<div class="k el">Verdulería y frutería · La Calera</div>
+<div class="ln el"></div>
+<div class="t el">Para estas Fiestas<em>ya tenés todo listo.</em></div>
+<img class="santa" id="santa" src="assets/santa.png" alt="">
+<script>
+var prop=[2.89,3.575,2.68,2.825,3.667,2.733],h='';
+[[0,90,92,230],[1,230,66,310],[2,370,104,190],[5,710,104,200],[4,850,66,300],[3,990,92,240]].forEach(function(b){var a=Math.round(b[2]*prop[b[0]]);h+='<img class="bola" src="assets/bola'+b[0]+'.png" style="left:'+(b[1]-b[2]/2)+'px;width:'+b[2]+'px;top:'+(b[3]-a)+'px">'});
+document.getElementById('deco').innerHTML=h;
+</script>
+</body></html>
