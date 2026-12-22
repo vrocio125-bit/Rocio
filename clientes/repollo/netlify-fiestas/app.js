@@ -147,7 +147,7 @@ function iniciarRepollo() {
   });
 
   // Enlaces fijos de WhatsApp
-  var MSJ = { hola: 'Hola Repollo! 👋 Quiero hacer un pedido.', clave: D.palabraClaveBolson || 'BOLSÓN' };
+  var MSJ = { hola: enFiestas ? '¡Hola Repollo! 🎄 Quiero hacer un pedido para las Fiestas.' : 'Hola Repollo! 👋 Quiero hacer un pedido.', clave: D.palabraClaveBolson || 'BOLSÓN' };
   $$('[data-wa]').forEach(function (a) { a.href = waLink(MSJ[a.getAttribute('data-wa')] || MSJ.hola); });
 
   // Cinta en movimiento
@@ -316,11 +316,26 @@ function iniciarRepollo() {
     l.push('', final);
     return l.join('\n');
   }
+  // Fiestas: encabezado, ocasión y cierre navideños
+  function fxOcasion() {
+    if (!enFiestas || !F.cierres) return '';
+    var ahora = new Date(), c = F.cierres.filter(function (x) { return ahora < new Date(x.hasta + ':00-03:00'); })[0];
+    if (!c) return '';
+    return /31/.test(c.hasta.slice(8, 10)) ? '🥂 Para la mesa de Fin de Año' : '⭐ Para la mesa de Nochebuena';
+  }
+  function fxEncabezado() {
+    if (!enFiestas) return ['🛒 *NUEVO PEDIDO · REPOLLO*'];
+    var oc = fxOcasion();
+    return ['🎄 *PEDIDO DE FIESTAS · REPOLLO*'].concat(oc ? [oc] : []);
+  }
+  var FX_FINAL = '¿Me confirmás el día y horario de entrega? ¡Gracias y felices Fiestas! 🎅✨';
   function mensajePedido() {
-    var l = ['🛒 *NUEVO PEDIDO · REPOLLO*'];
+    var l = fxEncabezado();
     var packs = [];
-    bolsones.forEach(function (b) { if (pedido.bolsones[b.id]) packs.push(lineaPack(b, pedido.bolsones[b.id])); });
+    var fxPacks = [];
+    bolsones.forEach(function (b) { if (pedido.bolsones[b.id]) (b.edicion ? fxPacks : packs).push(lineaPack(b, pedido.bolsones[b.id])); });
     ofertas.forEach(function (o) { if (pedido.ofertas[o.id]) packs.push(lineaPack(o, pedido.ofertas[o.id])); });
+    if (fxPacks.length) l.push('', '🎁 *BOLSONES DE FIESTAS*', fxPacks.join('\n'));
     if (packs.length) l.push('', '🧺 *BOLSONES Y OFERTAS*', packs.join('\n'));
     categorias.forEach(function (c) {
       var el = productos.filter(function (p) { return p.categoria === c.id && pedido.productos.indexOf(claveProd(p)) >= 0; });
@@ -332,17 +347,17 @@ function iniciarRepollo() {
     if (pedido.otros.length) {
       l.push('', '🛍️ *OTROS* (precio a consultar)', pedido.otros.map(function (o) { return '• ' + capital(o); }).join('\n'));
     }
-    return cierreMensaje(l, totalConPrecio(), sinPrecio() > 0, '¿Me confirmás el total y el horario de entrega? ¡Gracias! 😊');
+    return cierreMensaje(l, totalConPrecio(), sinPrecio() > 0, enFiestas ? '¿Me confirmás el total, el día y el horario de entrega? ¡Gracias y felices Fiestas! 🎅✨' : '¿Me confirmás el total y el horario de entrega? ¡Gracias! 😊');
   }
   var opcionMenu = '';
   function mensajeUno(item) {
     var esMenu = (D.menuDelDia || []).indexOf(item) >= 0;
-    var l = ['🛒 *NUEVO PEDIDO · REPOLLO*', '', esMenu ? '🍽️ *MENÚ DEL DÍA*' : '🧺 *BOLSONES Y OFERTAS*', lineaPack(item, 1)];
+    var l = fxEncabezado().concat(['', esMenu ? '🍽️ *MENÚ DEL DÍA*' : (item.edicion ? '🎁 *BOLSÓN DE FIESTAS*' : '🧺 *BOLSONES Y OFERTAS*'), lineaPack(item, 1)]);
     if (esMenu) {
       (item.contenido || []).forEach(function (c) { l.push('   ◦ ' + (typeof c === 'string' ? c : c.texto)); });
       if (item.opciones) l.push('   ◦ ' + capital(item.opciones.titulo.replace(/^Eleg[ií] (la |el |los |las )?/i, '')) + ': ' + (opcionMenu || 'a elegir'));
     }
-    return cierreMensaje(l, item.precio, false, '¿Me confirmás el horario de entrega? ¡Gracias! 😊');
+    return cierreMensaje(l, item.precio, false, enFiestas ? FX_FINAL : '¿Me confirmás el horario de entrega? ¡Gracias! 😊');
   }
 
   /* ---------- Tarjetas de bolsones y ofertas ---------- */
