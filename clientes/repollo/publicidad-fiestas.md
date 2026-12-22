@@ -68,3 +68,4 @@ Envío gratis a toda La Calera 🍊
 - Actualizar el video con los 4 bolsones.
 - Video real del local armando o entregando un bolsón.
 - 2026-12-22: publicado deploy 6b29bd9f (últimas unidades, lista vertical, ventana con cantidad)
+- 2026-12-22: publicado deploy 6b29c8ac (mensaje de pedido navideño)
