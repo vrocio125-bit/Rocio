@@ -1467,3 +1467,42 @@ html { scroll-padding-top: calc(var(--topbar-h) + var(--cinta-h) + 12px); }
 .es-fiestas #carrusel .fx-compacta .acciones .pedir-uno { display: none; }
 .es-fiestas #carrusel .fx-compacta .acciones .fx-ver { display: inline-flex; background: linear-gradient(180deg,#E8382E,#C81E1E); color: #fff; border: 0; box-shadow: 0 8px 18px -8px rgba(200,30,30,.7); }
 .es-fiestas #carrusel .fx-compacta .precio-row { padding-right: 106px; }
+
+/* Ventana del bolsón: todo en una pantalla */
+.fx-hoja-foto { aspect-ratio: auto; height: 190px; }
+.fx-hoja-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(20,6,4,.78)); pointer-events: none; }
+.fx-hoja-foto .fx-edicion { position: static; align-self: flex-start; margin: 0 0 6px; }
+.fx-hoja-titulo { position: absolute; left: 16px; right: 16px; bottom: 12px; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.fx-hoja-titulo h3 { margin: 0; color: #fff; font-size: 1.45rem; line-height: 1.08; text-shadow: 0 2px 12px rgba(0,0,0,.45); }
+.fx-hoja-titulo .fx-quedan { margin: 8px 0 0; background: rgba(255,255,255,.95); }
+.fx-hoja-cuerpo { padding: 12px 16px 6px; }
+.fx-hoja-sub { margin: 0 0 8px; }
+.fx-hoja-lista { gap: 5px 10px; }
+.fx-hoja-lista li { font-size: .86rem; gap: 8px; line-height: 1.18; }
+.fx-hoja-lista li span { width: 28px; height: 28px; font-size: .98rem; }
+.fx-hoja-cuerpo .fx-hoja-sumar { margin: 8px auto 0; display: flex; font-size: .86rem; }
+.fx-hoja-pie { padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); gap: 8px; }
+.fx-hoja-precio .precio { font-size: 1.75rem; }
+.fx-hoja-precio > div:first-child { gap: 2px; }
+.fx-hoja-precio .tag-envio { padding: 4px 10px; font-size: .74rem; }
+.fx-cant button { width: 38px; height: 38px; }
+/* Ajustes automáticos si no entra */
+.fx-hoja.fx-aj1 .fx-hoja-foto { height: 140px; }
+.fx-hoja.fx-aj2 .fx-hoja-foto { height: 112px; }
+.fx-hoja.fx-aj2 .fx-hoja-titulo h3 { font-size: 1.25rem; }
+.fx-hoja.fx-aj2 .fx-hoja-titulo .fx-edicion { display: none; }
+.fx-hoja.fx-aj3 .fx-hoja-lista { gap: 3px 8px; }
+.fx-hoja.fx-aj3 .fx-hoja-lista li { font-size: .8rem; }
+.fx-hoja.fx-aj3 .fx-hoja-lista li span { width: 24px; height: 24px; font-size: .86rem; }
+.fx-hoja.fx-aj3 .fx-hoja-sub { margin-bottom: 4px; }
+/* Degradé: indica que hay más para ver (solo si hace falta deslizar) */
+.fx-hoja-in { position: relative; }
+.fx-hoja-scroll { position: relative; }
+.fx-hoja.fx-mas .fx-hoja-pie { box-shadow: 0 -28px 24px -6px rgba(255,253,248,.95); }
+@media (min-width: 700px) { .fx-hoja-foto { height: 240px; } }
+
+.fx-hoja { max-height: 95vh; max-height: 95dvh; }
+.fx-hoja.fx-aj4 .fx-hoja-foto { height: 84px; }
+.fx-hoja.fx-aj4 .fx-hoja-titulo { bottom: 8px; }
+.fx-hoja.fx-aj4 .fx-hoja-titulo .fx-quedan { margin-top: 4px; }
+.fx-hoja.fx-aj4 .fx-hoja-cuerpo .fx-hoja-sumar { margin-top: 4px; padding: 2px; }

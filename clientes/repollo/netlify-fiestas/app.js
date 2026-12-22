@@ -476,26 +476,43 @@ function iniciarRepollo() {
             '<div class="fx-hoja-tira" aria-hidden="true"></div>' +
             '<button type="button" class="fx-hoja-x" aria-label="Cerrar">' + ico('x') + '</button>' +
             '<div class="fx-hoja-scroll">' +
-              '<div class="fx-hoja-foto">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(b.nombre) + '">' : '') + '<span class="fx-edicion">✦ Edición limitada</span></div>' +
+              '<div class="fx-hoja-foto">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(b.nombre) + '">' : '') +
+                '<div class="fx-hoja-titulo"><span class="fx-edicion">✦ Edición limitada</span><h3 id="fx-hoja-t">' + esc(b.nombre) + '</h3>' +
+                (av ? '<p class="fx-quedan"><i aria-hidden="true"></i>' + esc(av) + '</p>' : '') + '</div></div>' +
               '<div class="fx-hoja-cuerpo">' +
-                '<h3 id="fx-hoja-t">' + esc(b.nombre) + '</h3>' +
-                (av ? '<p class="fx-quedan"><i aria-hidden="true"></i>' + esc(av) + '</p>' : '') +
                 '<p class="fx-hoja-sub">Lo que trae · ' + b.contenido.length + ' productos</p>' +
                 '<ul class="fx-hoja-lista">' + b.contenido.map(function (x) { return '<li><span aria-hidden="true">' + esc(x.emoji || '✓') + '</span>' + esc(x.texto) + '</li>'; }).join('') + '</ul>' +
+                '<button type="button" class="fx-hoja-sumar" data-sumar="bolson" data-id="' + esc(b.id) + '">' + ico('plus') + 'Sumarle otros productos</button>' +
               '</div>' +
             '</div>' +
             '<div class="fx-hoja-pie">' +
               '<div class="fx-hoja-precio"><div><p class="precio" id="fx-hoja-total">' + precio(b.precio) + '</p><span class="tag-envio">' + ico('truck') + 'Envío gratis</span></div>' +
                 '<div class="fx-cant" role="group" aria-label="Cantidad"><button type="button" data-fx-cant="-1" aria-label="Uno menos">' + ico('minus') + '</button><output id="fx-cant-n" aria-live="polite">1</output><button type="button" data-fx-cant="1" aria-label="Uno más">' + ico('plus') + '</button></div></div>' +
               '<a class="btn btn-rojo btn-lg fx-hoja-pedir" data-id="' + esc(b.id) + '" href="' + waLink(mensajeUno(b)) + '" target="_blank" rel="noopener"><span id="fx-hoja-btn">Pedir ahora</span><span class="btn-ico">' + ico('arrow-right') + '</span></a>' +
-              '<button type="button" class="fx-hoja-sumar" data-sumar="bolson" data-id="' + esc(b.id) + '">' + ico('plus') + 'Sumarle productos</button>' +
             '</div>' +
           '</div>';
         cant = 1; hoja.setAttribute('data-id', id);
         if (typeof hoja.showModal === 'function') hoja.showModal(); else hoja.setAttribute('open', '');
         document.documentElement.style.overflow = 'hidden';
         try { history.pushState({ fxHoja: 1 }, ''); } catch (e) {}
+        ajustar();
       }
+      // Que todo entre en una pantalla: si sobra contenido, se achica la foto (y si hace falta, la lista)
+      function ajustar() {
+        var sc = $('.fx-hoja-scroll', hoja); if (!sc) return;
+        hoja.classList.remove('fx-aj1', 'fx-aj2', 'fx-aj3', 'fx-aj4', 'fx-mas');
+        ['fx-aj1', 'fx-aj2', 'fx-aj3', 'fx-aj4'].some(function (k) {
+          if (sc.scrollHeight <= sc.clientHeight + 2) return true;
+          hoja.classList.add(k); return false;
+        });
+        marcarMas();
+      }
+      function marcarMas() {
+        var sc = $('.fx-hoja-scroll', hoja); if (!sc) return;
+        hoja.classList.toggle('fx-mas', sc.scrollTop + sc.clientHeight < sc.scrollHeight - 4);
+      }
+      hoja.addEventListener('scroll', marcarMas, true);
+      window.addEventListener('resize', function () { if (hoja.open) ajustar(); });
       function cerrar() { if (hoja.open) { if (typeof hoja.close === 'function') hoja.close(); else { hoja.removeAttribute('open'); hoja.dispatchEvent(new Event('close')); } } }
       hoja.addEventListener('close', function () {
         if (!panel.open) document.documentElement.style.overflow = '';
