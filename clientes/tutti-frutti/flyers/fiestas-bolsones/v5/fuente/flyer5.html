@@ -40,6 +40,9 @@ li::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;backgro
 .off{display:inline-flex;align-items:center;gap:10px;background:var(--rojo);color:#fff;font-weight:800;font-size:30px;padding:10px 22px;border-radius:99px;transform:none;box-shadow:0 10px 18px -8px rgba(150,10,20,.6)}
 .emo{font-family:"Noto Color Emoji";font-size:30px;line-height:1}
 .lab{display:flex;align-items:center;gap:16px;margin-bottom:6px}.lab .off{font-size:26px;padding:8px 18px}
+.mini h1{font-size:62px;letter-spacing:-.035em}.mini .sub{font-size:38px}.mini li{font-size:27px;gap:10px}.mini li::before{width:26px;height:26px;background-size:16px}
+.mini ul{gap:8px 20px;margin-top:20px}.mini .card{padding:32px 40px 30px}.mini .pre{margin-top:22px;padding-top:18px}.mini .pre b{font-size:108px}
+.mini .gancho{font-size:58px;top:200px}.mini .col{top:350px}
 </style></head><body>
 <div class="f" id="f"></div>
 <script>
@@ -47,16 +50,17 @@ li::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;backgro
 const D={
  basico:{n:'Bolsón Básico',s:'El de todos los días',img:'basico.jpg',pos:'70% 50%',p:'$14.900',it:['1 kg banana','1 kg manzana','1 kg pera','1 kg naranja']},
  frutas2:{n:'Bolsón Frutas N° 2',s:'Con ananá',img:'frutas2.jpg',pos:'70% 50%',p:'$22.900',it:['1 ananá','1 kg naranja','1 kg manzana','1 kg banana','1 kg durazno']},
+ navideno:{n:'Bolsón Navideño Completo',s:'Frutas y verduras para tu mesa',img:'navideno.jpg',pos:'50% 50%',p:'$48.900',cinta:'EDICIÓN LIMITADA',sinOff:1,mini:1,it:['1 kg remolacha','1 acelga','1 kg zapallito','1 kg tomate','2 kg papa','1 kg cebolla','1 kg limón','1 kg zanahoria','1 pimiento rojo','1 pimiento verde','1 ajo','Perejil','1 kg naranja','1 kg banana','1 kg manzana','1 melón']},
  rojos:{n:'Combo Frutos Rojos',s:'Para compartir',img:'rojos.jpg',pos:'70% 50%',p:'$44.900',it:['Frutillas','Cerezas','Arándanos','1 ananá','6 naranjas','6 manzanas','6 bananas','6 duraznos','5 peras'],chico:1}
 };
 const d=D[location.hash.slice(1)]||D.basico;
 const wa='<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>';
-const f=document.getElementById('f');if(d.chico)f.classList.add('chico');
+const f=document.getElementById('f');if(d.chico)f.classList.add('chico');if(d.mini)f.classList.add('mini');
 f.innerHTML=`<div class="top"><img class="logo" src="logo.webp"><span class="esp">ESPECIAL FIESTAS</span></div>
 <p class="gancho">Tu mesa de Fiestas,<br><span>fresca y lista.</span></p>
-<div class="col"><div class="foto"><img src="${d.img}" style="object-position:${d.pos}"><span class="cinta">OFERTA DE FIESTAS</span></div>
+<div class="col"><div class="foto"><img src="${d.img}" style="object-position:${d.pos}"><span class="cinta">${d.cinta||'OFERTA DE FIESTAS'}</span></div>
 <div class="card"><p class="sub">${d.s}</p><h1>${d.n}</h1><ul>${d.it.map(x=>`<li>${x}</li>`).join('')}</ul>
-<div class="pre"><div><div class="lab"><small>Precio por bolsón</small><span class="off"><span class="emo">🎁</span> 15% OFF</span></div><b>${d.p}</b></div><div class="der"><p class="env">Envíos <i>✦</i><br>Retiro en el local</p></div></div></div></div>
+<div class="pre"><div><div class="lab"><small>Precio por bolsón</small>${d.sinOff?'':'<span class="off"><span class="emo">🎁</span> 15% OFF</span>'}</div><b>${d.p}</b></div><div class="der"><p class="env">Envíos <i>✦</i><br>Retiro en el local</p></div></div></div></div>
 <div class="cta">${wa} Pedilo al 351 819-7542</div>
 <p class="pie">Tutti Frutti · Saúl Moyano 133, B° Centro</p>`;
 }
