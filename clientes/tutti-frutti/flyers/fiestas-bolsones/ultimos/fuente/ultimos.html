@@ -32,17 +32,19 @@ h1 em{display:block;font-family:"Playfair Display",serif;font-style:italic;font-
 .tom i{width:16px;height:16px;background:var(--oro);box-shadow:0 0 0 6px rgba(241,199,91,.25)}
 .b img{height:250px!important}
 .pie{bottom:70px;font-size:27px}.pie b{display:block;font-weight:800;font-size:44px;color:#fff;margin-bottom:10px;letter-spacing:-.01em}
+.mid{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.mid .tom,.mid h1,.mid .sub{position:static}
+.mid .tom{font-size:40px}
+.mid h1{font-size:210px;margin-top:40px}.mid h1 em{font-size:170px;margin-top:4px}
+.mid .sub{font-size:44px;margin-top:44px;line-height:1.3}
+.santa{right:-30px;left:auto;top:auto;bottom:215px;width:330px;margin:0}
 </style></head><body>
 <div class="f">
 <div class="top"><img class="logo" src="logo.webp"><span class="esp">ESPECIAL FIESTAS</span></div>
 <img class="santa" src="tf-santa.webp">
-<p class="tom"><i></i>Estamos tomando pedidos</p>
+<div class="mid"><p class="tom"><i></i>Estamos tomando pedidos</p>
 <h1>Últimos<em>bolsones</em></h1>
-<p class="sub">Quedan pocos para las Fiestas. Reservá el tuyo hoy.</p>
-<div class="grid" id="g"></div>
+<p class="sub">Quedan pocos para las Fiestas.<br>Reservá el tuyo hoy.</p></div>
 <p class="pie"><b>Pedidos al 351 819-7542</b>Envíos <span>✦</span> Retiro en el local · Saúl Moyano 133, B° Centro</p>
 </div>
-<script>{
-const B=[['Bolsón Básico','$14.900','basico.jpg','70% 50%'],['Bolsón Frutas N° 2','$22.900','frutas2.jpg','70% 50%'],['Combo Frutos Rojos','$44.900','rojos.jpg','70% 50%'],['Bolsón Navideño Completo','$48.900','navideno.jpg','50% 55%']];
-document.getElementById('g').innerHTML=B.map(b=>`<div class="b"><img src="${b[2]}" style="object-position:${b[3]}"><div><h3>${b[0]}</h3><b>${b[1]}</b></div></div>`).join('');
-}</script></body></html>
+</body></html>
