@@ -378,9 +378,9 @@ window.REPOLLO = {
     { nombre: "zapallito verde", emoji: "🥒", categoria: "verduras", precio: 2000, por: "kg", pesoUnidad: 200, promos: { 2: 3500 }, oferta: true },
     { nombre: "cuzza", emoji: "🥒", categoria: "verduras", precio: 2900, por: "kg", pesoUnidad: 300 },
     { nombre: "berenjena", emoji: "🍆", categoria: "verduras", precio: 4900, por: "kg", pesoUnidad: 300 },
-    { nombre: "pimiento rojo", emoji: "🫑", categoria: "verduras", precio: 6900, por: "kg", pesoUnidad: 200 },
-    { nombre: "pimiento verde", emoji: "🫑", categoria: "verduras", precio: 6900, por: "kg", pesoUnidad: 200 },
-    { nombre: "pimiento amarillo", emoji: "🫑", categoria: "verduras", precio: 6900, por: "kg", pesoUnidad: 200 },
+    { nombre: "pimiento rojo", emoji: "🫑", categoria: "verduras", precio: 14000, por: "kg", pesoUnidad: 200 },
+    { nombre: "pimiento verde", emoji: "🫑", categoria: "verduras", precio: 10000, por: "kg", pesoUnidad: 200 },
+    { nombre: "pimiento amarillo", emoji: "🫑", categoria: "verduras", precio: 14000, por: "kg", pesoUnidad: 200 },
     { nombre: "pepino", emoji: "🥒", categoria: "verduras", precio: 3900, por: "kg", pesoUnidad: 250 },
 
     // 🥬 Hojas y hortalizas
@@ -426,7 +426,7 @@ window.REPOLLO = {
     { nombre: "mandarina murcott", emoji: "🍊", categoria: "frutas", precio: 3900, por: "kg", pesoUnidad: 120 },
     { nombre: "mandarina afourer", emoji: "🍊", categoria: "frutas", precio: 3900, por: "kg", pesoUnidad: 120 },
     { nombre: "mandarina ellendale", emoji: "🍊", categoria: "frutas", precio: 3900, por: "kg", pesoUnidad: 120 },
-    { nombre: "frutilla", emoji: "🍓", categoria: "frutas", precio: 14000, por: "kg" },
+    { nombre: "frutilla", emoji: "🍓", categoria: "frutas", precio: 20000, por: "kg" },
     { nombre: "mango", emoji: "🥭", categoria: "frutas", precio: 2500, por: "unidad", promos: { 2: 4000 }, oferta: true },
     { nombre: "palta", emoji: "🥑", categoria: "frutas", precio: 1500, por: "unidad", promos: { 2: 2800 }, oferta: true },
     { nombre: "ciruela", emoji: "🟣", categoria: "frutas", precio: 12000, por: "kg", pesoUnidad: 70 },
