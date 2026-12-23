@@ -43,4 +43,4 @@ Catálogo estilo Repollo para la landing de Tutti Frutti. Precios cargados de la
 - Cierre de la página en verde de la marca.
 - Respaldo de la versión roja: `catalogo-v3-rojo.js` / `catalogo-v3-rojo.css`.
 - 21/12: a pedido de Rocío se volvió a la versión roja (el estilo elegante no quedó). Flyers v4 sin los adornos colgando.
-- 23/12: sumado **Bolsón Navideño Completo $48.900** (16 productos: remolacha, acelga, zapallito, tomate, 2 kg papa, cebolla, limón, zanahoria, pimiento rojo y verde, ajo, perejil, naranja, banana, manzana, melón). Sin precio "antes". Foto provisoria: `images/bolson-completo.webp` (falta foto propia).
+- 23/12: sumado **Bolsón Navideño Completo $48.900** (16 productos: remolacha, acelga, zapallito, tomate, 2 kg papa, cebolla, limón, zanahoria, pimiento rojo y verde, ajo, perejil, naranja, banana, manzana, melón). Sin precio "antes". Foto: `fiestas/bolson-navideno.webp` (generada por Rocío con IA, 23/12).

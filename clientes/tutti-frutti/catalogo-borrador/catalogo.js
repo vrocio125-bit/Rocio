@@ -53,7 +53,7 @@
       contenido: ['1 ananá', '1 kg de naranja', '1 kg de manzana', '1 kg de banana', '1 kg de durazno'] },
     { id: 'frutos-rojos', nombre: 'Combo Frutos Rojos', etiqueta: 'Para compartir', foto: 'images/fiestas/bolson-rojos.webp', precio: 44900, antes: 52900,
       contenido: ['Frutillas', 'Cerezas', 'Arándanos', '1 ananá', '6 naranjas', '6 manzanas', '6 bananas', '6 duraznos', '5 peras'] },
-    { id: 'completo-navideno', nombre: 'Bolsón Navideño Completo', etiqueta: 'Frutas y verduras', foto: 'images/bolson-completo.webp', precio: 48900,
+    { id: 'completo-navideno', nombre: 'Bolsón Navideño Completo', etiqueta: 'Frutas y verduras', foto: 'images/fiestas/bolson-navideno.webp', precio: 48900,
       contenido: ['1 kg de remolacha', '1 acelga', '1 kg de zapallito', '1 kg de tomate', '2 kg de papa', '1 kg de cebolla', '1 kg de limón', '1 kg de zanahoria',
         '1 pimiento rojo', '1 pimiento verde', '1 ajo', 'Perejil', '1 kg de naranja', '1 kg de banana', '1 kg de manzana', '1 melón'] }
   ];
