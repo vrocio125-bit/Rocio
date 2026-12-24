@@ -13,7 +13,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:"Plus Jakarta Sans",
 .cab p{font-family:"Instrument Serif",serif;font-style:italic;font-size:76px;line-height:1;color:var(--oro-2)}
 .cab h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:120px;white-space:nowrap;margin-top:14px;line-height:.98;text-transform:uppercase;text-shadow:0 10px 30px rgba(80,0,0,.4)}
 .card{position:absolute;left:56px;right:56px;top:476px;background:var(--crema);border-radius:34px;overflow:hidden;color:var(--verde-osc);box-shadow:0 0 26px 6px rgba(255,210,70,.45),0 34px 50px -24px rgba(40,0,0,.8)}
-.card img{display:block;width:100%;height:420px;object-fit:cover;object-position:50% 12%;filter:saturate(1.12)}
+.card>img{display:block;width:100%;height:420px;object-fit:cover;object-position:50% 12%;filter:saturate(1.12)}
 .cuerpo{padding:30px 44px 34px}
 ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}
 li{display:flex;align-items:center;gap:14px;font-weight:700;font-size:36px;white-space:nowrap}
@@ -32,16 +32,19 @@ li span{flex:none;width:58px;height:58px;border-radius:50%;background:#FBEFE0;di
 .tel{font-weight:800;font-size:46px}
 .dir{margin-top:8px;font-weight:600;font-size:27px;color:rgba(255,255,255,.92)}
 .chico{margin-top:8px;font-size:22px;font-weight:500;color:rgba(255,255,255,.8)}
+li span{width:66px;height:66px}li span img{width:48px;height:48px;display:block}
+.env{display:inline-flex;align-items:center;gap:10px}.env img{width:40px;height:40px}
+.hue img.em{width:130px;height:130px;filter:drop-shadow(0 8px 10px rgba(80,40,0,.3))}
 </style></head><body>
 <div class="f">
 <img class="logo" src="logo.png"><span class="esp">ESPECIAL FIESTAS</span>
 <div class="cab"><p>Promo</p><h1>Bolsón de frutas</h1></div>
 <div class="card"><img src="frutal-navideno.jpg"><div class="cuerpo">
 <ul id="l"></ul>
-<div class="pre"><div><small>Todo esto por</small><b>$21.900</b></div><span class="env">🛵 Envío gratis</span></div>
+<div class="pre"><div><small>Todo esto por</small><b>$21.900</b></div><span class="env"><img src="emo/1f6f5.webp">Envío gratis</span></div>
 </div></div>
-<div class="hue"><span class="em">🥚</span><div><h2>Huevos</h2><p>60 unidades</p></div><b>$9.999</b></div>
+<div class="hue"><img class="em" src="emo/1f95a.webp"><div><h2>Huevos</h2><p>60 unidades</p></div><b>$9.999</b></div>
 <div class="pie"><p class="tel">Pedí al 351 806-4617</p><p class="dir">Saúl Moyano esq. Gral. Cabrera · Envíos gratis a La Calera</p><p class="chico">Envíos sujetos a disponibilidad horaria</p></div>
 </div>
-<script>{document.getElementById('l').innerHTML=[['🍎','1 kg manzana'],['🍌','1 kg bananas'],['🍐','1 kg peras'],['🍊','1 kg naranja'],['🍍','1 ananá'],['🍑','1 kg durazno']].map(x=>`<li><span>${x[0]}</span>${x[1]}</li>`).join('')}</script>
+<script>{document.getElementById('l').innerHTML=[['1f34e','1 kg manzana'],['1f34c','1 kg bananas'],['1f350','1 kg peras'],['1f34a','1 kg naranja'],['1f34d','1 ananá'],['1f351','1 kg durazno']].map(x=>`<li><span><img src="emo/${x[0]}.webp"></span>${x[1]}</li>`).join('')}</script>
 </body></html>
