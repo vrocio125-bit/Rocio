@@ -69,3 +69,4 @@ Envío gratis a toda La Calera 🍊
 - Video real del local armando o entregando un bolsón.
 - 2026-12-22: publicado deploy 6b29bd9f (últimas unidades, lista vertical, ventana con cantidad)
 - 2026-12-22: publicado deploy 6b29c8ac (mensaje de pedido navideño)
+- 2026-12-31: publicado deploy 6b367bd1 (precios 30/12 + melón $8.900 + frutilla $20.000). Se sube con la conexión de Netlify; el sitio usa carpeta base 'repollo'.
