@@ -434,7 +434,7 @@ window.REPOLLO = {
     { nombre: "durazno", emoji: "🍑", categoria: "frutas", precio: 6900, por: "kg", pesoUnidad: 150 },
     { nombre: "quinotos", emoji: "🍊", categoria: "frutas", precio: 6000, por: "kg" },
     { nombre: "sandía", emoji: "🍉", categoria: "frutas", precio: 1500, por: "kg" },
-    { nombre: "melón", emoji: "🍈", categoria: "frutas", precio: 7900, por: "unidad" },
+    { nombre: "melón", emoji: "🍈", categoria: "frutas", precio: 8900, por: "unidad" },
     { nombre: "arándanos", emoji: "🫐", categoria: "frutas", precio: 3500, por: "bandeja" },
     { nombre: "cereza", emoji: "🍒", categoria: "frutas" },
     { nombre: "kaki", emoji: "🟠", categoria: "frutas" },
